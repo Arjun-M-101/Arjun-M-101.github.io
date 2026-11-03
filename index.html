@@ -710,6 +710,84 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
 @media (max-width: 860px) { .horizon > div + div { padding-left: 28px; } }
 .tag { background: rgba(var(--card-rgb), var(--panel-a)); -webkit-backdrop-filter: blur(var(--panel-blur)); backdrop-filter: blur(var(--panel-blur)); }
 .status-pill { background: linear-gradient(rgba(var(--gold-rgb),.06), rgba(var(--gold-rgb),.06)), rgba(var(--card-rgb), var(--panel-a)); -webkit-backdrop-filter: blur(var(--panel-blur)); backdrop-filter: blur(var(--panel-blur)); }
+
+/* ---------- lab / Settle ---------- */
+.st-lab { padding-top: clamp(40px, 6vh, 80px); }
+.st-lab .lead a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+.st-seg { display: inline-flex; border: 1px solid var(--line); border-radius: 100px; padding: 3px; gap: 2px; background: var(--ink); }
+.st-seg button { font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; border: 0; background: none; color: var(--muted);
+  padding: 7px 13px; border-radius: 100px; cursor: pointer; transition: background .25s, color .25s; }
+.st-seg button[aria-pressed="true"] { background: var(--gold-fill); color: var(--gold-ink); }
+.st-seg button[data-reg="stress"][aria-pressed="true"] { background: var(--bad); color: var(--ink); }
+.st-body { grid-template-columns: minmax(0, .82fr) minmax(0, 1.3fr) minmax(0, 1.18fr); }
+@media (max-width: 1080px) { .st-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+@media (max-width: 700px) { .st-body { grid-template-columns: minmax(0, 1fr); } }
+.st-sls { display: grid; gap: 12px; }
+.st-sl { display: grid; gap: 4px; }
+.st-sl .row { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; font-size: .86rem; color: var(--text-2); }
+.st-sl output { font-family: var(--mono); font-size: 12.5px; color: var(--gold); white-space: nowrap; }
+.st-sl input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; margin: 0; height: 18px; cursor: pointer; background: transparent; }
+.st-sl input[type=range]::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--gold-fill) var(--fill, 50%), var(--line) var(--fill, 50%)); }
+.st-sl input[type=range]::-moz-range-track { height: 4px; border-radius: 4px; background: var(--line); }
+.st-sl input[type=range]::-moz-range-progress { height: 4px; border-radius: 4px; background: var(--gold-fill); }
+.st-sl input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: var(--gold-fill); border: 2px solid var(--ink); margin-top: -6px; box-shadow: 0 0 0 1px var(--gold-fill); }
+.st-sl input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--gold-fill); border: 2px solid var(--ink); }
+.st-tg { display: grid; gap: 8px; margin-top: 4px; }
+.st-tgr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--ink-2); }
+.st-tgr b { display: block; font-size: .88rem; font-weight: 600; }
+.st-tgr small { display: block; color: var(--muted); font-size: 11.5px; line-height: 1.4; }
+.st-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.st-kpi { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--ink-2); min-width: 0; }
+.st-kpi .k { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); display: block; line-height: 1.35; }
+.st-kpi .v { font-family: var(--display); font-weight: 800; font-size: clamp(1.15rem, 1.7vw, 1.5rem); line-height: 1.1; margin-top: 4px; font-variant-numeric: tabular-nums; display: block; }
+.st-kpi .s { font-size: 11.5px; color: var(--muted); display: block; margin-top: 2px; }
+.st-kpi.good .v { color: var(--ok); } .st-kpi.bad .v { color: var(--bad); } .st-kpi.mid .v { color: var(--gold); }
+.st-fan { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 12px; background: var(--deep); }
+.st-fan text { font-family: var(--mono); font-size: 10px; fill: var(--muted); }
+.st-fan .grid { stroke: var(--line); stroke-width: 1; }
+.st-fan .b1 { fill: rgba(var(--gold-rgb), .16); } .st-fan .b2 { fill: rgba(var(--gold-rgb), .32); }
+.st-fan .md { fill: none; stroke: var(--gold); stroke-width: 2.2; }
+.st-fan .base { fill: none; stroke: var(--silver); stroke-width: 1.4; stroke-dasharray: 2 4; opacity: .9; }
+.st-fan .nd { stroke: var(--ok); stroke-width: 1.3; stroke-dasharray: 6 5; }
+.st-fan .stop { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 4; }
+.st-fan .lbl-nd { fill: var(--ok); } .st-fan .lbl-md { fill: var(--gold); }
+.st-leg { display: flex; flex-wrap: wrap; gap: 6px 14px; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.st-leg span { display: inline-flex; align-items: center; gap: 6px; }
+.st-leg i { display: inline-block; width: 14px; height: 8px; border-radius: 2px; }
+.st-leg i.b1 { background: rgba(var(--gold-rgb), .16); } .st-leg i.b2 { background: rgba(var(--gold-rgb), .38); }
+.st-leg i.md { height: 2px; background: var(--gold); } .st-leg i.bs { height: 0; border-top: 2px dotted var(--silver); } .st-leg i.nd { height: 0; border-top: 2px dashed var(--ok); }
+.st-tblw { overflow-x: auto; }
+.st-tbl { width: 100%; border-collapse: collapse; font-size: .82rem; }
+.st-tbl th { text-align: left; font-family: var(--mono); font-weight: 500; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 0 6px 6px 0; }
+.st-tbl td { padding: 7px 6px 7px 0; border-top: 1px solid rgba(var(--line-rgb), .7); vertical-align: top; font-variant-numeric: tabular-nums; }
+.st-tbl td:first-child { color: var(--text-2); }
+.st-tbl td.n { font-family: var(--mono); font-size: 11.5px; white-space: nowrap; }
+.st-d { display: inline-block; font-family: var(--mono); font-size: 10.5px; border-radius: 100px; padding: 2px 7px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.st-d.up { color: var(--ok); border-color: rgba(var(--ok-rgb), .5); } .st-d.down { color: var(--bad); border-color: var(--bad); }
+.st-chg li { font-size: 11.5px; line-height: 1.5; }
+.st-chg li.off::before { content: "–"; color: var(--muted); }
+.st-chg li b { color: var(--text); font-weight: 500; }
+.st-ticks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.st-tick { border: 1px solid var(--line); border-radius: 10px; padding: 7px 8px 4px; background: var(--ink-2); min-width: 0; }
+.st-tick .k { font-family: var(--mono); font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); display: flex; justify-content: space-between; gap: 4px; }
+.st-tick .k i { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); margin-top: 3px; animation: blink 2s infinite; flex: none; }
+.st-tick .p { font-family: var(--mono); font-size: 13px; color: var(--text); font-variant-numeric: tabular-nums; display: block; margin-top: 2px; transition: color .4s; }
+.st-tick .c { font-family: var(--mono); font-size: 10.5px; display: block; }
+.st-tick .c.up { color: var(--ok); } .st-tick .c.down { color: var(--bad); }
+.st-tick svg { width: 100%; height: 22px; display: block; margin-top: 2px; }
+.st-tick path { fill: none; stroke: var(--gold); stroke-width: 1.3; }
+.st-tick .p.flash-up { color: var(--ok); } .st-tick .p.flash-down { color: var(--bad); }
+.st-app .runlog { line-height: 1.55; min-height: 3.2em; flex: 1 1 200px; }
+.st-inc { margin-top: clamp(56px, 8vh, 96px); }
+.st-inc-h { font-size: clamp(1.5rem, 3vw, 2.4rem); font-weight: 850; text-transform: uppercase; letter-spacing: -.015em; font-variation-settings: "wdth" 110; max-width: 24ch;
+  display: inline-block; padding: 14px 20px; border: 1px solid var(--line); border-radius: 18px; background: rgba(var(--card-rgb), var(--panel-a));
+  -webkit-backdrop-filter: blur(var(--panel-blur)); backdrop-filter: blur(var(--panel-blur)); }
+.st-inc .inc-grid { margin-top: 22px; }
+.st-proof .shot { background: var(--deep); }
+.st-proof .shot.contain img { object-fit: contain; background: var(--deep); }
+.roadmap.st-road { grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 30px; }
+@media (max-width: 1000px) { .roadmap.st-road { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 26px; } }
+@media (max-width: 520px) { .roadmap.st-road { grid-template-columns: minmax(0, 1fr); } }
 </style>
 
 <div class="boot" id="boot" hidden aria-hidden="true"><div><pre id="bootLog"></pre><div class="bar"><span id="bootBar"></span></div></div></div>
@@ -771,7 +849,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
       <ul class="hero-stats">
         <li><div class="n" data-count="400" data-suffix="+">400+</div><div class="l">Mainframe tables unloaded</div></li>
         <li><div class="n" data-count="2">2</div><div class="l">AWS pipelines run live</div></li>
-        <li><div class="n" data-count="294">294</div><div class="l">Automated tests</div></li>
+        <li><div class="n" data-count="410">410</div><div class="l">Automated tests</div></li>
         <li><div class="n" data-count="27">27</div><div class="l">Real failures fixed and written up</div></li>
       </ul>
     </div>
@@ -796,6 +874,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
           <li><span class="yr">2026</span><span class="t">Batch lakehouse on AWS</span><span class="d">Terraform, Step Functions, Glue, Redshift Serverless, dbt, Iceberg.</span></li>
           <li><span class="yr">Oct 2026</span><span class="t">Connected-car telemetry on AWS</span><span class="d">IoT Core, Kinesis Data Streams, Firehose, Lambda, Athena, DynamoDB, CloudFormation. Upgraded to a production design (v5.0), load- and resilience-tested on AWS.</span></li>
           <li><span class="yr">Oct 2026</span><span class="t">SpecFlow 1.1, tested in CI</span><span class="d">AI-assisted pipeline builder: DuckDB, Spark Structured Streaming on Kafka, OpenLineage, Gemini tool use, Terraform for AWS.</span></li>
+          <li><span class="yr">Nov 2026</span><span class="t">Settle, live end to end</span><span class="d">Life-settlement planner on Google Cloud: BigQuery medallion, dbt, Pub/Sub streaming, Cloud Run, walk-forward ML (HMM, HAR, LSTM), Gemini, Firebase.</span></li>
           <li class="now"><span class="yr">Now</span><span class="t">Moving into data engineering</span><span class="d">Building on AWS, every week.</span></li>
         </ol>
       </div>
@@ -1113,7 +1192,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
     <div class="wrap">
       <div class="lab-head">
         <div>
-          <p class="eyebrow">Latest build</p>
+          <p class="eyebrow">Latest builds · 01 SpecFlow</p>
           <span class="status-pill">v1.1 · green in CI on Spark + Kafka · AWS run next</span>
           <h2 data-decode style="margin-top:22px">One spec. Batch, streaming or hybrid.</h2>
           <p class="lead" data-reveal><strong>SpecFlow</strong> is an AI-assisted, human-approved pipeline builder that I designed and built. You drop a file or connect a live feed. It profiles every field, proposes cleaning steps and business metrics, and asks you only where a wrong guess would be costly. You approve a plan, and a tested engine runs it into Silver, Gold and Quarantine tables and a dashboard: DuckDB on a laptop, Spark Structured Streaming on Kafka, Apache Iceberg on AWS. Every column it writes can be traced back to its source.</p>
@@ -1235,6 +1314,208 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
     </div>
   </section>
 
+
+  <!-- LAB: Settle -->
+  <section class="band lab st-lab" id="settle" data-hud="gold/lab/settle/" data-gl="0.35" data-x="1">
+    <div class="wrap">
+      <div class="lab-head">
+        <div>
+          <p class="eyebrow">Latest builds · 02 Settle</p>
+          <span class="status-pill">v2.0 · live on Google Cloud + Firebase · Play Store next</span>
+          <h2 data-decode style="margin-top:22px">A life plan that learns from live data.</h2>
+          <p class="lead" data-reveal><strong>Settle</strong> is a finished, end-to-end product that I designed and built from scratch: a life-settlement planner for India, live at <a href="https://settle-app.web.app/" target="_blank" rel="noopener">settle-app.web.app</a>. You enter your income, spending, savings, PF, NPS, property and goals. It simulates 2,000 possible lifetimes, with recessions, inflation, job loss, hospital bills and tax, and tells you in plain words how likely you are to get settled and exactly what to do next. Behind it runs a data platform I built on Google Cloud: nightly batch and minute-by-minute streaming into BigQuery, dbt tests, and forecasting models that must beat a simple baseline on data they never saw before the app is allowed to use them.</p>
+          <div class="links" style="margin-top:26px" data-reveal>
+            <button class="btn locked" id="stCode" type="button" aria-disabled="true" aria-label="Code: private repository, walkthrough on request" data-tip="Private repository · walkthrough on request">
+              <span class="lk-txt">Code <span class="arr">↗</span></span>
+              <span class="lk-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path class="shackle" d="M7.5 11V7.6a4.5 4.5 0 0 1 9 0V11"/><rect x="4.5" y="11" width="15" height="10.5" rx="2.4"/><circle cx="12" cy="16.2" r="1.35" fill="currentColor" stroke="none"/></svg></span>
+            </button>
+            <a class="btn solid" href="https://settle-app.web.app/" target="_blank" rel="noopener" aria-label="Try Settle live (opens settle-app.web.app)">Try it live <span class="arr">↗</span></a>
+          </div>
+        </div>
+        <ul class="principles" data-reveal>
+          <li><b>Models earn their place.</b><span>Every model is tested walk-forward on years it never saw. It replaces the simple baseline only if it wins by 3%.</span></li>
+          <li><b>The AI explains. The engine decides.</b><span>Gemini reads the engine's numbers and writes the advice. It can't change a number.</span></li>
+          <li><b>Every change is shown.</b><span>Your plan runs twice on the same random futures, with and without the live data, so you see exactly what moved.</span></li>
+        </ul>
+      </div>
+
+      <div class="app st-app" data-reveal aria-label="Settle interactive replica">
+        <div class="app-bar">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="name">Settle <em>· in-browser replica</em></span>
+          <span class="src" id="stSrc">Sample profile · age 30 · Chennai</span>
+          <div class="st-seg" role="group" aria-label="What the regime model sees in the market today">
+            <button type="button" data-reg="calm" aria-pressed="true">Calm</button>
+            <button type="button" data-reg="normal" aria-pressed="false">Normal</button>
+            <button type="button" data-reg="stress" aria-pressed="false">Stress</button>
+          </div>
+        </div>
+        <div class="app-body st-body">
+          <div class="pane">
+            <h4>1 · Your numbers <span id="stAge">to age 90</span></h4>
+            <div class="st-sls" id="stSliders"></div>
+            <div class="st-tg">
+              <div class="st-tgr"><span><b>Live data + AI models</b><small>Inflation, volatility and market regime from the nightly models</small></span><button type="button" class="switch" role="switch" aria-checked="true" id="stLive" aria-label="Use live data and AI models"></button></div>
+              <div class="st-tgr"><span><b>Learn from my check-ins</b><small>6 check-ins: you spend about 7% more than you typed</small></span><button type="button" class="switch" role="switch" aria-checked="true" id="stPers" aria-label="Use the personal model"></button></div>
+            </div>
+          </div>
+          <div class="pane">
+            <h4>2 · 2,000 possible futures <span id="stSeed">same seed, both runs</span></h4>
+            <div class="st-kpis" id="stKpis"></div>
+            <svg class="st-fan" id="stFan" viewBox="0 0 560 250" role="img" aria-label="Fan chart of invested money by age"></svg>
+            <div class="st-leg"><span><i class="b2"></i>Middle 50%</span><span><i class="b1"></i>80% of futures</span><span><i class="md"></i>Median</span><span><i class="bs"></i>Median, built-in</span><span><i class="nd"></i>Needed to settle</span></div>
+          </div>
+          <div class="pane spec">
+            <h4>3 · What the AI changed <span id="stVerdict"></span></h4>
+            <div class="st-tblw"><table class="st-tbl" id="stTbl" aria-label="Built-in assumptions versus live data and AI"></table></div>
+            <ul class="checks st-chg" id="stChg"></ul>
+            <div class="st-ticks" id="stTicks" aria-label="Simulated live prices"></div>
+            <div class="runrow">
+              <button class="btn solid" type="button" id="stBrief">Brief me <span class="arr">→</span></button>
+              <span class="runlog" id="stLog" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+        <div class="app-foot"><span>A lightweight replica of the Forecast and Data &amp; AI screens: move a slider, switch the market regime, turn the models off, and watch both runs and the comparison react. Prices here are simulated.</span><span>The real app's screens are below.</span></div>
+      </div>
+
+      <div class="pstats" data-reveal>
+        <div><div class="n">2,000</div><div class="l">simulated lifetimes in every forecast, run in a Web Worker on your device</div></div>
+        <div><div class="n">17</div><div class="l">candidate models across 5 forecasting tasks, scored walk-forward every night</div></div>
+        <div><div class="n">116</div><div class="l">automated tests: 85 for the app, 31 for the data platform</div></div>
+        <div><div class="n">60s</div><div class="l">from an NSE price to the app, every minute the market is open</div></div>
+      </div>
+      <ul class="feat" data-reveal>
+        <li><span><b>A forecast, not a formula.</b> A Monte Carlo engine plays out 2,000 lifetimes month by month: market crashes, inflation, job loss, hospital bills, the new and old tax regimes, EPF, PPF, NPS, property and loans. It shows odds and ranges, never one confident number.</span></li>
+        <li><span><b>A medallion data platform on GCP.</b> A 13-task Cloud Run job runs every night at 02:30 IST: idempotent ingest of Nifty, gold, the rupee and official MoSPI inflation into BigQuery Bronze, data contracts that quarantine bad rows, then dbt into Silver and Gold with tests and freshness checks.</span></li>
+        <li><span><b>Real streaming, not polling.</b> Every minute in market hours, Cloud Scheduler triggers a poll that publishes ticks to Pub/Sub. One subscription lands them in BigQuery; another pushes them to Cloud Run, which merges a rolling window into Firestore. The app listens and updates in seconds. Poison messages go to a dead-letter queue I can replay.</span></li>
+        <li><span><b>Models that must beat a baseline.</b> GARCH, EWMA, HAR, a neural network and an LSTM compete on volatility. A hidden Markov model detects calm and stress regimes. Gradient-boosted trees and conformal quantiles try to beat simple history on falls and ranges. Inflation has four candidates. Each night, the champion is the one that wins on years it never saw.</span></li>
+        <li><span><b>MLOps, not a notebook.</b> A model registry, a safety gate that blocks stale or wild values, drift checks (PSI), a live track record of past forecasts against what happened, pipeline health published to the app, and log-based alerts on failure.</span></li>
+        <li><span><b>AI you can audit.</b> Your plan runs twice on the same random futures, once on built-in assumptions and once with the live data, the models and your personal model, so the AI-impact panel shows exactly what changed. Gemini briefs you on the models and writes a dated action plan, but never changes a number.</span></li>
+        <li><span><b>It learns from you.</b> A robust Kalman filter reads your monthly check-ins and learns how you really spend and save, then nudges the plan, capped, and tells you it did.</span></li>
+        <li><span><b>Yours to shape, private by design.</b> Turn Forecast sections on or off from a side panel, saved per profile. Sign in with Google and your data lives only in your own Firestore folder, readable by you alone. Delete everything yourself, anytime.</span></li>
+      </ul>
+
+      <div class="evidence">
+        <div class="cap"><span>The real app: forecast and AI impact</span><span>Click to enlarge</span></div>
+        <div class="shots">
+          <button class="shot pair" data-full="img/st-forecast.webp" data-cap="Forecast: the plan in plain words, then the odds that matter (sample profile, demo market data)" data-full-light="img/st-forecast-light.webp"><img class="dk" src="img/st-forecast.webp" alt="Settle forecast screen with the plan in plain words and headline odds" loading="lazy"><img class="lt" src="img/st-forecast-light.webp" alt="" aria-hidden="true" loading="lazy"><figcaption>Forecast in plain words</figcaption></button>
+          <button class="shot pair" data-full="img/st-futures.webp" data-cap="2,000 simulated lifetimes as a fan chart, in today's rupees, with what you need to settle" data-full-light="img/st-futures-light.webp"><img class="dk" src="img/st-futures.webp" alt="Settle fan chart of possible futures" loading="lazy"><img class="lt" src="img/st-futures-light.webp" alt="" aria-hidden="true" loading="lazy"><figcaption>Possible futures</figcaption></button>
+          <button class="shot pair" data-full="img/st-impact.webp" data-cap="AI impact: the same random futures with and without the live data and models, and every change explained" data-full-light="img/st-impact-light.webp"><img class="dk" src="img/st-impact.webp" alt="Settle AI impact panel comparing built-in assumptions with live data" loading="lazy"><img class="lt" src="img/st-impact-light.webp" alt="" aria-hidden="true" loading="lazy"><figcaption>AI impact</figcaption></button>
+          <button class="shot pair" data-full="img/st-customize.webp" data-cap="Customize view: switch Forecast sections on or off, saved per profile; only the essentials are on by default" data-full-light="img/st-customize-light.webp"><img class="dk" src="img/st-customize.webp" alt="Settle customize view side panel" loading="lazy" style="object-position:top right"><img class="lt" src="img/st-customize-light.webp" alt="" aria-hidden="true" loading="lazy" style="object-position:top right"><figcaption>Customize view</figcaption></button>
+          <button class="shot pair" data-full="img/st-live.webp" data-cap="Prices streaming in from Pub/Sub through Cloud Run and Firestore, with the next three things to do" data-full-light="img/st-live-light.webp"><img class="dk" src="img/st-live.webp" alt="Settle live market prices and next steps" loading="lazy"><img class="lt" src="img/st-live-light.webp" alt="" aria-hidden="true" loading="lazy"><figcaption>Live markets</figcaption></button>
+        </div>
+      </div>
+      <div class="evidence">
+        <div class="cap"><span>The real app: Data &amp; AI tab</span><span>Click to enlarge</span></div>
+        <div class="shots">
+          <button class="shot pair" data-full="img/st-regime.webp" data-cap="Hidden Markov model: the chance markets are in a stress phase, month by month, against the Nifty" data-full-light="img/st-regime-light.webp"><img class="dk" src="img/st-regime.webp" alt="Settle market regime chart from the hidden Markov model" loading="lazy"><img class="lt" src="img/st-regime-light.webp" alt="" aria-hidden="true" loading="lazy"><figcaption>Market regime (HMM)</figcaption></button>
+          <button class="shot pair" data-full="img/st-lab.webp" data-cap="Data &amp; AI: pipeline health, model freshness and the Gemini analyst briefing on today's numbers" data-full-light="img/st-lab-light.webp"><img class="dk" src="img/st-lab.webp" alt="Settle Data and AI tab with the analyst briefing" loading="lazy"><img class="lt" src="img/st-lab-light.webp" alt="" aria-hidden="true" loading="lazy"><figcaption>AI analyst briefing</figcaption></button>
+          <button class="shot pair" data-full="img/st-leaderboard.webp" data-cap="Model leaderboard: every candidate scored walk-forward on data it never saw; baselines kept where the models didn't win" data-full-light="img/st-leaderboard-light.webp"><img class="dk" src="img/st-leaderboard.webp" alt="Settle model leaderboard" loading="lazy"><img class="lt" src="img/st-leaderboard-light.webp" alt="" aria-hidden="true" loading="lazy"><figcaption>Model leaderboard</figcaption></button>
+          <button class="shot pair" data-full="img/st-volatility.webp" data-cap="Realised Nifty volatility and today's forecast from the winning model, plus the official MoSPI inflation series" data-full-light="img/st-volatility-light.webp"><img class="dk" src="img/st-volatility.webp" alt="Settle volatility forecast chart" loading="lazy"><img class="lt" src="img/st-volatility-light.webp" alt="" aria-hidden="true" loading="lazy"><figcaption>Volatility forecast</figcaption></button>
+          <button class="shot pair" data-full="img/st-pipeline.webp" data-cap="The nightly run, task by task, and the freshness of every source, published by the pipeline itself" data-full-light="img/st-pipeline-light.webp"><img class="dk" src="img/st-pipeline.webp" alt="Settle data pipeline status" loading="lazy"><img class="lt" src="img/st-pipeline-light.webp" alt="" aria-hidden="true" loading="lazy"><figcaption>Pipeline health</figcaption></button>
+        </div>
+      </div>
+      <div class="evidence">
+        <div class="cap"><span>The real app: plan, advisor and inputs</span><span>Click to enlarge</span></div>
+        <div class="shots">
+          <button class="shot pair" data-full="img/st-plan.webp" data-cap="Action plan: dated, explained steps you can tick, add to your calendar or send to WhatsApp" data-full-light="img/st-plan-light.webp"><img class="dk" src="img/st-plan.webp" alt="Settle step-by-step action plan" loading="lazy"><img class="lt" src="img/st-plan-light.webp" alt="" aria-hidden="true" loading="lazy"><figcaption>Action plan</figcaption></button>
+          <button class="shot pair" data-full="img/st-ask.webp" data-cap="Ask AI: Gemini answers from your forecast's own numbers, in your language. No stock tips." data-full-light="img/st-ask-light.webp"><img class="dk" src="img/st-ask.webp" alt="Settle Ask AI answer" loading="lazy"><img class="lt" src="img/st-ask-light.webp" alt="" aria-hidden="true" loading="lazy"><figcaption>Ask AI</figcaption></button>
+          <button class="shot pair" data-full="img/st-goals.webp" data-cap="Every goal funded, or not, with how often you'd need to borrow, and where each month's savings go" data-full-light="img/st-goals-light.webp"><img class="dk" src="img/st-goals.webp" alt="Settle goals and monthly autopilot" loading="lazy"><img class="lt" src="img/st-goals-light.webp" alt="" aria-hidden="true" loading="lazy"><figcaption>Goals and autopilot</figcaption></button>
+          <button class="shot pair" data-full="img/st-inputs.webp" data-cap="Inputs: 11 short steps with a live summary and the health checks that update as you type" data-full-light="img/st-inputs-light.webp"><img class="dk" src="img/st-inputs.webp" alt="Settle inputs wizard" loading="lazy"><img class="lt" src="img/st-inputs-light.webp" alt="" aria-hidden="true" loading="lazy"><figcaption>Inputs wizard</figcaption></button>
+          <button class="shot pair" data-full="img/st-landing.webp" data-cap="Landing page: try it with a sample profile, as a guest, or sign in with Google to save" data-full-light="img/st-landing-light.webp"><img class="dk" src="img/st-landing.webp" alt="Settle landing page" loading="lazy"><img class="lt" src="img/st-landing-light.webp" alt="" aria-hidden="true" loading="lazy"><figcaption>Landing</figcaption></button>
+        </div>
+      </div>
+      <div class="evidence">
+        <div class="cap"><span>Proof from both test suites, and the phone layout</span><span>Click to enlarge</span></div>
+        <div class="proof st-proof" data-reveal>
+          <div class="term" aria-label="Output of the Settle test suites">
+            <div class="bar"><b>tests</b><span>pytest · node --test</span><span class="chk"><span>✓ platform 31</span><span>✓ app 85</span><span>✓ dbt 7</span></span></div>
+<pre><span class="m">$ pytest -v platform/tests</span>
+<span class="o">✓</span> test_contract_splits_good_and_bad_rows
+<span class="o">✓</span> test_coarse_bars_are_rejected_and_max_uses_daily_windows
+<span class="o">✓</span> test_mospi_parser_reads_the_real_api_shapes
+<span class="o">✓</span> test_dag_orders_retries_and_blocks_downstream
+<span class="o">✓</span> test_stream_logic_is_idempotent_and_windowed
+<span class="o">✓</span> test_writes_to_the_live_document_never_overlap
+<span class="o">✓</span> test_targets_never_leak_into_features
+<span class="o">✓</span> test_hmm_finds_the_stress_regime
+<span class="o">✓</span> test_champion_rule
+<span class="o">✓</span> test_daily_pipeline_end_to_end_with_fake_cloud
+<span class="m">  … and 21 more</span>
+<span class="o">31 passed</span>
+<span class="m">$ node --test tests/*.test.ts</span>
+<span class="o">85 passed</span> <span class="m">· engine, live feed, ML feed, personal model, view, delete-my-data</span></pre>
+          </div>
+          <button class="shot pair contain" data-full="img/st-mobile.webp" data-cap="The forecast on a phone: one-row tab bar, customize button and plain-words summary first" data-full-light="img/st-mobile-light.webp"><img class="dk" src="img/st-mobile.webp" alt="Settle forecast on a phone" loading="lazy"><img class="lt" src="img/st-mobile-light.webp" alt="" aria-hidden="true" loading="lazy"><figcaption>On a phone</figcaption></button>
+        </div>
+      </div>
+
+      <div class="st-inc">
+        <h3 class="st-inc-h" data-reveal>What broke on the way, and how I fixed it.</h3>
+        <div class="inc-grid" data-reveal>
+          <article class="inc">
+            <div class="top"><span>Settle · ingestion</span><span class="sev">Silent data loss</span></div>
+            <h4>Twenty years of Nifty arrived as 230 rows.</h4>
+            <dl>
+              <dt>Cause</dt><dd>Asked for the full history, the price API quietly switched to monthly bars. The volatility models were training on a twentieth of the data.</dd>
+              <dt>Fix</dt><dd>Explicit 5-year daily windows stitched into one series, a parser that rejects coarse bars, and a dbt test, <code>nifty_is_daily</code>, so it can never pass silently again.</dd>
+            </dl>
+          </article>
+          <article class="inc">
+            <div class="top"><span>Settle · streaming</span><span class="sev">Dead-lettered</span></div>
+            <h4>The rupee tile stopped updating.</h4>
+            <dl>
+              <dt>Cause</dt><dd>Three symbols arrived in the same second, and parallel Cloud Run requests raced to write the same Firestore document. The losers failed and Pub/Sub dead-lettered them.</dd>
+              <dt>Fix</dt><dd>A write lock, one instance, errors logged instead of swallowed, and a <code>replay-dlq</code> command that pushes held messages back through. All three tiles came back.</dd>
+            </dl>
+          </article>
+          <article class="inc">
+            <div class="top"><span>Settle · inflation data</span><span class="sev">API rejected</span></div>
+            <h4>The official inflation API answered 400.</h4>
+            <dl>
+              <dt>Cause</dt><dd>The MoSPI API needed different parameters for its 2012 and 2024 base years, and capped the page size. April and May 2020 were never published.</dd>
+              <dt>Fix</dt><dd>A probe script to learn the real shapes, a paginated reader for both series (151 months), and an explicit, labelled fill for the lockdown gap.</dd>
+            </dl>
+          </article>
+          <article class="inc">
+            <div class="top"><span>Settle · dbt</span><span class="sev">Test failed</span></div>
+            <h4>A data test failed on history it couldn't change.</h4>
+            <dl>
+              <dt>Cause</dt><dd><code>daily_moves_are_sane</code> flagged two real, permanent jumps from years ago, so every nightly run stopped on rows that were correct.</dd>
+              <dt>Fix</dt><dd>A bad-tick filter that catches spikes that revert, the strict test limited to the last 10 days, and a warn-only review for history.</dd>
+            </dl>
+          </article>
+        </div>
+      </div>
+
+      <ol class="roadmap st-road" data-reveal>
+        <li class="done"><span class="p">Phase 1 · done</span><b>Planning engine</b><span>Monte Carlo of 2,000 lifetimes: Indian tax, EPF, PPF, NPS, goals, loans, insurance.</span></li>
+        <li class="done"><span class="p">Phase 2 · done</span><b>Web app</b><span>React and TypeScript, an 11-step wizard, fan charts, guest mode, dark and light themes.</span></li>
+        <li class="done"><span class="p">Phase 3 · done</span><b>Accounts and privacy</b><span>Google sign-in, a private Firestore folder per user, delete-my-data, App Check.</span></li>
+        <li class="done"><span class="p">Phase 4 · done</span><b>Gemini advisor</b><span>Action plan, Ask AI and check-in reviews, grounded in the engine's numbers.</span></li>
+        <li class="done"><span class="p">Phase 5 · done</span><b>Live research feed</b><span>Repo, CPI, PPF, EPF and FD rates, accepted only when two trusted outlets agree.</span></li>
+        <li class="done"><span class="p">Phase 6 · done</span><b>Cloud foundation</b><span>GCP project, budget guardrails, Artifact Registry, Cloud Build, Cloud Run, Scheduler.</span></li>
+        <li class="done"><span class="p">Phase 7 · done</span><b>Medallion on BigQuery</b><span>Idempotent ingest, data contracts and quarantine, Bronze to Silver to Gold.</span></li>
+        <li class="done"><span class="p">Phase 8 · done</span><b>dbt and data quality</b><span>Incremental merges, tests, source freshness, a bad-tick filter.</span></li>
+        <li class="done"><span class="p">Phase 9 · done</span><b>Forecasting models</b><span>Walk-forward validation; GARCH, HAR, HMM, gradient boosting, conformal quantiles, inflation.</span></li>
+        <li class="done"><span class="p">Phase 10 · done</span><b>Real-time streaming</b><span>Pub/Sub to BigQuery and Cloud Run to Firestore, a dead-letter queue and replay.</span></li>
+        <li class="done"><span class="p">Phase 11 · done</span><b>MLOps and deep learning</b><span>Registry, drift, live track record, alerts, and an LSTM challenger in PyTorch.</span></li>
+        <li class="done"><span class="p">Phase 12 · done</span><b>Visible AI</b><span>Data &amp; AI tab, AI impact, personal model, analyst briefing, customizable view.</span></li>
+        <li class="now"><span class="p">Phase 13 · next</span><b>Play Store app</b><span>An official Android app, so the plan and the monthly check-in are one tap away.</span></li>
+      </ol>
+
+      <div class="collab" data-reveal>
+        <div>
+          <h3>Built end to end. Next stop: the Play Store.</h3>
+          <p>Settle is live and running on its own: the pipeline retrains every night, prices stream in every minute, and the app shows when anything is stale. The next phase is an official Android app on the Play Store. The code is private; I'm happy to walk you through the platform, the models and the app.</p>
+        </div>
+        <a class="btn solid" href="https://settle-app.web.app/" target="_blank" rel="noopener">Try Settle <span class="arr">↗</span></a>
+      </div>
+    </div>
+  </section>
+
   <!-- STACK -->
   <section class="band" id="stack" data-hud="gold/skills/" data-gl="0.4" data-x="1">
     <div class="wrap">
@@ -1243,8 +1524,8 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
     </div>
     <div class="marquee" aria-hidden="true">
       <div class="track">
-        <span>PySpark</span><span>AWS Glue</span><span>Terraform</span><span>Kafka</span><span>Step Functions</span><span>Redshift</span><span>dbt</span><span>Iceberg</span><span>IoT Core</span><span>Athena</span><span>DuckDB</span><span>OpenLineage</span><span>Airflow</span><span>Db2</span>
-        <span>PySpark</span><span>AWS Glue</span><span>Terraform</span><span>Kafka</span><span>Step Functions</span><span>Redshift</span><span>dbt</span><span>Iceberg</span><span>IoT Core</span><span>Athena</span><span>DuckDB</span><span>OpenLineage</span><span>Airflow</span><span>Db2</span>
+        <span>PySpark</span><span>AWS Glue</span><span>Terraform</span><span>Kafka</span><span>Step Functions</span><span>Redshift</span><span>dbt</span><span>Iceberg</span><span>IoT Core</span><span>Athena</span><span>DuckDB</span><span>OpenLineage</span><span>Airflow</span><span>BigQuery</span><span>Pub/Sub</span><span>Cloud Run</span><span>Db2</span>
+        <span>PySpark</span><span>AWS Glue</span><span>Terraform</span><span>Kafka</span><span>Step Functions</span><span>Redshift</span><span>dbt</span><span>Iceberg</span><span>IoT Core</span><span>Athena</span><span>DuckDB</span><span>OpenLineage</span><span>Airflow</span><span>BigQuery</span><span>Pub/Sub</span><span>Cloud Run</span><span>Db2</span>
       </div>
     </div>
     <div class="wrap">
@@ -1255,22 +1536,24 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
             <thead><tr><th>column_name</th><th>tools</th><th>used_in</th></tr></thead>
             <tbody>
               <tr><td>languages</td><td>SQL (CTEs, window functions), Python</td><td>everywhere</td></tr>
-              <tr><td>processing</td><td>PySpark, Spark SQL, Structured Streaming, DuckDB, Pandas</td><td>lakehouse, specflow</td></tr>
-              <tr><td>ai_tooling</td><td>LLM tool use (Gemini, Bedrock), Pydantic, sqlglot, FastAPI</td><td>specflow, telemetry</td></tr>
+              <tr><td>processing</td><td>PySpark, Spark SQL, Structured Streaming, DuckDB, Pandas</td><td>lakehouse, specflow, settle</td></tr>
+              <tr><td>ai_tooling</td><td>LLM tool use (Gemini, Bedrock), Pydantic, sqlglot, FastAPI</td><td>specflow, telemetry, settle</td></tr>
+              <tr><td>gcp_platform</td><td>BigQuery, Pub/Sub, Cloud Run (jobs and services), Cloud Scheduler, Cloud Build, Artifact Registry, GCS, Firestore, Firebase Hosting</td><td>settle</td></tr>
+              <tr><td>ml_forecasting</td><td>Walk-forward validation, GARCH, HAR, hidden Markov models, gradient boosting, conformal quantiles, PyTorch LSTM, Monte Carlo, Kalman filter</td><td>settle</td></tr>
               <tr><td>orchestration</td><td>AWS Step Functions, EventBridge, Apache Airflow</td><td>lakehouse, local</td></tr>
               <tr><td>streaming_iot</td><td>Apache Kafka, Spark Structured Streaming, Amazon Kinesis Data Streams, AWS IoT Core (MQTT), Amazon Data Firehose</td><td>telemetry, specflow</td></tr>
               <tr><td>storage</td><td>Amazon S3, Apache Iceberg, Parquet, DynamoDB</td><td>both AWS builds</td></tr>
-              <tr><td>warehouse_query</td><td>Redshift Serverless, Athena, Glue Data Catalog, dbt</td><td>lakehouse, telemetry</td></tr>
+              <tr><td>warehouse_query</td><td>Redshift Serverless, Athena, BigQuery, Glue Data Catalog, dbt</td><td>lakehouse, telemetry, settle</td></tr>
               <tr><td>iac_ci</td><td>Terraform, CloudFormation, GitHub Actions, pytest, cfn-lint</td><td>both AWS builds</td></tr>
-              <tr><td>observability</td><td>CloudWatch dashboards, alarms and custom metrics, SNS, SQS dead-letter queues, load and resilience tests</td><td>telemetry, lakehouse</td></tr>
-              <tr><td>governance</td><td>Column lineage, OpenLineage, Glue Data Catalog, Lake Formation LF-tags</td><td>specflow</td></tr>
+              <tr><td>observability</td><td>CloudWatch dashboards, alarms and custom metrics, SNS, SQS and Pub/Sub dead-letter queues, Cloud Logging alerts, load and resilience tests</td><td>telemetry, lakehouse, settle</td></tr>
+              <tr><td>governance</td><td>Column lineage, OpenLineage, Glue Data Catalog, Lake Formation LF-tags, data contracts and quarantine</td><td>specflow, settle</td></tr>
               <tr><td>databases</td><td>Db2 z/OS, Db2 LUW, PostgreSQL</td><td>kyndryl, projects</td></tr>
               <tr><td>mainframe</td><td>JCL, Db2 UNLOAD, BPXBATCH, z/OS Unix to S3</td><td>kyndryl</td></tr>
               <tr><td>ways_of_working</td><td>Git, Linux, Jira, ITIL, ITGC and SOX audit evidence</td><td>kyndryl</td></tr>
             </tbody>
           </table>
         </div>
-        <div class="foot">13 rows returned</div>
+        <div class="foot">15 rows returned</div>
       </div>
       <div class="creds" data-reveal>
         <div class="cred"><span class="k">Certification</span><b>AWS Certified Cloud Practitioner</b><span>CLF-C02 · 2025</span></div>
@@ -1352,7 +1635,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
     if (reduce || seen || !el) { root.classList.add('ready'); return; }
     el.hidden = false;
     var log = document.getElementById('bootLog'), bar = document.getElementById('bootBar');
-    var L = ['<b>&gt;</b> ingest    <i>arjun_m/portfolio</i>', '<b>&gt;</b> profile   9 sections · 3 projects · 294 tests',
+    var L = ['<b>&gt;</b> ingest    <i>arjun_m/portfolio</i>', '<b>&gt;</b> profile   9 sections · 4 projects · 410 tests',
              '<b>&gt;</b> validate  gate passed · validity <i>1.00</i>', '<b>&gt;</b> publish   <i>gold/</i>'];
     var i = 0;
     requestAnimationFrame(function () { bar.style.width = '100%'; });
@@ -1881,9 +2164,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
   })();
 
   /* ---------------- private repository button ---------------- */
-  (function locked() {
-    var b = document.getElementById('sfCode');
-    if (!b) return;
+  document.querySelectorAll('.btn.locked').forEach(function locked(b) {
     var touch = window.matchMedia('(hover: none)').matches, tPeek = 0, tNope = 0;
     b.addEventListener('click', function (e) {
       e.preventDefault();
@@ -1891,7 +2172,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
       b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope');
       clearTimeout(tNope); tNope = setTimeout(function () { b.classList.remove('nope'); }, 500);
     });
-  })();
+  });
 
   /* ---------------- SpecFlow concept preview ---------------- */
   (function specflow() {
@@ -2041,6 +2322,241 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
       var i = 0;
       (function next() { logEl.innerHTML = lines[i]; i++; if (i < lines.length) setTimeout(next, reduce ? 0 : 650); else running = false; })();
     });
+    render();
+  })();
+
+
+  /* ---------------- Settle replica: a small Monte Carlo, run twice on the same random futures ---------------- */
+  (function settle() {
+    var sl = document.getElementById('stSliders');
+    if (!sl) return;
+    var AGE = 30, END = 90, YEARS = END - AGE, N = 2000;
+    var SL = [
+      { id: 'inc', label: 'Take-home pay a month', min: 30000, max: 300000, step: 5000, v: 85000 },
+      { id: 'spend', label: 'Spending a month', min: 15000, max: 200000, step: 2500, v: 45000 },
+      { id: 'saved', label: 'Invested so far', min: 0, max: 5000000, step: 50000, v: 600000 },
+      { id: 'stop', label: 'Stop working at', min: 40, max: 65, step: 1, v: 55, age: true },
+      { id: 'want', label: 'Passive income wanted (today’s ₹)', min: 20000, max: 300000, step: 5000, v: 100000 }
+    ];
+    // What the nightly models "see" in each market state (the real app reads these from forecast.json).
+    var REG = {
+      calm: { p0: 0.014, vol: 15.4, label: 'calm (1% stress)' },
+      normal: { p0: 0.11, vol: 17.2, label: 'normal (11% stress)' },
+      stress: { p0: 0.72, vol: 24.0, label: 'stress (72% stress)' }
+    };
+    var BUILTIN = { infl: 6.0, vol: 18.0 }, MODEL_INFL = 4.3, NUDGE = 0.25, SWR = 0.035, PERS = 1.07;
+    var reg = 'calm', liveOn = true, persOn = true;
+    var v = {};
+    function inr(x) {
+      var a = Math.abs(x), s = x < 0 ? '−' : '';
+      if (a >= 1e7) return s + '₹' + (a / 1e7).toFixed(a >= 1e8 ? 1 : 2) + ' Cr';
+      if (a >= 1e5) return s + '₹' + (a / 1e5).toFixed(1) + ' L';
+      return s + '₹' + Math.round(a).toLocaleString('en-IN');
+    }
+    function pct(x) { return (x * 100).toFixed(x > 0.995 || x < 0.005 ? 0 : 1) + '%'; }
+
+    SL.forEach(function (s) {
+      v[s.id] = s.v;
+      var d = document.createElement('label'); d.className = 'st-sl';
+      d.innerHTML = '<span class="row"><span>' + s.label + '</span><output></output></span><input type="range" min="' + s.min + '" max="' + s.max + '" step="' + s.step + '" value="' + s.v + '">';
+      var out = d.querySelector('output'), inp = d.querySelector('input');
+      function show() { out.textContent = s.age ? v[s.id] + ' years' : inr(v[s.id]); inp.style.setProperty('--fill', ((v[s.id] - s.min) / (s.max - s.min) * 100).toFixed(1) + '%'); }
+      inp.addEventListener('input', function () { v[s.id] = +inp.value; show(); schedule(); });
+      show(); sl.appendChild(d);
+    });
+
+    // One set of random numbers, shared by both runs (common random numbers): differences come only from the inputs.
+    var seed = 42;
+    function rnd() { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }
+    var ZE = new Float32Array(N * YEARS), ZD = new Float32Array(N * YEARS), U = new Float32Array(N * YEARS), U0 = new Float32Array(N);
+    for (var i = 0; i < N * YEARS; i++) {
+      var a = 1 - rnd(), b = rnd(), r = Math.sqrt(-2 * Math.log(a));
+      ZE[i] = r * Math.cos(2 * Math.PI * b); ZD[i] = r * Math.sin(2 * Math.PI * b); U[i] = rnd();
+    }
+    for (i = 0; i < N; i++) U0[i] = rnd();
+
+    // Real (after-inflation) returns. Equity 12% nominal, debt 7% nominal, 60/40, salary grows 2% a year above inflation.
+    function run(ai) {
+      var infl = BUILTIN.infl, vol = BUILTIN.vol, spend = v.spend, p0 = null;
+      if (ai && liveOn) {
+        infl = BUILTIN.infl + NUDGE * (MODEL_INFL - BUILTIN.infl);
+        vol = BUILTIN.vol + NUDGE * (REG[reg].vol - BUILTIN.vol);
+        p0 = REG[reg].p0;
+      }
+      if (ai && persOn) spend = v.spend * PERS;
+      var stopY = Math.max(1, Math.min(YEARS, v.stop - AGE)), want = v.want * 12;
+      var eqMu = 0.12 - infl / 100, deMu = 0.07 - infl / 100, sd = vol / 100;
+      var path = new Float32Array(N * (YEARS + 1)), atStop = new Float32Array(N), lasts = 0;
+      for (var p = 0; p < N; p++) {
+        var w = v.saved, inc = v.inc, broke = false, stress = p0 === null ? false : U0[p] < p0;
+        path[p * (YEARS + 1)] = w;
+        for (var y = 0; y < YEARS; y++) {
+          var k = p * YEARS + y, er;
+          if (p0 === null) er = eqMu + sd * ZE[k];
+          else {
+            // two-state regime model: calm drifts up, stress drifts down with higher volatility; the state persists
+            er = stress ? eqMu - 0.16 + sd * 1.55 * ZE[k] : eqMu + 0.03 + sd * 0.82 * ZE[k];
+            stress = stress ? U[k] < 0.5 : U[k] < 0.08;
+          }
+          var ret = 0.6 * er + 0.4 * (deMu + 0.03 * ZD[k]);
+          if (y < stopY) { w = w * (1 + ret) + (inc - spend) * 12; inc *= 1.02; }
+          else { w = w * (1 + ret) - want; }
+          if (w < 0) { w = 0; if (y >= stopY) broke = true; }
+          if (y + 1 === stopY) atStop[p] = w;
+          path[p * (YEARS + 1) + y + 1] = w;
+        }
+        if (!broke) lasts++;
+      }
+      var s = Array.prototype.slice.call(atStop).sort(function (x, y) { return x - y; });
+      var need = want / SWR, full = 0;
+      for (p = 0; p < N; p++) if (atStop[p] >= need) full++;
+      return { path: path, median: s[N >> 1] * SWR / 12, full: full / N, lasts: lasts / N, infl: infl, vol: vol, spend: spend, stopY: stopY, need: need };
+    }
+    function quant(path, y, qs) {
+      var col = new Float32Array(N);
+      for (var p = 0; p < N; p++) col[p] = path[p * (YEARS + 1) + y];
+      col.sort();
+      return qs.map(function (q) { return col[Math.min(N - 1, Math.floor(q * N))]; });
+    }
+
+    var kpis = document.getElementById('stKpis'), fan = document.getElementById('stFan'), tbl = document.getElementById('stTbl');
+    var chg = document.getElementById('stChg'), verdict = document.getElementById('stVerdict'), logEl = document.getElementById('stLog');
+    var last = null;
+
+    function draw(A, B) {
+      var W = 560, H = 250, L = 44, R = 10, T = 14, Bm = 26;
+      var step = 2, cols = [], maxV = A.need * 1.25;
+      for (var y = 0; y <= YEARS; y += step) {
+        var q = quant(A.path, y, [0.1, 0.25, 0.5, 0.75, 0.9]);
+        var base = quant(B.path, y, [0.5])[0];
+        cols.push({ y: y, q: q, base: base });
+        maxV = Math.max(maxV, q[3] * 1.05);
+      }
+      maxV = Math.min(maxV, A.need * 3.2);
+      var X = function (y) { return L + (W - L - R) * y / YEARS; };
+      var Y = function (x) { return T + (H - T - Bm) * (1 - Math.min(x, maxV) / maxV); };
+      function band(i, j) {
+        var up = cols.map(function (c) { return X(c.y).toFixed(1) + ',' + Y(c.q[j]).toFixed(1); });
+        var dn = cols.slice().reverse().map(function (c) { return X(c.y).toFixed(1) + ',' + Y(c.q[i]).toFixed(1); });
+        return 'M' + up.join('L') + 'L' + dn.join('L') + 'Z';
+      }
+      function line(f) { return 'M' + cols.map(function (c) { return X(c.y).toFixed(1) + ',' + Y(f(c)).toFixed(1); }).join('L'); }
+      var g = '';
+      for (var t = 0; t <= 4; t++) {
+        var val = maxV * t / 4, yy = Y(val).toFixed(1);
+        g += '<line class="grid" x1="' + L + '" x2="' + (W - R) + '" y1="' + yy + '" y2="' + yy + '"/><text x="' + (L - 6) + '" y="' + (+yy + 3) + '" text-anchor="end">' + (val >= 1e7 ? '₹' + (val / 1e7).toFixed(1) + 'Cr' : '₹' + Math.round(val / 1e5) + 'L') + '</text>';
+      }
+      for (var age = AGE; age <= END; age += 10) g += '<text x="' + X(age - AGE).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + age + '</text>';
+      var sx = X(A.stopY).toFixed(1), ny = Y(A.need).toFixed(1);
+      g += '<path class="b1" d="' + band(0, 4) + '"/><path class="b2" d="' + band(1, 3) + '"/>';
+      if (A !== B) g += '<path class="base" d="' + line(function (c) { return c.base; }) + '"/>';
+      g += '<path class="md" d="' + line(function (c) { return c.q[2]; }) + '"/>';
+      g += '<line class="stop" x1="' + sx + '" x2="' + sx + '" y1="' + T + '" y2="' + (H - Bm) + '"/><text x="' + (+sx + 5) + '" y="' + (T + 9) + '">stop work</text>';
+      g += '<line class="nd" x1="' + L + '" x2="' + (W - R) + '" y1="' + ny + '" y2="' + ny + '"/><text class="lbl-nd" x="' + (W - R - 2) + '" y="' + (+ny - 5) + '" text-anchor="end">needed ' + inr(A.need) + '</text>';
+      fan.innerHTML = g;
+    }
+    function delta(kind, a, b, higherBetter) {
+      var d = b - a, small = kind === 'inr' ? Math.abs(d) < 250 : Math.abs(d) < 0.005;
+      if (small) return '<span class="st-d">no real change</span>';
+      var good = higherBetter ? d > 0 : d < 0;
+      var txt = kind === 'inr' ? (d > 0 ? '+' : '−') + inr(Math.abs(d)) + '/mo' : (d > 0 ? '+' : '−') + (Math.abs(d) * 100).toFixed(1) + ' pts';
+      return '<span class="st-d ' + (good ? 'up' : 'down') + '">' + txt + '</span>';
+    }
+    function render() {
+      var B = run(false), A = run(true);
+      var anyAi = liveOn || persOn;
+      last = { A: A, B: B };
+      var kp = [
+        { k: 'Passive income at ' + v.stop, val: inr(A.median), s: 'a month, median · target ' + inr(v.want), c: A.median >= v.want ? 'good' : A.median >= v.want * 0.6 ? 'mid' : 'bad' },
+        { k: 'Full target by ' + v.stop, val: pct(A.full), s: 'of 2,000 futures', c: A.full >= 0.7 ? 'good' : A.full >= 0.35 ? 'mid' : 'bad' },
+        { k: 'Money lasts to 90', val: pct(A.lasts), s: 'withdrawing ' + inr(v.want) + '/mo', c: A.lasts >= 0.8 ? 'good' : A.lasts >= 0.5 ? 'mid' : 'bad' }
+      ];
+      kpis.innerHTML = kp.map(function (x) { return '<div class="st-kpi ' + x.c + '"><span class="k">' + x.k + '</span><span class="v">' + x.val + '</span><span class="s">' + x.s + '</span></div>'; }).join('');
+      draw(A, anyAi ? B : A);
+      tbl.innerHTML = '<thead><tr><th>Odds</th><th>Built-in</th><th>Live + AI</th><th>Change</th></tr></thead><tbody>' +
+        '<tr><td>Passive income (median)</td><td class="n">' + inr(B.median) + '</td><td class="n">' + inr(A.median) + '</td><td>' + delta('inr', B.median, A.median, true) + '</td></tr>' +
+        '<tr><td>Full target by ' + v.stop + '</td><td class="n">' + pct(B.full) + '</td><td class="n">' + pct(A.full) + '</td><td>' + delta('p', B.full, A.full, true) + '</td></tr>' +
+        '<tr><td>Money lasts to 90</td><td class="n">' + pct(B.lasts) + '</td><td class="n">' + pct(A.lasts) + '</td><td>' + delta('p', B.lasts, A.lasts, true) + '</td></tr></tbody>';
+      var items = [];
+      if (liveOn) {
+        items.push('<li><span><b>Inflation</b> ' + BUILTIN.infl.toFixed(1) + '% → ' + A.infl.toFixed(1) + '%: the model expects ' + MODEL_INFL + '%, moved a quarter of the way</span></li>');
+        items.push('<li><span><b>Market ups and downs</b> ' + BUILTIN.vol.toFixed(1) + '% → ' + A.vol.toFixed(1) + '%: HAR forecast ' + REG[reg].vol.toFixed(1) + '%, capped nudge</span></li>');
+        items.push('<li><span><b>Starting regime</b> long-run → ' + REG[reg].label + ': hidden Markov model</span></li>');
+      } else items.push('<li class="off"><span>Live data and models are off: built-in assumptions only</span></li>');
+      if (persOn) items.push('<li><span><b>Spending</b> ' + inr(v.spend) + ' → ' + inr(A.spend) + ': personal model, from 6 check-ins</span></li>');
+      else items.push('<li class="off"><span>Personal model is off</span></li>');
+      chg.innerHTML = items.join('');
+      var dm = Math.abs(A.lasts - B.lasts) * 100;
+      verdict.textContent = !anyAi ? 'nothing applied' : dm < 0.5 ? 'barely moves the odds' : (A.lasts > B.lasts ? '+' : '−') + dm.toFixed(1) + ' pts lasting';
+      logEl.textContent = '';
+    }
+    var pending = false;
+    function schedule() { if (pending) return; pending = true; requestAnimationFrame(function () { pending = false; render(); }); }
+
+    document.querySelectorAll('.st-seg button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        reg = b.dataset.reg;
+        document.querySelectorAll('.st-seg button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        schedule();
+      });
+    });
+    function sw(id, set) {
+      var el = document.getElementById(id);
+      el.addEventListener('click', function () { var on = el.getAttribute('aria-checked') !== 'true'; el.setAttribute('aria-checked', on ? 'true' : 'false'); set(on); schedule(); });
+    }
+    sw('stLive', function (on) { liveOn = on; });
+    sw('stPers', function (on) { persOn = on; });
+
+    // Brief me: the real app sends these numbers to Gemini; the replica fills a template so it works offline.
+    var briefing = false;
+    document.getElementById('stBrief').addEventListener('click', function () {
+      if (!last || briefing) return;
+      briefing = true;
+      var A = last.A, B = last.B, steps = ['reading the model outputs…', 'comparing both runs…'];
+      var mood = reg === 'stress' ? 'The regime model sees a stress phase, so your plan starts in rougher water.' : reg === 'normal' ? 'Markets look ordinary: about an 11% chance of a stress phase.' : 'Markets look calm: about a 1% chance of a stress phase this month.';
+      var change = !(liveOn || persOn) ? 'Nothing from the models was applied, so both runs match.'
+        : 'With the live data, your median passive income is ' + inr(A.median) + ' a month (built-in: ' + inr(B.median) + ') and the money lasts in ' + pct(A.lasts) + ' of futures (' + pct(B.lasts) + ').';
+      var i = 0;
+      (function next() {
+        if (i < steps.length) { logEl.innerHTML = steps[i++]; setTimeout(next, reduce ? 0 : 550); return; }
+        logEl.innerHTML = '<b>Briefing</b> · ' + mood + ' ' + change + ' <span style="opacity:.7">(templated here; Gemini writes it in the real app)</span>';
+        briefing = false;
+      })();
+    });
+
+    // Live tiles: simulated ticks every 2.5 s while the replica is on screen (the real app listens to Firestore).
+    var tk = document.getElementById('stTicks');
+    var TK = [{ n: 'Nifty 50', p: 25872, d: 0.0011, f: 0 }, { n: 'Gold ETF ₹', p: 101.53, d: 0.0007, f: 2 }, { n: 'USD in ₹', p: 88.34, d: 0.0003, f: 2 }];
+    TK.forEach(function (t) {
+      t.prev = t.p * (1 - (t === TK[2] ? -0.0009 : 0.004)); t.hist = [];
+      for (var j = 0; j < 40; j++) t.hist.push(t.p * (1 + 0.003 * Math.sin(j / 5) + (rnd() - 0.5) * t.d * 2));
+      t.hist.push(t.p);
+      var el = document.createElement('div'); el.className = 'st-tick';
+      el.innerHTML = '<span class="k"><span>' + t.n + '</span><i></i></span><span class="p"></span><span class="c"></span><svg viewBox="0 0 100 22" preserveAspectRatio="none"><path/></svg>';
+      t.el = el; tk.appendChild(el);
+    });
+    function paintTick(t, dir) {
+      var pe = t.el.querySelector('.p'), ce = t.el.querySelector('.c'), ch = (t.p / t.prev - 1) * 100;
+      pe.textContent = t.p.toLocaleString('en-IN', { minimumFractionDigits: t.f, maximumFractionDigits: t.f });
+      ce.textContent = (ch >= 0 ? '▲ ' : '▼ ') + Math.abs(ch).toFixed(2) + '%';
+      ce.className = 'c ' + (ch >= 0 ? 'up' : 'down');
+      if (dir) { pe.classList.remove('flash-up', 'flash-down'); void pe.offsetWidth; pe.classList.add(dir > 0 ? 'flash-up' : 'flash-down'); setTimeout(function () { pe.classList.remove('flash-up', 'flash-down'); }, 700); }
+      var h = t.hist, lo = Math.min.apply(null, h), hi = Math.max.apply(null, h), rg = hi - lo || 1;
+      t.el.querySelector('path').setAttribute('d', 'M' + h.map(function (x, k) { return (k * 100 / (h.length - 1)).toFixed(1) + ',' + (20 - 18 * (x - lo) / rg).toFixed(1); }).join('L'));
+    }
+    TK.forEach(function (t) { paintTick(t, 0); });
+    var visible = false;
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(tk);
+    if (!reduce) setInterval(function () {
+      if (!visible || document.hidden) return;
+      TK.forEach(function (t) {
+        if (Math.random() < 0.35) return;
+        var np = t.p * (1 + (Math.random() - 0.48) * t.d * 2);
+        var dir = np > t.p ? 1 : -1; t.p = np; t.hist.push(np); if (t.hist.length > 41) t.hist.shift();
+        paintTick(t, dir);
+      });
+    }, 2500);
+
     render();
   })();
 
