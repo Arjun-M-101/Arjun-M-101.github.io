@@ -785,6 +785,10 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
 .st-inc .inc-grid { margin-top: 22px; }
 .st-proof .shot { background: var(--deep); }
 .st-proof .shot.contain img { object-fit: contain; background: var(--deep); }
+@media (max-width: 860px) {
+  .st-proof .shot.phones { aspect-ratio: 3 / 2; height: auto; min-height: 0; }
+  .st-proof .shot.phones img { transform: translateY(5%) scale(1.25); transform-origin: center; }
+}
 .roadmap.st-road { grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 30px; }
 @media (max-width: 1000px) { .roadmap.st-road { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 26px; } }
 @media (max-width: 520px) { .roadmap.st-road { grid-template-columns: minmax(0, 1fr); } }
@@ -1453,7 +1457,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
 <span class="m">$ node --test tests/*.test.ts</span>
 <span class="o">85 passed</span> <span class="m">· engine, live feed, ML feed, personal model, view, delete-my-data</span></pre>
           </div>
-          <button class="shot pair contain" data-full="img/st-phones.webp" data-cap="On a phone: the forecast in plain words, the AI impact panel, and the market regime on the Data &amp; AI tab" data-full-light="img/st-phones-light.webp"><img class="dk" src="img/st-phones.webp" alt="Three Settle screens on a phone: forecast, AI impact and Data and AI" loading="lazy"><img class="lt" src="img/st-phones-light.webp" alt="" aria-hidden="true" loading="lazy"><figcaption>On a phone: forecast, AI impact, Data &amp; AI</figcaption></button>
+          <button class="shot pair contain phones" data-full="img/st-phones.webp" data-cap="On a phone: the forecast in plain words, the AI impact panel, and the market regime on the Data &amp; AI tab" data-full-light="img/st-phones-light.webp"><img class="dk" src="img/st-phones.webp" alt="Three Settle screens on a phone: forecast, AI impact and Data and AI" loading="lazy"><img class="lt" src="img/st-phones-light.webp" alt="" aria-hidden="true" loading="lazy"><figcaption>On a phone: forecast, AI impact, Data &amp; AI</figcaption></button>
         </div>
       </div>
 
@@ -1762,7 +1766,8 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
       t = setInterval(function () { show(!b.classList.contains('show-old')); }, 2600);
     }
     function stop() { clearInterval(t); t = null; show(false); cap.textContent = 'Architecture v5.0'; }
-    b.addEventListener('mouseenter', start); b.addEventListener('mouseleave', stop);
+    function mouseOnly(fn) { return function (e) { if (e.pointerType === 'mouse') fn(); }; }
+    b.addEventListener('pointerenter', mouseOnly(start)); b.addEventListener('pointerleave', mouseOnly(stop));
     b.addEventListener('click', function () { setTimeout(stop, 0); });
   });
   document.getElementById('lbClose').addEventListener('click', closeLb);
