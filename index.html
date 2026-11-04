@@ -785,10 +785,8 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
 .st-inc .inc-grid { margin-top: 22px; }
 .st-proof .shot { background: var(--deep); }
 .st-proof .shot.contain img { object-fit: contain; background: var(--deep); }
-@media (max-width: 860px) {
-  .st-proof .shot.phones { aspect-ratio: 13 / 10; height: auto; min-height: 0; }
-  .st-proof .shot.phones img { transform: translateY(7.5%) scale(1.2); transform-origin: center; }
-}
+.st-proof .shot.phones { aspect-ratio: 13 / 10; height: auto; min-height: 0; align-self: center; }
+.st-proof .shot.phones img { transform: translateY(7.5%) scale(1.2); transform-origin: center; }
 .roadmap.st-road { grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 30px; }
 @media (max-width: 1000px) { .roadmap.st-road { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 26px; } }
 @media (max-width: 520px) { .roadmap.st-road { grid-template-columns: minmax(0, 1fr); } }
