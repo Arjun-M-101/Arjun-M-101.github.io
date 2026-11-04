@@ -9,6 +9,25 @@
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#090d11">
+<title>Arjun M · From mainframe to medallion</title>
+<meta name="description" content="Arjun M builds batch and streaming data pipelines on AWS, coming from three years of enterprise Db2 on IBM mainframes.">
+<link rel="canonical" href="https://arjun-m-101.github.io/">
+<meta name="author" content="Arjun M">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Arjun M">
+<meta property="og:url" content="https://arjun-m-101.github.io/">
+<meta property="og:title" content="Arjun M · From mainframe to medallion">
+<meta property="og:description" content="Arjun M builds batch and streaming data pipelines on AWS, coming from three years of enterprise Db2 on IBM mainframes.">
+<meta property="og:image" content="https://arjun-m-101.github.io/og-image.png">
+<meta property="og:image:secure_url" content="https://arjun-m-101.github.io/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="From mainframe to medallion. Arjun M, AWS data pipelines.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Arjun M · From mainframe to medallion">
+<meta name="twitter:description" content="Arjun M builds batch and streaming data pipelines on AWS, coming from three years of enterprise Db2 on IBM mainframes.">
+<meta name="twitter:image" content="https://arjun-m-101.github.io/og-image.png">
 <script>
 /* Night is the default. A visitor who switched to paper gets it back on their next visit (set before first paint, so no flash). */
 (function () { try { if (localStorage.getItem('am_theme') === 'light') { document.documentElement.setAttribute('data-theme', 'light');
@@ -16,9 +35,7 @@
 </script>
 </head>
 <body>
-<title>Arjun M</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Arjun M builds batch and streaming data pipelines on AWS, coming from three years of enterprise Db2 on IBM mainframes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
@@ -785,8 +802,6 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
 .st-inc .inc-grid { margin-top: 22px; }
 .st-proof .shot { background: var(--deep); }
 .st-proof .shot.contain img { object-fit: contain; background: var(--deep); }
-.st-proof .shot.phones { aspect-ratio: 13 / 10; height: auto; min-height: 0; align-self: center; }
-.st-proof .shot.phones img { transform: translateY(7.5%) scale(1.2); transform-origin: center; }
 .roadmap.st-road { grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 30px; }
 @media (max-width: 1000px) { .roadmap.st-road { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 26px; } }
 @media (max-width: 520px) { .roadmap.st-road { grid-template-columns: minmax(0, 1fr); } }
@@ -1455,7 +1470,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
 <span class="m">$ node --test tests/*.test.ts</span>
 <span class="o">85 passed</span> <span class="m">· engine, live feed, ML feed, personal model, view, delete-my-data</span></pre>
           </div>
-          <button class="shot pair contain phones" data-full="img/st-phones.webp" data-cap="On a phone: the forecast in plain words, the AI impact panel, and the market regime on the Data &amp; AI tab" data-full-light="img/st-phones-light.webp"><img class="dk" src="img/st-phones.webp" alt="Three Settle screens on a phone: forecast, AI impact and Data and AI" loading="lazy"><img class="lt" src="img/st-phones-light.webp" alt="" aria-hidden="true" loading="lazy"><figcaption>On a phone: forecast, AI impact, Data &amp; AI</figcaption></button>
+          <button class="shot pair contain" data-full="img/st-phones.webp" data-cap="On a phone: the forecast in plain words, the AI impact panel, and the market regime on the Data &amp; AI tab" data-full-light="img/st-phones-light.webp"><img class="dk" src="img/st-phones.webp" alt="Three Settle screens on a phone: forecast, AI impact and Data and AI" loading="lazy"><img class="lt" src="img/st-phones-light.webp" alt="" aria-hidden="true" loading="lazy"><figcaption>On a phone: forecast, AI impact, Data &amp; AI</figcaption></button>
         </div>
       </div>
 
@@ -1764,8 +1779,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
       t = setInterval(function () { show(!b.classList.contains('show-old')); }, 2600);
     }
     function stop() { clearInterval(t); t = null; show(false); cap.textContent = 'Architecture v5.0'; }
-    function mouseOnly(fn) { return function (e) { if (e.pointerType === 'mouse') fn(); }; }
-    b.addEventListener('pointerenter', mouseOnly(start)); b.addEventListener('pointerleave', mouseOnly(stop));
+    b.addEventListener('mouseenter', start); b.addEventListener('mouseleave', stop);
     b.addEventListener('click', function () { setTimeout(stop, 0); });
   });
   document.getElementById('lbClose').addEventListener('click', closeLb);
