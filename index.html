@@ -353,7 +353,7 @@ header.nav.solid { background: rgba(var(--ink-rgb),.72); backdrop-filter: blur(1
 :root[data-theme="light"] .shot figcaption .lt { display: inline; }
 :root[data-theme="light"] .shot figcaption .dk { display: none; }
 :root[data-theme="light"] .shot img { filter: saturate(.95) brightness(.99); }
-/* architecture evolution tile: on hover it cycles v4.1 <-> v5.0 within the current theme */
+/* architecture evolution tile: on hover it cycles v4.1 <-> v5.1 within the current theme */
 .shot.evo img.old { opacity: 0; }
 .shot.evo.show-old img.dk.old { opacity: 1; }
 .shot.evo.show-old img.dk.new { opacity: 0; }
@@ -866,8 +866,8 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
       <ul class="hero-stats">
         <li><div class="n" data-count="400" data-suffix="+">400+</div><div class="l">Mainframe tables unloaded</div></li>
         <li><div class="n" data-count="2">2</div><div class="l">AWS pipelines run live</div></li>
-        <li><div class="n" data-count="410">410</div><div class="l">Automated tests</div></li>
-        <li><div class="n" data-count="27">27</div><div class="l">Real failures fixed and written up</div></li>
+        <li><div class="n" data-count="456">456</div><div class="l">Automated tests</div></li>
+        <li><div class="n" data-count="33">33</div><div class="l">Real failures fixed and written up</div></li>
       </ul>
     </div>
   </section>
@@ -889,9 +889,10 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
           <li><span class="yr">2025</span><span class="t">AWS Certified Cloud Practitioner</span><span class="d">CLF-C02</span></li>
           <li><span class="yr">Before AWS</span><span class="t">Local pipelines</span><span class="d">Airflow + Spark batch pipeline, Kafka + Spark streaming pipeline, SQL Server star-schema warehouse.</span></li>
           <li><span class="yr">2026</span><span class="t">Batch lakehouse on AWS</span><span class="d">Terraform, Step Functions, Glue, Redshift Serverless, dbt, Iceberg.</span></li>
-          <li><span class="yr">Oct 2026</span><span class="t">Connected-car telemetry on AWS</span><span class="d">IoT Core, Kinesis Data Streams, Firehose, Lambda, Athena, DynamoDB, CloudFormation. Upgraded to a production design (v5.0), load- and resilience-tested on AWS.</span></li>
+          <li><span class="yr">Oct 2026</span><span class="t">Connected-car telemetry on AWS</span><span class="d">IoT Core, Kinesis Data Streams, Firehose, Lambda, Athena, DynamoDB, CloudFormation. Upgraded to a production-style design (v5.0), load- and resilience-tested on AWS.</span></li>
           <li><span class="yr">Oct 2026</span><span class="t">SpecFlow 1.1, tested in CI</span><span class="d">AI-assisted pipeline builder: DuckDB, Spark Structured Streaming on Kafka, OpenLineage, Gemini tool use, Terraform for AWS.</span></li>
           <li><span class="yr">Nov 2026</span><span class="t">Settle, live end to end</span><span class="d">Life-settlement planner on Google Cloud: BigQuery medallion, dbt, Pub/Sub streaming, Cloud Run, walk-forward ML (HMM, HAR, LSTM), Gemini, Firebase.</span></li>
+          <li><span class="yr">Dec 2026</span><span class="t">Both AWS pipelines upgraded</span><span class="d">Title history as SCD Type 2 in Iceberg, dbt inside the VPC, replay of failed readings, deployment by GitHub Actions with approval. The batch run went from 9 min 56 s to 2 min 35 s.</span></li>
           <li class="now"><span class="yr">Now</span><span class="t">Moving into data engineering</span><span class="d">Building on AWS, every week.</span></li>
         </ol>
       </div>
@@ -916,7 +917,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
             </li>
             <li class="step" data-metal="g">
               <div class="hd"><span class="k metal-g">Gold</span><h3>Serve tables people can trust.</h3></div>
-              <div class="bd"><div><p>Aggregates in Redshift and Iceberg, SQL reports in Athena, the latest state of each car in DynamoDB. Each one sits behind tests that run on every push.</p><code>gold.category_daily_summary · 27 dbt tests</code></div></div>
+              <div class="bd"><div><p>Aggregates in Redshift and Iceberg, SQL reports in Athena, the latest state of each car in DynamoDB. Each one sits behind tests that run on every push.</p><code>gold.category_daily_summary · 29 dbt tests</code></div></div>
             </li>
           </ol>
         </div>
@@ -968,9 +969,9 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
       <article class="proj" id="telemetry">
         <div class="proj-head">
           <div>
-            <div class="tags"><span class="tag">IoT · streaming</span><span class="tag">Kinesis</span><span class="tag">CloudFormation</span><span class="tag">v5.0 · Oct 2026</span></div>
+            <div class="tags"><span class="tag">IoT · streaming</span><span class="tag">Kinesis</span><span class="tag">CloudFormation</span><span class="tag">v5.1 · Dec 2026</span></div>
             <h3 class="ttl">Connected-car telemetry on AWS</h3>
-            <p class="sub">Tyre pressure, pedal and fuel readings from simulated cars, sent over MQTT. The pipeline validates each reading, stores the history as Parquet for SQL, keeps the newest valid state of every car, e-mails an alert when a tyre drops below 28 psi, notices when a car goes silent and answers questions in plain English. Version 5.0 rebuilt it on a Kinesis stream after I worked out where the first design would stop scaling.</p>
+            <p class="sub">Tyre pressure, pedal and fuel readings from simulated cars, sent over MQTT. The pipeline validates each reading, stores the history as Parquet for SQL, keeps the newest valid state of every car, e-mails an alert when a tyre drops below 28 psi, notices when a car goes silent and answers questions in plain English. Version 5.0 rebuilt it on a Kinesis stream after I worked out where the first design would stop scaling. Version 5.1 keeps every reading that fails its retries and can replay it.</p>
           </div>
           <div class="links"><a class="btn" href="https://github.com/Arjun-M-101/connected-car-telemetry-aws" target="_blank" rel="noopener">Code <span class="arr">↗</span></a></div>
         </div>
@@ -992,27 +993,27 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
           <div><div class="n">6,000</div><div class="l">readings from 100 cars in a load test, 0 errors</div></div>
           <div><div class="n">4.1 s</div><div class="l">p95 from car to latest state in DynamoDB</div></div>
           <div><div class="n">11/11</div><div class="l">real-world resilience checks passed on AWS</div></div>
-          <div><div class="n">109</div><div class="l">pytest tests + cfn-lint in GitHub Actions</div></div>
+          <div><div class="n">115</div><div class="l">pytest tests + cfn-lint in GitHub Actions</div></div>
         </div>
         <ul class="feat" data-reveal>
           <li><span><b>One certificate per car.</b> A device can publish only to its own topic, and every rule reads the vehicle ID from the topic. A spoofing test was rejected by AWS IoT.</span></li>
           <li><span><b>Schema drift without data loss.</b> The validation Lambda types and range-checks fields, keeps unknown fields in <span class="mono">extras</span> and flags problems in <span class="mono">dq_issues</span>.</span></li>
           <li><span><b>A chatbot that can't write SQL.</b> Gemini chooses one of seven read-only queries and phrases the result. Prompt injection has nothing to inject into.</span></li>
           <li><span><b>Built for what real cars do.</b> Late and duplicate readings can't move the state backwards, a wrong device clock is rejected, impossible values are never stored, and alerts use a cool-down and hysteresis instead of one e-mail per reading.</span></li>
-          <li><span><b>Failures are visible.</b> Retries, then a dead-letter queue; 11 alarms for throttling, lag, Parquet conversion and Lambda errors; an offline check e-mails when cars go silent.</span></li>
+          <li><span><b>Failures are visible.</b> After the last retry the whole reading is kept in S3 and can be replayed; 11 alarms for throttling, lag, Parquet conversion and Lambda errors; an offline check e-mails when cars go silent.</span></li>
         </ul>
         <div class="describe cmp" data-reveal>
           <div class="bar"><i></i><i></i><i></i><span class="q"><b>COMPARE</b> v4_1 WITH v5_0;</span></div>
           <div class="tbl">
             <table>
-              <thead><tr><th>limit</th><th>v4.1 (proof of concept)</th><th>v5.0 (production design)</th></tr></thead>
+              <thead><tr><th>limit</th><th>v4.1 (proof of concept)</th><th>v5.0 (production-style)</th></tr></thead>
               <tbody>
                 <tr><td>throughput</td><td>about 1,000 cars: Firehose Direct PUT allows 1,000 requests/s per stream in Mumbai, one per message</td><td>Kinesis stream in front: 1,000 records/s per shard, ON_DEMAND scales automatically</td></tr>
                 <tr><td>rule budget</td><td>3 IoT rules ran on every message</td><td>1 rule, 3x the headroom in the same quota</td></tr>
                 <tr><td>correctness</td><td>a late or replayed reading overwrote newer state</td><td>newest valid reading wins, times compared in ms, future clocks rejected</td></tr>
                 <tr><td>alerts</td><td>one e-mail per low reading</td><td>first alert, reminder every 15 min, back to normal at 29 psi</td></tr>
                 <tr><td>query cost</td><td>JSON: Athena reads every column</td><td>Parquet: only the columns a query needs</td></tr>
-                <tr><td>failures</td><td>error log only, no replay</td><td>retries, dead-letter queue, 24 h replay, 12 alarms</td></tr>
+                <tr><td>failures</td><td>error log only, no replay</td><td>retries, dead-letter queue, 24 h replay, 11 alarms</td></tr>
               </tbody>
             </table>
           </div>
@@ -1021,7 +1022,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
         <div class="evidence">
           <div class="cap"><span>Evidence from the live AWS run</span><span>Click to enlarge</span></div>
           <div class="shots">
-            <button class="shot contain pair evo" data-full="img/tel-arch.webp" data-cap="Architecture v5.0 with AWS icons: one CloudFormation stack, 45 resources" data-full-light="img/tel-arch-light.webp" data-old-full="img/tel-arch-v41.webp" data-old-full-light="img/tel-arch-v41-light.webp" data-old-cap="Architecture v4.1 (before the upgrade): three IoT rules straight to Firehose, SNS and DynamoDB, 30 resources" aria-label="Architecture diagram, v5.0; hover to compare with v4.1"><img class="dk new" src="img/tel-arch.webp" alt="Telemetry architecture diagram v5.0" loading="lazy" style="background:#081932"><img class="lt new" src="img/tel-arch-light.webp" alt="" aria-hidden="true" loading="lazy" style="background:#fefefe"><img class="dk old" src="img/tel-arch-v41.webp" alt="" aria-hidden="true" loading="lazy" style="background:#05142b"><img class="lt old" src="img/tel-arch-v41-light.webp" alt="" aria-hidden="true" loading="lazy" style="background:#fefefe"><span class="evo-tag" aria-hidden="true"><b class="v-old">v4.1</b><i></i><b class="v-new">v5.0</b></span><figcaption><span class="evo-cap">Architecture v5.0</span><span class="evo-hint"> · hover: v4.1 → v5.0</span></figcaption></button>
+            <button class="shot contain pair evo" data-full="img/tel-arch.webp" data-cap="Architecture v5.1 with AWS icons: one CloudFormation stack, 47 resources" data-full-light="img/tel-arch-light.webp" data-old-full="img/tel-arch-v41.webp" data-old-full-light="img/tel-arch-v41-light.webp" data-old-cap="Architecture v4.1 (before the upgrade): three IoT rules straight to Firehose, SNS and DynamoDB, 30 resources" aria-label="Architecture diagram, v5.1; hover to compare with v4.1"><img class="dk new" src="img/tel-arch.webp" alt="Telemetry architecture diagram v5.1" loading="lazy" style="background:#0f1b2d"><img class="lt new" src="img/tel-arch-light.webp" alt="" aria-hidden="true" loading="lazy" style="background:#fefefe"><img class="dk old" src="img/tel-arch-v41.webp" alt="" aria-hidden="true" loading="lazy" style="background:#05142b"><img class="lt old" src="img/tel-arch-v41-light.webp" alt="" aria-hidden="true" loading="lazy" style="background:#fefefe"><span class="evo-tag" aria-hidden="true"><b class="v-old">v4.1</b><i></i><b class="v-new">v5.1</b></span><figcaption><span class="evo-cap">Architecture v5.1</span><span class="evo-hint"> · hover: v4.1 → v5.1</span></figcaption></button>
             <button class="shot" data-full="img/tel-loadtest.webp" data-cap="Load test: 100 cars, 6,000 of 6,000 readings, 0 errors, latest state p95 4.1 s"><img src="img/tel-loadtest-frame.webp" alt="Load test result" loading="lazy"><figcaption>Load test</figcaption></button>
             <button class="shot" data-full="img/tel-resilience.webp" data-cap="Resilience test on AWS: late, duplicate, future-clock and impossible readings, hysteresis: 11 of 11 passed"><img src="img/tel-resilience-frame.webp" alt="Resilience test result" loading="lazy"><figcaption>Resilience test</figcaption></button>
             <button class="shot" data-full="img/tel-alarms.webp" data-cap="CloudWatch: 11 alarms, all OK after the test runs"><img src="img/tel-alarms.webp" alt="CloudWatch alarms" loading="lazy"><figcaption>11 alarms OK</figcaption></button>
@@ -1038,7 +1039,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
           <div>
             <div class="tags"><span class="tag">Batch · lakehouse</span><span class="tag">Terraform</span><span class="tag">2026</span></div>
             <h3 class="ttl">Event-driven batch lakehouse on AWS</h3>
-            <p class="sub">YouTube trending data from several countries goes through Bronze, Silver and Gold on AWS. Uploading a file starts the whole run. A data-quality gate decides whether the file is trusted, and the Gold layer feeds a private warehouse, an Iceberg table and a QuickSight dashboard. Every resource is Terraform.</p>
+            <p class="sub">YouTube trending data from several countries goes through Bronze, Silver and Gold on AWS. Uploading a file starts the whole run. A data-quality gate decides whether the file is trusted; only then is it written to the Iceberg tables. Gold feeds a private warehouse and a QuickSight dashboard, and a history table keeps every title a video had. Terraform builds the infrastructure.</p>
           </div>
           <div class="links"><a class="btn" href="https://github.com/Arjun-M-101/event-driven-batch-lakehouse-on-aws" target="_blank" rel="noopener">Code <span class="arr">↗</span></a></div>
         </div>
@@ -1046,35 +1047,35 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
           <ol>
             <li><div class="node"><b>S3 upload</b><span>Bronze</span></div><div class="pipe"></div></li>
             <li><div class="node"><b>Lambda</b><span>event trigger</span></div><div class="pipe"></div></li>
-            <li><div class="node hi"><b>Step Functions</b><span>12 states · retries</span></div><div class="pipe"></div></li>
+            <li><div class="node hi"><b>Step Functions</b><span>15 states · retries</span></div><div class="pipe"></div></li>
             <li><div class="node"><b>Glue · PySpark</b><span>Bronze → Silver</span></div><div class="pipe"></div></li>
             <li><div class="node hi"><b>DQ gate</b><span>validity ≥ 0.95</span></div><div class="pipe"></div></li>
             <li><div class="node"><b>Glue · PySpark</b><span>Silver → Gold</span></div><div class="pipe"></div></li>
             <li><div class="branch">
-              <div class="node"><b>Redshift Serverless</b><span>private · dbt models</span></div>
-              <div class="node"><b>Iceberg on S3</b><span>Athena time travel</span></div>
+              <div class="node"><b>Redshift Serverless</b><span>private · dbt in the VPC</span></div>
+              <div class="node"><b>Iceberg on S3</b><span>history · Athena time travel</span></div>
             </div><div class="pipe"></div></li>
             <li><div class="node"><b>QuickSight</b><span>VPC connection</span></div></li>
           </ol>
         </div>
         <div class="flow-note">Scroll sideways to see the whole flow →</div>
         <div class="pstats" data-reveal>
-          <div><div class="n">100%</div><div class="l">of the infrastructure in Terraform</div></div>
-          <div><div class="n">83 + 27</div><div class="l">unit tests and dbt tests</div></div>
+          <div><div class="n">2:35<small> min</small></div><div class="l">for one India run, down from 9 min 56 s</div></div>
+          <div><div class="n">120 + 29</div><div class="l">unit tests and dbt tests</div></div>
           <div><div class="n">0</div><div class="l">NAT gateways: VPC endpoints only</div></div>
-          <div><div class="n">12</div><div class="l">real production problems fixed and documented</div></div>
+          <div><div class="n">22</div><div class="l">real problems fixed and documented</div></div>
         </div>
         <ul class="feat" data-reveal>
           <li><span><b>Quarantine with a reason.</b> Rejected rows land in S3 partitioned by reason code, so nothing is dropped and every rejection can be explained.</span></li>
-          <li><span><b>Incremental Gold.</b> An S3 watermark, filtered Spark reads and a Redshift <span class="mono">MERGE</span>, with full refresh kept as the safe default.</span></li>
-          <li><span><b>Iceberg alongside the warehouse.</b> A second, independent Gold copy with ACID commits and snapshot history, queried from Athena.</span></li>
-          <li><span><b>Private by default.</b> Redshift has no public endpoint. dbt runs through a script that opens it to one IP, runs, then closes it again.</span></li>
+          <li><span><b>History that answers questions.</b> A Type 2 dimension keeps every title of a video with its dates: 22,656 videos, 428 changes. A join on the dates shows which title earned the views.</span></li>
+          <li><span><b>Iceberg as the lake format.</b> Silver, Gold and the history are Iceberg tables with ACID commits and snapshots, queried from Athena without the warehouse.</span></li>
+          <li><span><b>Private by default.</b> Redshift has no public endpoint. dbt runs in CodeBuild inside the VPC as the last step of every run.</span></li>
         </ul>
         <div class="evidence">
           <div class="cap"><span>Evidence from the live AWS run</span><span>Click to enlarge</span></div>
           <div class="shots">
-            <button class="shot contain pair" data-full="img/lh-arch.webp" data-cap="Architecture: event-driven Bronze, Silver, Gold on AWS" data-full-light="img/lh-arch-light.webp"><img class="dk" src="img/lh-arch.webp" alt="Lakehouse architecture diagram" loading="lazy" style="background:#050c1a"><img class="lt" src="img/lh-arch-light.webp" alt="" aria-hidden="true" loading="lazy" style="background:#fefefe"><figcaption>Architecture</figcaption></button>
-            <button class="shot" data-full="img/lh-stepfn.webp" data-cap="Step Functions run that succeeded, including the DQ gate branch"><img class="dk" src="img/lh-stepfn-frame.webp" alt="Step Functions graph" loading="lazy"><figcaption>Step Functions run</figcaption></button>
+            <button class="shot contain pair" data-full="img/lh-arch.webp" data-cap="Architecture: event-driven Bronze, Silver, Gold on AWS" data-full-light="img/lh-arch-light.webp"><img class="dk" src="img/lh-arch.webp" alt="Lakehouse architecture diagram" loading="lazy" style="background:#0f1b2d"><img class="lt" src="img/lh-arch-light.webp" alt="" aria-hidden="true" loading="lazy" style="background:#fefefe"><figcaption>Architecture</figcaption></button>
+            <button class="shot" data-full="img/lh-stepfn.webp" data-cap="First version (September 2026): a Step Functions run that succeeded, including the quality-gate branch"><img class="dk" src="img/lh-stepfn-frame.webp" alt="Step Functions graph" loading="lazy"><figcaption>Step Functions run (first version)</figcaption></button>
             <button class="shot" data-full="img/lh-quicksight.webp" data-cap="QuickSight: total views by category from the Gold table"><img class="dk" src="img/lh-quicksight-frame.webp" alt="QuickSight bar chart" loading="lazy"><figcaption>QuickSight dashboard</figcaption></button>
             <button class="shot" data-full="img/lh-dbt.webp" data-cap="dbt lineage from Gold to the fact model"><img class="dk" src="img/lh-dbt-frame.webp" alt="dbt lineage graph" loading="lazy"><figcaption>dbt lineage</figcaption></button>
             <button class="shot" data-full="img/lh-iceberg.webp" data-cap="Athena querying the Iceberg table's snapshot history"><img src="img/lh-iceberg.webp" alt="Athena Iceberg history query" loading="lazy"><figcaption>Iceberg time travel</figcaption></button>
@@ -1092,7 +1093,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
             <h4>The quality gate failed a file that was perfectly valid.</h4>
             <dl>
               <dt>Saw</dt><dd>The India file failed the 95% gate with zero invalid rows.</dd>
-              <dt>Cause</dt><dd>4,894 exact duplicates (13.1%) were scored as if they were corrupt.</dd>
+              <dt>Cause</dt><dd>4,894 duplicate rows (13.1%) were scored as if they were corrupt.</dd>
               <dt>Fix</dt><dd>Changed the metric, not the threshold: <code>validity = (clean + duplicates) / total</code>. Duplicates are still quarantined.</dd>
             </dl>
           </article>
@@ -1138,7 +1139,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
             <dl>
               <dt>Saw</dt><dd>dbt timed out after four minutes, while Data API checks had just passed.</dd>
               <dt>Cause</dt><dd>The Data API uses the control plane. dbt uses the network, and the workgroup was private because a later step had run first.</dd>
-              <dt>Fix</dt><dd>A script that opens the workgroup to one IP, runs dbt, and closes it again.</dd>
+              <dt>Fix</dt><dd>First a script that opened the workgroup to one IP for dbt. Since December, dbt runs inside the VPC and the warehouse stays private.</dd>
             </dl>
           </article>
           <article class="inc" data-reveal>
@@ -1761,7 +1762,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
   new MutationObserver(function () { if (!lb.hidden && lastFocus) lbFill(lastFocus); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
   function closeLb() { lb.hidden = true; document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); }
   document.querySelectorAll('.shot').forEach(function (b) { b.addEventListener('click', function () { openLb(b); }); });
-  // Architecture evolution: while hovered, cross-fade v4.1 <-> v5.0 in the current theme.
+  // Architecture evolution: while hovered, cross-fade v4.1 <-> v5.1 in the current theme.
   // The lightbox opens whichever version is showing.
   document.querySelectorAll('.shot.evo').forEach(function (b) {
     var t = null, cap = b.querySelector('.evo-cap');
@@ -1771,14 +1772,14 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
       var v = old ? OLD : NEW;
       b.classList.toggle('show-old', old);
       b.dataset.full = v.full; b.dataset.fullLight = v.light; b.dataset.cap = v.cap;
-      cap.textContent = old ? 'Architecture v4.1 (before)' : 'Architecture v5.0 (now)';
+      cap.textContent = old ? 'Architecture v4.1 (before)' : 'Architecture v5.1 (now)';
     }
     function start() {
       if (t) return;
       show(true);
       t = setInterval(function () { show(!b.classList.contains('show-old')); }, 2600);
     }
-    function stop() { clearInterval(t); t = null; show(false); cap.textContent = 'Architecture v5.0'; }
+    function stop() { clearInterval(t); t = null; show(false); cap.textContent = 'Architecture v5.1'; }
     b.addEventListener('mouseenter', start); b.addEventListener('mouseleave', stop);
     b.addEventListener('click', function () { setTimeout(stop, 0); });
   });
