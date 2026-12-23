@@ -303,6 +303,16 @@ header.nav.solid { background: rgba(var(--ink-rgb),.72); backdrop-filter: blur(1
 .diff .bad { color: var(--bronze); } .diff .good { color: var(--gold); }
 .diff em { font-style: normal; color: var(--muted); }
 .diff small { display: block; font-size: 11px; color: var(--muted); margin-top: 4px; letter-spacing: .04em; }
+.case.wide { grid-column: 1 / -1; }
+.evo { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.evo li { border-top: 2px solid var(--bronze); padding-top: 14px; }
+.evo li:nth-child(n+3) { border-color: var(--gold); }
+.evo li:last-child { border-top-style: dashed; }
+.evo .yr { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.evo h4 { margin: 6px 0 8px; font-size: 1.05rem; }
+.evo p { font-size: .95rem; }
+@media (max-width: 1000px) { .evo { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .evo { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 860px) { .cases { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- projects ---------- */
@@ -864,7 +874,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
         <div class="scroll-cue"><i></i>Scroll: raw data first</div>
       </div>
       <ul class="hero-stats">
-        <li><div class="n" data-count="400" data-suffix="+">400+</div><div class="l">Mainframe tables unloaded</div></li>
+        <li><div class="n" data-count="640" data-suffix="+">640+</div><div class="l">Mainframe tables extracted for AWS</div></li>
         <li><div class="n" data-count="2">2</div><div class="l">AWS pipelines run live</div></li>
         <li><div class="n" data-count="456">456</div><div class="l">Automated tests</div></li>
         <li><div class="n" data-count="33">33</div><div class="l">Real failures fixed and written up</div></li>
@@ -933,26 +943,36 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
       <h2 data-decode>Moving a mainframe to the cloud.</h2>
       <div class="role"><span><b>Kyndryl Solutions</b> · Chennai</span><span>Database Administrator · Db2 z/OS</span><span>Cloud Data Migration &amp; Modernization</span><span>Sep 2023 – present</span></div>
       <div class="stats" data-reveal>
-        <div><div class="n" data-count="400" data-suffix="+">400+</div><div class="l">tables unloaded across two application landscapes</div></div>
+        <div><div class="n" data-count="640" data-suffix="+">640+</div><div class="l">tables extracted so far for the move to AWS</div></div>
         <div><div class="n">9.5M+</div><div class="l">rows in a single table moved in one batch</div></div>
-        <div><div class="n">430+<small> MB</small></div><div class="l">batches sent straight from z/OS Unix to S3</div></div>
-        <div><div class="n">~70<small> Mbps</small></div><div class="l">on the direct BPXBATCH route that replaced a multi-hop server path</div></div>
+        <div><div class="n">~3<small> days</small></div><div class="l">for my part of a 264-table batch, down from about 3 weeks (my estimate)</div></div>
+        <div><div class="n">0</div><div class="l">rejected rows in the first batch on the new method</div></div>
       </div>
       <div class="cases">
+        <article class="case wide" data-reveal>
+          <span class="kk">How the method evolved</span>
+          <h3>Each approach fixed the slowest part of the last one.</h3>
+          <ol class="evo">
+            <li><span class="yr">1 · May 2026</span><h4>By hand</h4><p>I extracted each table and the files moved through a shared drive. It worked, but it was slow, and some tables were rejected over date formats.</p></li>
+            <li><span class="yr">2 · Jul 2026</span><h4>Direct transfer (SFTP)</h4><p>Files went straight from the mainframe to Amazon S3, about 450 MB in under a minute. But a small staging area had to be cleared before every batch.</p></li>
+            <li><span class="yr">3 · Nov 2026</span><h4>Files picked up directly</h4><p>I estimated three weeks for 264 tables and suggested skipping the staging step. Now I create files in one fixed format and the consulting team takes them directly. The first batch had no rejected rows.</p></li>
+            <li><span class="yr">4 · Next, for production</span><h4>Live replication (CDC)</h4><p>We recommended a replication tool such as IBM IIDR. It copies only what changes and keeps both systems in sync, so the final switch needs little downtime.</p></li>
+          </ol>
+        </article>
         <article class="case" data-reveal>
           <span class="kk">The bug that became the template</span>
           <h3>Loads were failing quietly on dates.</h3>
-          <p>Db2 on z/OS wrote dates as MM/DD/YYYY. Db2 LUW on AWS expected ISO. The loads looked fine until they didn't. I traced the problem to the unload stage instead of the load, fixed the extraction format there, and that fix became the standard used in every later wave.</p>
+          <p>The mainframe wrote dates as MM/DD/YYYY. The database on AWS expected YYYY-MM-DD, so some tables were rejected. I traced the problem back to the extraction step and fixed it there. Every later wave reuses that fix.</p>
           <div class="diff" aria-label="Date format before and after">
-            <span class="bad">10/14/2026<small>z/OS unload</small></span><em>→</em><span class="good">2026-10-14<small>ISO for Db2 LUW</small></span>
+            <span class="bad">10/14/2026<small>mainframe</small></span><em>→</em><span class="good">2026-10-14<small>AWS</small></span>
           </div>
         </article>
         <article class="case" data-reveal>
           <span class="kk">Around the migration</span>
           <ul class="feat" style="grid-template-columns:minmax(0,1fr);margin:0">
-            <li><span>Unloads with Db2 UNLOAD JCLs: <b>EBCDIC to ASCII</b>, packed-decimal translation and partition handling.</span></li>
+            <li><span>Text, date and number formats converted during extraction, then <b>row counts matched</b> on both sides.</span></li>
             <li><span>Load completeness and rejections tracked in Jira through checkpoint reviews with consulting leadership and the client; formally appreciated by the Associate Partner.</span></li>
-            <li><span>Led SOX and ITGC audit evidence with SQL against Db2 system catalogs. <b>Kyndryl Eminence Award</b> for data governance and system availability.</span></li>
+            <li><span>Led SOX and ITGC audit evidence with SQL. <b>Kyndryl Eminence Award</b> for data governance and system availability.</span></li>
           </ul>
         </article>
       </div>
