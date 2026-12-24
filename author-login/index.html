@@ -31,8 +31,7 @@ button, input { font: inherit; color: inherit; } :focus-visible { outline: 2px s
 .btn:hover { border-color: var(--gold); } .btn.solid { background: var(--fill); border-color: var(--fill); color: var(--on); font-weight: 600; }
 .btn:disabled { opacity: .45; cursor: default; } .btn.text { border-color: transparent; padding-inline: 12px; }
 .gate { max-width: 420px; margin: clamp(40px, 12vh, 120px) auto; padding: 0 16px; display: grid; gap: 18px; }
-.gate h1 { font-size: 1.9rem; line-height: 1.15; font-weight: 800; } .gate form { display: grid; gap: 14px; }
-label.f { display: grid; gap: 6px; font-size: .92rem; } label.f input { min-height: 48px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); padding: 10px 14px; font-size: 16px; }
+.gate h1 { font-size: 1.9rem; line-height: 1.15; font-weight: 800; }
 .muted { color: var(--muted); } .small { font-size: .88rem; }
 .msg { padding: 12px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); } .msg.bad { border-color: var(--bad); color: var(--bad); } .msg.ok { border-color: var(--ok); color: var(--ok); }
 .dash { display: grid; grid-template-columns: minmax(340px, 460px) minmax(0, 1fr); gap: clamp(20px, 3vw, 40px); padding: 26px clamp(16px, 3vw, 36px) 120px; align-items: start; }
@@ -63,11 +62,7 @@ label.f { display: grid; gap: 6px; font-size: .92rem; } label.f input { min-heig
   <section class="gate" id="gate">
     <h1>Author page</h1>
     <p class="muted" id="gateNote">Checking…</p>
-    <form id="form" hidden>
-      <label class="f">Email<input type="email" id="email" autocomplete="username" required></label>
-      <label class="f">Password<input type="password" id="pass" autocomplete="current-password" required></label>
-      <button class="btn solid" id="in" type="submit">Sign in</button>
-    </form>
+    <button class="btn solid" id="in" type="button" hidden>Sign in with Google</button>
     <p class="msg bad" id="gateErr" role="alert" hidden></p>
   </section>
   <section class="dash" id="dash" hidden>
@@ -86,9 +81,9 @@ label.f { display: grid; gap: 6px; font-size: .92rem; } label.f input { min-heig
 <script>
 (function () {
   'use strict';
-  /* Sign-in uses the same author account as Settle. The web config comes from Firebase Hosting, so no key is kept in this repository.
+  /* Sign-in is the author's Google account, the same one as in Settle. The web config comes from Firebase Hosting, so no key is kept in this repository.
      Only the account listed at admin/owners can write public/portfolio (see firestore.rules in the Settle project). */
-  var $ = function (id) { return document.getElementById(id); }, KEY = '', REFRESH = 'am_author', tok = null, exp = 0, live = [], draft = [], when = 0, view = innerWidth < 700 ? 'phone' : 'desk', focus = '', busy = false;
+  var $ = function (id) { return document.getElementById(id); }, KEY = '', CFG = null, REFRESH = 'am_author', tok = null, exp = 0, live = [], draft = [], when = 0, view = innerWidth < 700 ? 'phone' : 'desk', focus = '', busy = false;
   var BASE = SITE.url.replace(/public\/portfolio$/, '');
   var GROUPS = [
     ['Projects', 'Turning one off also updates the totals, lists and sentences that mention it.', [
@@ -110,9 +105,10 @@ label.f { display: grid; gap: 6px; font-size: .92rem; } label.f input { min-heig
   function fail(code) { var e = new Error(code); e.code = code; return e; }
   function say(e) {
     var c = String(e && (e.code || e.message) || '');
-    if (/INVALID_LOGIN|INVALID_PASSWORD|EMAIL_NOT_FOUND|INVALID_EMAIL/.test(c)) return 'Email or password is incorrect.';
-    if (/TOO_MANY/.test(c)) return 'Too many attempts. Wait a few minutes and try again.';
-    if (/NOT_AUTHOR/.test(c)) return 'This account is not the author, so it cannot change anything.';
+    if (/popup-closed|cancelled-popup/.test(c)) return 'Sign-in was closed before it finished. Try again.';
+    if (/popup-blocked/.test(c)) return 'The browser blocked the Google window. Allow pop-ups for this site and try again.';
+    if (/unauthorized-domain/.test(c)) return 'This site is not on the allowed list yet: Firebase, Authentication, Settings, Authorized domains.';
+    if (/NOT_AUTHOR/.test(c)) return 'That Google account is not the author. Choose the one that owns Settle.';
     if (/RULES/.test(c)) return 'Not saved: the database rule for the portfolio is not in place yet. Run Settle-Update once, then publish again.';
     if (/EXPIRED|INVALID_REFRESH|DISABLED|USER_NOT/.test(c)) return 'You were signed out. Sign in again.';
     if (/fetch|network|CONFIG/i.test(c)) return 'No connection to the database. Check the internet and try again.';
@@ -125,7 +121,7 @@ label.f { display: grid; gap: 6px; font-size: .92rem; } label.f input { min-heig
   function config() {
     if (KEY) return Promise.resolve();
     return new Promise(function (ok, no) {
-      window.firebase = { initializeApp: function (c) { KEY = c.apiKey; } };
+      window.firebase = { initializeApp: function (c) { KEY = c.apiKey; CFG = c; } };
       var s = document.createElement('script'); s.src = 'https://settle-app.web.app/__/firebase/init.js'; s.onload = function () { KEY ? ok() : no(fail('CONFIG')); }; s.onerror = function () { s.remove(); no(fail('CONFIG')); }; document.head.appendChild(s);
     });
   }
@@ -143,9 +139,9 @@ label.f { display: grid; gap: 6px; font-size: .92rem; } label.f input { min-heig
       if (r.status === 404 || r.status === 403) return null; if (!r.ok) throw fail('HTTP ' + r.status); return r.json();
     }).then(function (d) { live = d ? SITE.parse(d) : []; draft = live.slice(); when = d && d.fields && d.fields.updatedAt ? +d.fields.updatedAt.integerValue : 0; });
   }
-  function gate(note, err) { show('dash', false); show('bar', false); show('out', false); show('gate', true); show('form', true); $('gateNote').textContent = note; show('gateErr', !!err); $('gateErr').textContent = err || ''; }
+  function gate(note, err) { show('dash', false); show('bar', false); show('out', false); show('gate', true); show('in', true); $('gateNote').textContent = note; show('gateErr', !!err); $('gateErr').textContent = err || ''; }
   function enter() { return check().then(load).then(function () { show('gate', false); show('dash', true); show('bar', true); show('out', true); draw(); preview(); }); }
-  var NOTE = 'Use the same email and password as your Settle author page.';
+  var NOTE = 'Use the Google account that owns Settle.';
 
   function draw() {
     $('when').textContent = when ? 'Last published ' + new Date(when).toLocaleString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' }) : 'Nothing published yet, so visitors see everything.';
@@ -194,15 +190,24 @@ label.f { display: grid; gap: 6px; font-size: .92rem; } label.f input { min-heig
     }).then(function (r) { if (r.status === 403) throw fail('RULES'); if (r.status === 401) throw fail('EXPIRED'); if (!r.ok) throw fail('HTTP ' + r.status); busy = false; live = next; when = at; before = null; draw(); preview(); status('Published. Visitors see it on their next page load.'); })
       .catch(function (e) { busy = false; status(); status(say(e)); });
   });
-  $('form').addEventListener('submit', function (e) {
-    e.preventDefault(); $('in').disabled = true; show('gateErr', false);
-    config().then(function () { return post('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword', { email: $('email').value.trim(), password: $('pass').value, returnSecureToken: true }); })
-      .then(function (j) { tok = j.idToken; exp = Date.now() + (+j.expiresIn - 120) * 1000; store(j.refreshToken); $('pass').value = ''; return enter(); })
-      .catch(function (err) { if (err.code === 'NOT_AUTHOR') { store(null); tok = null; } gate(NOTE, say(err)); }).then(function () { $('in').disabled = false; });
+  // The Google window has to open straight from the click, so everything it needs is loaded beforehand
+  var SDK = 'https://www.gstatic.com/firebasejs/12.19.0/', G = null, loading = null;
+  function google() {
+    if (!loading) loading = config().then(function () { return Promise.all([import(SDK + 'firebase-app.js'), import(SDK + 'firebase-auth.js')]); }).then(function (m) {
+      var A = m[1]; G = { A: A, auth: A.initializeAuth(m[0].initializeApp(CFG), { persistence: A.inMemoryPersistence, popupRedirectResolver: A.browserPopupRedirectResolver }) };
+    }).catch(function (e) { loading = null; throw fail(e.code || 'CONFIG'); });
+    return loading;
+  }
+  function popup() { var p = new G.A.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' }); return G.A.signInWithPopup(G.auth, p); }
+  $('in').addEventListener('click', function () {
+    $('in').disabled = true; show('gateErr', false);
+    (G ? popup() : google().then(popup)).then(function (r) { return r.user.getIdToken().then(function (t) { tok = t; exp = Date.now() + 55 * 60 * 1000; store(r.user.refreshToken); return enter(); }); })
+      .catch(function (e) { if (e.code === 'NOT_AUTHOR') { store(null); tok = null; } gate(NOTE, say(e)); }).then(function () { $('in').disabled = false; });
   });
   $('out').addEventListener('click', function () { store(null); tok = null; $('pv').contentWindow.location.replace('about:blank'); gate(NOTE); });
   window.addEventListener('beforeunload', function (e) { if (!$('dash').hidden && !same(draft, live)) { e.preventDefault(); e.returnValue = ''; } });
   [].forEach.call(document.querySelectorAll('[data-view]'), function (x) { x.setAttribute('aria-pressed', x.dataset.view === view ? 'true' : 'false'); });
+  google().catch(function () { /* said on click */ });
   if (saved()) enter().catch(function (e) { if (/EXPIRED|INVALID|DISABLED|USER_NOT|NOT_AUTHOR/.test(e.code || '')) store(null); gate(NOTE, say(e)); }); else gate(NOTE);
 })();
 </script>
