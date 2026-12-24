@@ -253,7 +253,7 @@ header.nav.solid { background: rgba(var(--ink-rgb),.72); backdrop-filter: blur(1
 
 
 /* ---------- method (sticky medallion) ---------- */
-.method { height: 420svh; }
+.method { height: 500svh; }
 .method .stage { position: sticky; top: 0; height: 100svh; display: flex; align-items: center; padding-top: 72px; }
 .method .stage .wrap { width: 100%; display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 1fr); gap: 40px; }
 .steps { list-style: none; margin: 30px 0 0; padding: 0; display: grid; gap: 14px; }
@@ -276,10 +276,12 @@ header.nav.solid { background: rgba(var(--ink-rgb),.72); backdrop-filter: blur(1
 .stage-label b { display: block; font-family: var(--display); font-size: clamp(3rem, 8vw, 7rem); letter-spacing: -.02em; line-height: 1; font-weight: 850;
   font-variation-settings: "wdth" 120; color: transparent; -webkit-text-stroke: 1.4px rgba(var(--text-rgb),.55); }
 @media (max-width: 860px) {
-  .method { height: 380svh; }
+  .method { height: 440svh; }
   .method .stage { align-items: flex-end; padding-bottom: 28px; }
   .method .stage .wrap { grid-template-columns: minmax(0, 1fr); }
   .stage-label { display: none; }
+  .method .step:not(.on) { opacity: 1; background: rgba(var(--ink-rgb), .78); }
+  .method .step:not(.on) h3 { opacity: .62; }
   .method h2 { font-size: clamp(1.7rem, 8vw, 2.4rem); }
   .steps { margin-top: 16px; gap: 8px; }
   .step { padding: 14px 16px; }
@@ -1848,12 +1850,12 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
     // first the camera turns and closes in on the racks, then it holds still, then they break into data
     var pz = Math.min(1, Math.max(0, (vh * 0.95 - mr.top) / (vh * 1.35)));
     state.pose = pz * pz * pz * (pz * (pz * 6 - 15) + 10);
-    var mix = smooth01(0.22, 0.48, p) + smooth01(0.60, 0.86, p);
+    var mix = smooth01(0.18, 0.40, p) + smooth01(0.56, 0.80, p);
     var cr = contact.getBoundingClientRect();
     mix += smooth01(vh * 1.1, vh * 0.15, cr.top);
     state.mix = mix;
 
-    var idx = p < 0.38 ? 0 : (p < 0.74 ? 1 : 2);
+    var idx = p < 0.31 ? 0 : (p < 0.69 ? 1 : 2);
     if (idx !== lastStep) {
       lastStep = idx;
       steps.forEach(function (s, i) { s.classList.toggle('on', i === idx); });
@@ -1885,13 +1887,21 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
     var dpr = Math.min(window.devicePixelRatio || 1, 1.75);
 
     var VS_RA = -0.62;
+    var RIB = ['vec3 rib(float x, float k, float v, float t){ float a = k*1.7;',
+      '  float y = (k - 2.0)*1.35 + sin(x*0.30 + a + t*0.42)*0.95 + sin(x*0.13 - a*1.3 + t*0.22)*0.8;',
+      '  float z = sin(x*0.21 + a*2.1 + t*0.30)*2.0 - k*0.25;',
+      '  float ph = sin(x*0.24 + a*1.4 + t*0.33)*1.2 + 0.32*sin(x*0.62 - t*0.5 + a); float w = 0.86 + 0.34*sin(x*0.17 + a);',
+      '  float f = sin(v*4.4 + x*0.9 + t*0.8 + a)*0.13; return vec3(x, y + cos(ph)*v*w - sin(ph)*f, z + sin(ph)*v*w + cos(ph)*f); }'].join('\n');
+    var BREATHE = ['const float BASE = -2.6; const float HB = 0.36; const float GS = 1.42; const vec3 GO = vec3(0.0, 0.35, 0.0);',
+      'float breathe(vec2 c, float t){ return 1.0 + 0.17*sin(t*0.75 + c.x*0.85 + c.y*0.55) + 0.08*sin(t*1.25 - c.y*1.1); }'].join('\n');
+    var BARS = [];
     var VS = [
       'attribute vec3 aP0; attribute vec3 aP1; attribute vec3 aP2; attribute vec3 aP3; attribute float aR; attribute vec2 aS; attribute vec4 aK;',
       'uniform mat4 uModel; uniform mat4 uView; uniform mat4 uProj;',
       'uniform float uTime; uniform float uSolid; uniform mat4 uPose; uniform float uPz; uniform vec4 uRow; uniform vec2 uCut; uniform float uMix; uniform float uAlpha; uniform float uSize; uniform float uPixel; uniform vec2 uMouse;',
-      'varying vec3 vColor; varying float vA; varying float vS; varying float vW;',
+      'varying vec3 vColor; varying float vA; varying float vS; varying float vW; uniform vec2 uMet; uniform float uMet2;', RIB, BREATHE,
       'void main(){',
-      '  float fx = mod(aP1.x + uTime*(0.9 + aR*1.1) + 18.0, 36.0) - 18.0;',
+      '  float fx = mod(aP1.x + uTime*(0.9 + aR*1.1) + 25.0, 50.0) - 25.0;',
       '  vec3 p0 = aP0 + vec3(sin(uTime*0.55 + aR*40.0), cos(uTime*0.47 + aR*23.0), sin(uTime*0.41 + aR*11.0))*0.01;',
       '  float vis = 1.0;',
       '  float along = clamp((dot(aP0.xz - uRow.xy, uRow.zw) - 3.0) / 13.0, 0.0, 1.0);',   // the break-up sweeps along the row, left to right
@@ -1902,8 +1912,8 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
       '    vis = smoothstep(-Lr - 0.25, -Lr + 0.2, u); }',
       '  p0 = (uPose * vec4(p0, 1.0)).xyz;',
       '  if (aS.x > 0.5) vis *= 1.0 - smoothstep(8.5 + 5.0*uPz, 10.5 + 5.0*uPz, p0.z);',
-      '  vec3 p1 = vec3(fx, aP1.y + sin(fx*0.32 + aP1.z*2.0 + uTime*0.4)*0.55, aP1.z);',
-      '  vec3 p2 = aP2 + vec3(0.0, sin(uTime*0.9 + aP2.x*0.6 + aP2.z*0.5)*0.06, 0.0);',
+      '  vec3 p1 = rib(fx, aP1.y, aP1.z, uTime);',
+      '  vec3 p2 = aP2; p2.y = BASE + (p2.y - BASE)*breathe(floor(aP2.xz/1.05 + 0.5)*1.05, uTime); p2 = p2*GS + GO;',
       '  vec3 p3 = aP3 * (1.0 + sin(uTime*1.2 - length(aP3.xy)*1.4)*0.012);',
       '  vec3 cB = vec3(0.80,0.52,0.33); vec3 cS = vec3(0.70,0.77,0.82); vec3 cG = vec3(0.92,0.72,0.36); vec3 cM = vec3(1.0,0.79,0.43);',
       '  vec3 c0 = mix(cB, cM, aK.w);',   // status LEDs burn warm white-gold
@@ -1925,6 +1935,9 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
       '  gl_PointSize = uSize * (0.62 + aR*0.62) * mix(1.0, w, 0.55) * uPixel * min(14.0 / -mv.z, 1.75);',
       '  if (seg < 0.5) vf *= mix(1.0, smoothstep(uCut.x, uCut.y, gl_Position.x / gl_Position.w), uPz * (1.0 - t));',
       '  vColor = col * (0.86 + fract(aR*7.31)*0.28);',
+      '  float tw = 0.55 + 1.5*pow(0.5 + 0.5*sin(uTime*(1.5 + aR*4.0) + aR*97.0), 7.0); float sil = seg < 0.5 ? t : (seg < 1.5 ? 1.0 - t : 0.0), gol = seg < 0.5 ? 0.0 : (seg < 1.5 ? t : 1.0 - t);',
+      '  vf *= mix(1.0, tw*mix(0.75, 0.16, uMet2), sil*uMet.x) * mix(1.0, tw*0.07, gol*uMet.y);',
+      '  vf *= mix(1.0, mix(0.10, 1.0, smoothstep(uCut.x, uCut.y, gl_Position.x / gl_Position.w)), step(-1.5, uCut.x)*max(sil, gol));',
       '  vA = uAlpha * (0.72 + fract(aR*3.17)*0.42) * vf;',
       '}'
     ].join('\n');
@@ -2016,10 +2029,11 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
       cab.rect([a, y, LAP.z0 + 0.012], [LAP.w, 0, 0], [0, h2 * c, -h2 * s], 2.6, 0.9); cab.rect([a, y, LAP.z0], [LAP.w, 0, 0], [0, 0, LAP.z1 - LAP.z0], 1.8, 0.8); })();
 
     // ---- 3. gold bars: wireframe columns with level rings, standing on a floor grid
-    var barsS = new Shape(), G = 9, sp = 1.05, bw = 0.62, hb = bw / 2, base = -2.6;
+    var barsS = new Shape(), G = 9, sp = 1.05, bw = 0.72, hb = bw / 2, base = -2.6;
     for (var i = 0; i < G; i++) for (var j = 0; j < G; j++) {
-      var h = 0.5 + 4.1 * (0.5 + 0.5 * Math.sin(i * 0.72 + 1.3) * Math.cos(j * 0.58 - 0.4)) * (1 - 0.3 * Math.hypot(i - 4, j - 4) / 5.7);
+      var h = 0.7 + 5.0 * (0.5 + 0.5 * Math.sin(i * 0.72 + 1.3) * Math.cos(j * 0.58 - 0.4)) * (1 - 0.3 * Math.hypot(i - 4, j - 4) / 5.7);
       var bx = (i - (G - 1) / 2) * sp, bz = (j - (G - 1) / 2) * sp;
+      BARS.push([bx, bz, h, Math.min(1, Math.hypot(i - 4, j - 4) / 5.7)]);
       [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (q) { barsS.seg([bx + q[0] * hb, base, bz + q[1] * hb], [bx + q[0] * hb, base + h, bz + q[1] * hb], 1.15, 1.15); });
       barsS.rect([bx - hb, base + h, bz - hb], [bw, 0, 0], [0, 0, bw], 1.5, 1.35);
       barsS.rect([bx - hb, base, bz - hb], [bw, 0, 0], [0, 0, bw], 0.6, 0.75);
@@ -2060,7 +2074,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
         var cp = cabPts[n - nS - nD]; rackPt(cp[0], cp[1], cp[2], o); K[o4] = cp[3]; K[o4 + 3] = cp[4];
       }
       var L = 14, lane = n % L;
-      P1[o] = rnd() * 36 - 18; P1[o + 1] = (lane - (L - 1) / 2) * 0.42 + gauss() * 0.02; P1[o + 2] = Math.sin(lane * 1.7) * 1.6 + gauss() * 0.02;
+      P1[o] = rnd() * 50 - 25; P1[o + 1] = lane % 5; P1[o + 2] = (rnd() < 0.45 ? (rnd() < 0.5 ? -1 : 1) : rnd() * 2 - 1) * 1.02 + gauss() * 0.015;
       var bp = barPts[n]; P2[o] = bp[0]; P2[o + 1] = bp[1]; P2[o + 2] = bp[2]; K[o4 + 1] = bp[3];
       var mp = medPts[n]; P3[o] = mp[0]; P3[o + 1] = mp[1]; P3[o + 2] = mp[2]; K[o4 + 2] = mp[3];
     }
@@ -2073,7 +2087,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
     function bindPoints() { ATTR.forEach(function (a) { gl.bindBuffer(gl.ARRAY_BUFFER, a[1]); gl.enableVertexAttribArray(a[0]); gl.vertexAttribPointer(a[0], a[2], gl.FLOAT, false, 0, 0); }); }
     attr('aP0', P0, 3); attr('aP1', P1, 3); attr('aP2', P2, 3); attr('aP3', P3, 3); attr('aR', R, 1); attr('aS', S, 2); attr('aK', K, 4);
     var U = {};
-    ['uModel', 'uView', 'uProj', 'uTime', 'uMix', 'uAlpha', 'uSize', 'uPixel', 'uMouse', 'uLight', 'uSolid', 'uPose', 'uPz', 'uRow', 'uCut', 'uInk', 'uHalo', 'uGlow'].forEach(function (k) { U[k] = gl.getUniformLocation(prog, k); });
+    ['uModel', 'uView', 'uProj', 'uTime', 'uMix', 'uAlpha', 'uSize', 'uPixel', 'uMouse', 'uLight', 'uSolid', 'uPose', 'uPz', 'uRow', 'uCut', 'uMet', 'uMet2', 'uInk', 'uHalo', 'uGlow'].forEach(function (k) { U[k] = gl.getUniformLocation(prog, k); });
 
     // column-major mat4 helpers
     function mul(a, b) { var o = new Float32Array(16);
@@ -2129,7 +2143,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
         '  if (uLt > 0.5 && vM > 0.5 && vM < 1.5) { float q = clamp(max(e.r, max(e.g, e.b)), 0.0, 1.0); col = mix(mix(c, uBg, fog * 0.62), vec3(0.72, 0.42, 0.10), q); }',
         '  col += gold * smoothstep(mix(0.10, 0.05, uPz), 0.0, n - uDis) * step(0.001, uDis) * (uLt > 0.5 ? 0.0 : 0.9);',
         '  float a = uVis * smoothstep(uFade.x, uFade.y, vC.x);',
-        '  if (uFade.x < -2.0) a *= 1.0 - 0.85 * smoothstep(0.78, 0.93, vC.y);',
+        '  if (uFade.x < -2.0) a *= (1.0 - 0.85 * smoothstep(0.78, 0.93, vC.y)) * mix(1.0, mix(0.10, 1.0, smoothstep(0.04, 0.36, vC.y)), uPz);',
         '  if (uMir > 0.5) a *= 0.55 * exp(-(vP.y - uFloor) * 0.50);',
         '  gl_FragColor = vec4(mix(uBg, col, a), 1.0); }'
       ].join('\n');
@@ -2280,12 +2294,142 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
       };
     }
     var FADE = [-0.12, 0.22];
+    // ---- Silver and Gold as real metal: liquid chrome ribbons, towers of bullion, and star-shaped sparks
+    //      that keep rising until the medallion. All light comes from one small procedural studio.
+    function Metal() {
+      var ENV = [
+        'uniform float uT; uniform float uLt; uniform vec3 uBg; uniform vec2 uFade; uniform float uVis; uniform float uFloorK;',
+        'float bx(float x, float c, float w){ x = (x - c) / w; return exp(-x*x); }',
+        'vec3 studio(vec3 d){ d.x += 0.16 * sin(uT * 0.27); float up = smoothstep(-0.75, 0.95, d.y);',
+        '  vec3 c = mix(vec3(0.03, 0.04, 0.05), vec3(0.34, 0.38, 0.43), up * up);',
+        '  c += vec3(1.0, 0.98, 0.95) * (1.25 * bx(d.y, 0.46, 0.13) * smoothstep(-1.0, 0.1, d.x) + 0.95 * bx(d.x, -0.55, 0.11) + 0.75 * bx(d.x, 0.72, 0.07) * smoothstep(-0.5, 0.3, d.y));',
+        '  c += vec3(0.42, 0.47, 0.54) * bx(d.y, -0.34, 0.10); c *= 1.0 - 0.55 * bx(d.y, 0.06, 0.09); return c; }',
+        'float hs(vec3 p){ return fract(sin(dot(p, vec3(12.9898, 78.233, 37.719))) * 43758.5453); }'
+      ].join('\n');
+      function link(v, f, us, as) {
+        var p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, v)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, f)); gl.linkProgram(p);
+        if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+        var o = { p: p, u: {}, a: [] }; us.concat(['uT', 'uLt', 'uBg', 'uFade', 'uVis', 'uFloorK', 'uModel', 'uProj', 'uPx']).forEach(function (k) { o.u[k] = gl.getUniformLocation(p, k); });
+        as.forEach(function (a) { o.a.push([gl.getAttribLocation(p, a[0]), a[1]]); o.st = (o.st || 0) + a[1]; }); return o;
+      }
+      function buffer(arr) { var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(arr), gl.STATIC_DRAW); return b; }
+      function use(o, buf, c) {
+        gl.useProgram(o.p); gl.bindBuffer(gl.ARRAY_BUFFER, buf); var off = 0;
+        o.a.forEach(function (a) { if (a[0] >= 0) { gl.enableVertexAttribArray(a[0]); gl.vertexAttribPointer(a[0], a[1], gl.FLOAT, false, o.st * 4, off); } off += a[1] * 4; });
+        gl.uniformMatrix4fv(o.u.uModel, false, c.model); gl.uniformMatrix4fv(o.u.uProj, false, PROJ); gl.uniform1f(o.u.uT, c.t); gl.uniform1f(o.u.uLt, lt ? 1 : 0);
+        if (lt) gl.uniform3f(o.u.uBg, 244 / 255, 241 / 255, 234 / 255); else gl.uniform3f(o.u.uBg, 9 / 255, 13 / 255, 17 / 255);
+        gl.uniform2f(o.u.uFade, c.cut[0], c.cut[1]); gl.uniform1f(o.u.uPx, dpr); gl.uniform1f(o.u.uFloorK, c.ph);
+      }
+      var lt = false, VIEW = 'const float CZ = ' + CAMZ.toFixed(1) + ';';
+
+      // silver: five wide ribbons
+      var silver = link(['precision highp float; attribute vec3 aQ; uniform mat4 uModel; uniform mat4 uProj; uniform float uT; varying vec3 vN; varying vec3 vV; varying vec3 vQ; varying vec2 vC;', VIEW, RIB,
+        'void main(){ vec3 p = rib(aQ.x, aQ.y, aQ.z, uT); vec3 a = rib(aQ.x + 0.06, aQ.y, aQ.z, uT) - p; vec3 b = rib(aQ.x, aQ.y, aQ.z + 0.05, uT) - p;',
+        '  vN = mat3(uModel[0].xyz, uModel[1].xyz, uModel[2].xyz) * cross(a, b); vec4 w = uModel * vec4(p, 1.0); w.z -= CZ; vV = w.xyz; vQ = aQ; gl_Position = uProj * w; vC = gl_Position.xy / gl_Position.w; }'].join('\n'),
+        ['precision highp float; varying vec3 vN; varying vec3 vV; varying vec3 vQ; varying vec2 vC; uniform vec2 uEdge;', ENV,
+        'void main(){ float n = hs(floor(vec3(vQ.x * 9.0, vQ.y * 7.0, vQ.z * 9.0))); float x = vQ.x + n * 3.4 + vQ.y * 0.8; float d1 = uEdge.x - x, d0 = x - uEdge.y; if (d1 < 0.0 || d0 < 0.0) discard;',
+        '  vec3 V = normalize(vV), N = normalize(vN); if (dot(N, V) > 0.0) N = -N; vec3 R = reflect(V, N); float fr = pow(1.0 - max(dot(-V, N), 0.0), 4.0);',
+        '  vec3 e = studio(R); float l = dot(e, vec3(0.33)); vec3 c = e * vec3(0.90, 0.96, 1.04) + fr * vec3(0.55, 0.62, 0.70);',
+        '  c += vec3(0.10, 0.07, 0.16) * smoothstep(0.1, 0.9, sin(vQ.x * 0.35 + vQ.y * 2.0 + uT * 0.4)) * l;',                    // a breath of colour in the chrome
+        '  float run = bx(fract(vQ.x / 13.0 - uT * 0.11 + vQ.y * 0.23), 0.5, 0.035); c += vec3(0.95, 0.98, 1.0) * run * 0.75;',   // light running along the ribbon
+        '  if (uLt > 0.5) { c = mix(vec3(0.44, 0.48, 0.54), vec3(0.80, 0.83, 0.87), smoothstep(0.03, 0.42, l)); c = mix(c, vec3(1.0), smoothstep(0.40, 1.05, l + run * 0.7)); c = mix(c, vec3(0.66, 0.75, 0.88), fr * 0.35); }',
+        '  c += (uLt > 0.5 ? vec3(-0.25) : vec3(0.8, 0.9, 1.0)) * smoothstep(0.045, 0.0, 1.0 - abs(vQ.z));',
+        '  c += (uLt > 0.5 ? vec3(0.0) : vec3(1.0, 0.95, 0.85)) * (smoothstep(0.9, 0.0, d1) + smoothstep(0.9, 0.0, d0)) * 0.7;',
+        '  c = mix(c, uBg, smoothstep(-19.0, -25.0, vV.z) * 0.75); float a = uVis * mix(0.07, 1.0, smoothstep(uFade.x, uFade.y, vC.x)) * mix(1.0, mix(0.10, 1.0, smoothstep(0.04, 0.36, vC.y)), uFloorK); gl_FragColor = vec4(mix(uBg, c, a), 1.0); }'].join('\n'), ['uEdge'], [['aQ', 3]]);
+      var q = [], NX = isMobile ? 120 : 220, NV = 10;
+      for (var k = 0; k < 5; k++) for (var i = 0; i < NX; i++) for (var j = 0; j < NV; j++) {
+        var xa = -25 + 50 * i / NX, xb = -25 + 50 * (i + 1) / NX, va = -1 + 2 * j / NV, vb = -1 + 2 * (j + 1) / NV;
+        q.push(xa, k, va, xb, k, va, xb, k, vb, xa, k, va, xb, k, vb, xa, k, vb);
+      }
+      var sBuf = buffer(q), sN = q.length / 3;
+
+      // gold: a field of towers, each a stack of ingots with rounded edges
+      var gold = link(['precision highp float; attribute vec3 aP; attribute vec3 aN; attribute vec4 aB; uniform mat4 uModel; uniform mat4 uProj; uniform float uT; uniform float uGrow; uniform float uMir; varying vec3 vN; varying vec3 vV; varying vec3 vL; varying vec3 vF; varying vec4 vB; varying vec2 vC; varying vec3 vP;', VIEW, BREATHE,
+        'void main(){ float g = smoothstep(aB.w * 0.45, aB.w * 0.45 + 0.55, uGrow); g = g * (1.0 + 0.10 * sin(g * 3.1416)); float H = aB.z * breathe(aB.xy, uT) * g;',
+        '  vec3 p = vec3(aB.x + aP.x * HB, BASE + aP.y * H, aB.y + aP.z * HB); vP = p; vL = vec3(aP.x, aP.y * H, aP.z); vF = aN; vB = vec4(aB.xy, H, aB.w);',
+        '  if (uMir > 0.5) p.y = 2.0 * BASE - p.y; vec3 nn = aN; if (uMir > 0.5) nn.y = -nn.y; mat3 m = mat3(uModel[0].xyz, uModel[1].xyz, uModel[2].xyz); vN = m * nn;',
+        '  vec4 w = uModel * vec4(p * GS + GO, 1.0); w.z -= CZ; vV = w.xyz; gl_Position = uProj * w; vC = gl_Position.xy / gl_Position.w; }'].join('\n'),
+        ['precision highp float; varying vec3 vN; varying vec3 vV; varying vec3 vL; varying vec3 vF; varying vec4 vB; varying vec2 vC; varying vec3 vP; uniform mat4 uModel; uniform float uDis; uniform float uMir;', ENV,
+        'void main(){ float n = hs(floor(vP * 7.0)); if (n < uDis || vB.z < 0.01) discard;',
+        '  float ING = 0.62; float yc = vL.y / ING; float fy = fract(yc) * 2.0 - 1.0; vec3 b = vec3(0.0);',
+        '  if (abs(vF.y) > 0.5) { b.x = vL.x * 0.16 + sign(vL.x) * smoothstep(0.86, 1.0, abs(vL.x)); b.z = vL.z * 0.16 + sign(vL.z) * smoothstep(0.86, 1.0, abs(vL.z)); }',
+        '  else { float s = abs(vF.x) > 0.5 ? vL.z : vL.x; float bs = s * 0.24 + sign(s) * smoothstep(0.84, 1.0, abs(s)); if (abs(vF.x) > 0.5) b.z = bs; else b.x = bs; b.y = fy * 0.30 + sign(fy) * smoothstep(0.80, 1.0, abs(fy)) * 0.7; }',
+        '  if (uMir > 0.5) b.y = -b.y; mat3 m = mat3(uModel[0].xyz, uModel[1].xyz, uModel[2].xyz); vec3 N = normalize(normalize(vN) + normalize(m * vec3(1.0, 0.0, 0.0)) * b.x * 0.8 + normalize(m * vec3(0.0, 1.0, 0.0)) * b.y * 0.8 + normalize(m * vec3(0.0, 0.0, 1.0)) * b.z * 0.8);',
+        '  float seat = hs(vec3(floor(vB.xy * 4.0 + 0.5), floor(yc + 0.001))); N = normalize(N + (seat - 0.5) * 0.16);',                                       // no two ingots sit exactly alike
+        '  vec3 V = normalize(vV), R = reflect(V, N); vec3 e = studio(R); float l = dot(e, vec3(0.33)); float fr = pow(1.0 - max(dot(-V, N), 0.0), 4.0);',
+        '  vec3 lo = vec3(0.26, 0.135, 0.028), mi = vec3(0.96, 0.69, 0.25), hi = vec3(1.0, 0.95, 0.76);',
+        '  vec3 c = mix(lo * 0.55, mi, smoothstep(0.04, 0.72, l + 0.06)); c = mix(c, hi, smoothstep(0.55, 1.35, l)); c += hi * smoothstep(1.2, 2.0, l) * 0.6 + mi * fr * 0.55;',
+        '  float dc = length(vB.xy), ring = mod(uT * 2.1, 13.0); float wv = bx(dc, ring, 0.75); float up = vL.y / max(vB.z, 0.01);',
+        '  c += (mi * 0.62 + hi * 0.16) * wv * (0.20 + 0.80 * up * up);',                                                              // the pulse that runs out through the towers
+        '  float sw = bx(fract((vP.x + vP.y * 0.9 - vP.z * 0.4) / 16.0 - uT * 0.075), 0.5, 0.022); c += hi * sw * 0.85;',
+        '  float seam = smoothstep(0.93, 1.0, abs(fy)) * step(abs(vF.y), 0.5); c *= 1.0 - 0.55 * seam; c *= mix(0.42, 1.0, smoothstep(0.0, 1.9, vL.y));',
+        '  c = mix(c, vec3(1.0) - exp(-c * vec3(1.45, 1.30, 1.05)), smoothstep(0.55, 1.15, c));',
+        '  if (uLt > 0.5) { c = mix(c, vec3(0.96, 0.72, 0.30), 0.20) * 1.10; c += vec3(0.08, 0.06, 0.03); }',
+        '  c += (uLt > 0.5 ? vec3(0.1, 0.0, -0.1) : hi) * smoothstep(0.09, 0.0, n - uDis) * step(0.001, uDis);',
+        '  c = mix(c, uBg, smoothstep(-20.0, -29.0, vV.z) * 0.6); float a = uVis * mix(0.05, 1.0, smoothstep(uFade.x, uFade.y, vC.x)) * mix(1.0, mix(0.10, 1.0, smoothstep(0.04, 0.36, vC.y)), uFloorK); if (uMir > 0.5) a *= (uLt > 0.5 ? 0.26 : 0.42) * exp(-vL.y * 0.75);',
+        '  gl_FragColor = vec4(mix(uBg, c, a), 1.0); }'].join('\n'), ['uGrow', 'uDis', 'uMir'], [['aP', 3], ['aN', 3], ['aB', 4]]);
+      q = [];
+      var F = [[[-1, 0, 1], [1, 0, 1], [1, 1, 1], [-1, 1, 1], [0, 0, 1]], [[1, 0, -1], [-1, 0, -1], [-1, 1, -1], [1, 1, -1], [0, 0, -1]], [[1, 0, 1], [1, 0, -1], [1, 1, -1], [1, 1, 1], [1, 0, 0]], [[-1, 0, -1], [-1, 0, 1], [-1, 1, 1], [-1, 1, -1], [-1, 0, 0]], [[-1, 1, 1], [1, 1, 1], [1, 1, -1], [-1, 1, -1], [0, 1, 0]]];
+      BARS.forEach(function (b) { F.forEach(function (f) { [0, 1, 2, 0, 2, 3].forEach(function (v) { q.push(f[v][0], f[v][1], f[v][2], f[4][0], f[4][1], f[4][2], b[0], b[1], b[2], b[3]); }); }); });
+      var gBuf = buffer(q), gN = q.length / 10;
+
+      // sparks: four-pointed glints that are born on the metal, drift, turn and flare
+      var spark = link(['precision highp float; attribute vec4 aS1; attribute vec4 aS2; uniform mat4 uModel; uniform mat4 uProj; uniform float uT; uniform vec3 uW; uniform float uPx; varying float vA; varying float vH; varying float vG; varying float vTw;', VIEW, RIB, BREATHE,
+        'void main(){ float life = fract(uT * (0.05 + aS1.w * 0.07) + aS1.z); float cyc = floor(uT * (0.05 + aS1.w * 0.07) + aS1.z);',
+        '  float fx = mod(aS1.x * 50.0 + uT * (0.8 + aS1.w * 1.3), 50.0) - 25.0; vec3 ps = rib(fx, floor(aS1.y * 5.0), aS2.x * 2.6 - 1.3, uT) + vec3(0.0, sin(life * 6.28 + aS1.w * 20.0) * 0.25, 0.15);',
+        '  vec3 pg = vec3(aS2.y, BASE + aS2.w * breathe(aS2.yz, uT) + life * (2.6 + aS1.w * 4.2) - 0.1, aS2.z); pg.x += sin(life * 5.0 + aS1.w * 30.0) * 0.55 * life; pg.z += cos(life * 4.0 + aS1.x * 30.0) * 0.55 * life; pg = pg * GS + GO;',
+        '  float an = aS1.x * 6.2832 + uT * 0.12; float rr = 0.6 + 5.6 * aS1.y + life * 0.9; vec3 pm = vec3(cos(an) * rr, sin(an) * rr, 0.35 + life * 1.4);',
+        '  vec3 p = ps * uW.x + pg * uW.y + pm * uW.z; p /= max(uW.x + uW.y + uW.z, 0.001); vec4 w = uModel * vec4(p, 1.0); w.z -= CZ; gl_Position = uProj * w;',
+        '  float tw = pow(0.5 + 0.5 * sin(uT * (1.4 + aS1.w * 3.2) + aS1.x * 90.0), 5.0); vTw = tw; float big = step(0.86, aS2.x);',
+        '  vA = smoothstep(0.0, 0.12, life) * smoothstep(1.0, 0.45, life) * (0.16 + 0.84 * tw) * (gl_Position.x / gl_Position.w < 2.0 ? 1.0 : 0.0); vG = uW.x / max(uW.x + uW.y + uW.z, 0.001); vH = aS1.w;',
+        '  gl_PointSize = min((5.0 + 11.0 * aS1.w + big * 30.0 * tw) * uPx * (15.0 / -w.z), 90.0); }'].join('\n'),
+        ['precision highp float; varying float vA; varying float vH; varying float vG; varying float vTw; uniform float uLt; uniform float uVis;',
+        'void main(){ vec2 d = (gl_PointCoord - 0.5) * 2.0; float r = length(d); if (r > 1.0) discard; float fall = (1.0 - r); fall *= fall;',
+        '  float star = (exp(-abs(d.x) * 26.0) * exp(-abs(d.y) * 2.6) + exp(-abs(d.y) * 26.0) * exp(-abs(d.x) * 2.6)) * (1.0 - r); float core = exp(-r * r * 60.0);',
+        '  float a = (star * 1.1 + core * 1.3 + fall * 0.10) * vA * uVis; vec3 g = mix(vec3(1.0, 0.70, 0.24), vec3(1.0, 0.92, 0.68), core + vH * 0.4); vec3 s = mix(vec3(0.70, 0.82, 1.0), vec3(1.0), core + 0.3); vec3 c = mix(g, s, vG);',
+        '  if (uLt > 0.5) { c = mix(mix(vec3(0.80, 0.45, 0.04), vec3(0.22, 0.36, 0.60), vG), vec3(1.0, 0.98, 0.92), smoothstep(0.55, 1.0, core) * 0.8); gl_FragColor = vec4(c, clamp(a * 1.25, 0.0, 1.0)); }',
+        '  else gl_FragColor = vec4(c * a, 1.0); }'].join('\n'), ['uW'], [['aS1', 4], ['aS2', 4]]);
+      q = []; var NS = isMobile ? 420 : 1100;
+      for (i = 0; i < NS; i++) { var b = BARS[(rnd() * BARS.length) | 0]; q.push(rnd(), rnd(), rnd(), rnd(), rnd(), b[0] + (rnd() - 0.5) * 0.5, b[1] + (rnd() - 0.5) * 0.5, b[2]); }
+      var pBuf = buffer(q);
+
+      // a soft halo of light over the whole piece
+      var halo = link('attribute vec2 aP; varying vec2 vC; void main(){ vC = aP; gl_Position = vec4(aP, 0.0, 1.0); }',
+        'precision highp float; varying vec2 vC; uniform vec4 uC; uniform vec3 uH; uniform float uLt; uniform float uVis; void main(){ vec2 d = (vC - uC.xy) / uC.zw; float a = exp(-dot(d, d) * 1.6) * uVis; a = max(0.0, a + (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) * 0.012 * step(0.004, a)); gl_FragColor = uLt > 0.5 ? vec4(uH, a) : vec4(uH * a, 1.0); }', ['uC', 'uH'], [['aP', 2]]);
+      var hBuf = buffer([-1, -1, 3, -1, -1, 3]);
+      function s01(a, b, v) { v = Math.min(1, Math.max(0, (v - a) / (b - a))); return v * v * (3 - 2 * v); }
+      function glow(c) { gl.enable(gl.BLEND); gl.blendEquation(gl.FUNC_ADD); if (lt) gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); else gl.blendFunc(gl.ONE, gl.ONE); gl.disable(gl.DEPTH_TEST); gl.depthMask(false); }
+      return {
+        theme: function (light) { lt = light; },
+        solid: function (c) {
+          var m = c.mix, r = { s: 0, g: 0 }; gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.depthMask(true);
+          if (m > 0.52 && m < 1.62) {
+            use(silver, sBuf, c); gl.uniform2f(silver.u.uEdge, -30 + 66 * s01(0.52, 1.0, m), -30 + 66 * s01(1.06, 1.6, m)); gl.uniform1f(silver.u.uVis, c.vis);
+            gl.drawArrays(gl.TRIANGLES, 0, sN); r.s = s01(0.6, 0.95, m) * (1 - s01(1.1, 1.5, m));
+          }
+          if (m > 1.3 && m < 2.5) {
+            use(gold, gBuf, c); gl.uniform1f(gold.u.uGrow, Math.min(1, Math.max(0, (m - 1.32) / 0.63))); gl.uniform1f(gold.u.uDis, Math.min(1, Math.max(0, (m - 2.03) / 0.42))); gl.uniform1f(gold.u.uVis, c.vis);
+            gl.uniform1f(gold.u.uMir, 1); gl.drawArrays(gl.TRIANGLES, 0, gN); gl.uniform1f(gold.u.uMir, 0); gl.drawArrays(gl.TRIANGLES, 0, gN); r.g = s01(1.6, 1.95, m) * (1 - s01(2.03, 2.4, m));
+          }
+          return r;
+        },
+        light: function (c) {   // drawn last, over everything
+          var m = c.mix; if (m < 0.6) return;
+          var ws = s01(0.6, 1.0, m) * (1 - s01(1.15, 1.75, m)), wm = s01(2.1, 2.9, m), wg = s01(1.3, 1.9, m) * (1 - wm); glow(c);
+          use(halo, hBuf, c); gl.uniform4f(halo.u.uC, c.x / (Math.tan(FOV / 2) * CAMZ * aspect), wg * -0.12, wg > ws ? 0.62 : 0.95, wg > ws ? 0.85 : 0.6);
+          var gk = wg + wm; if (lt) gl.uniform3f(halo.u.uH, 0.55 * ws + 0.98 * gk, 0.68 * ws + 0.74 * gk, 0.86 * ws + 0.30 * gk); else gl.uniform3f(halo.u.uH, 0.35 * ws + 1.0 * gk, 0.45 * ws + 0.58 * gk, 0.62 * ws + 0.16 * gk);
+          gl.uniform1f(halo.u.uVis, (lt ? 0.16 : 0.13) * c.sv * (1 + 0.18 * Math.sin(c.t * 0.9))); gl.drawArrays(gl.TRIANGLES, 0, 3);
+          use(spark, pBuf, c); gl.uniform3f(spark.u.uW, ws, wg, wm); gl.uniform1f(spark.u.uVis, Math.min(1, c.sv * 1.35 + 0.12) * Math.min(1, ws + wg + wm)); gl.drawArrays(gl.POINTS, 0, NS);
+        }
+      };
+    }
     gl.useProgram(prog);
+    var metal = null; try { metal = Metal(); } catch (e) { if (window.console) console.warn('metal off:', e && e.message); }
     var mesh = null, PROJ; try { mesh = Mesh(); } catch (e) { if (window.console) console.warn('racks off:', e && e.message); }
     gl.useProgram(prog);
-    var LIGHT = { ink: 0.85, halo: 0.95 };
+    var isLight = false, LIGHT = { ink: 0.85, halo: 0.95 };
     function setTheme(light) {
-      if (mesh) mesh.theme(light);
+      if (mesh) mesh.theme(light); if (metal) metal.theme(light); isLight = light;
       gl.useProgram(prog);
       gl.uniform1f(U.uLight, light ? 1 : 0);
       var base = isMobile ? 3.4 : 3.2;
@@ -2316,7 +2460,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
     window.addEventListener('resize', function () { resize(); clearText(); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(clearText); setTimeout(clearText, 2200);
 
-    var spin = 0, cs = { z: 0, zv: 0, mix: 0, alpha: 1, x: 0, y: innerWidth < 860 ? 2.95 : 0, rx: 0.12, mxw: 0, myw: 0 };
+    var spin = 0, cs = { ph: 0, cut: 1, vis: 1, z: 0, zv: 0, mix: 0, alpha: 1, x: 0, y: innerWidth < 860 ? 2.95 : 0, rx: 0.12, mxw: 0, myw: 0 };
     return {
       setTheme: setTheme,
       frame: function (t, dt) {
@@ -2339,12 +2483,12 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
         if (!reduce) spin += dt * (0.07 + wGold * 0.12) * (1 - pull) * (1 - w0);
         var nearest = Math.round(spin / (Math.PI * 2)) * Math.PI * 2;
         spin += (nearest - spin) * Math.min(1, dt * 2.5) * pull;
-        cs.rx += ((0.12 + wGold * 0.42 - Math.max(0, 1 - cs.mix) * 0.1) - cs.rx) * Math.min(1, dt * 2);
+        cs.rx += ((0.12 + wGold * 0.27 - Math.max(0, 1 - cs.mix) * 0.1) - cs.rx) * Math.min(1, dt * 2);
         var nx = (mx / innerWidth) * 2 - 1, ny = (my / innerHeight) * 2 - 1;
         cs.mxw += (nx - cs.mxw) * Math.min(1, dt * 3); cs.myw += (ny - cs.myw) * Math.min(1, dt * 3);
         var ry = spin + cs.mxw * (0.22 - w0 * 0.14) + (reduce ? 0 : Math.sin(t * 0.3) * 0.25 * wMed) + w0 * (reduce ? 0 : Math.sin(t * 0.2) * 0.04);
         var rx = cs.rx + cs.myw * (0.12 - Math.max(0, 1 - cs.mix) * 0.08);
-        cs.y += ((innerWidth < 860 ? 2.95 * w0 : 0) - cs.y) * Math.min(1, dt * 3);
+        cs.y += ((innerWidth < 860 ? 2.95 * w0 + (state.active && state.active.id === 'method' ? 2.5 * (1 - w0) : 0) : 0) - cs.y) * Math.min(1, dt * 3);
         var model = mul(trans(cs.x, cs.y, 0), mul(rotX(rx), mul(rotY(ry), scl(scale * (innerWidth < 860 ? 1 + 0.32 * w0 : 1)))));
         var halfH = Math.tan(FOV / 2) * CAMZ;
         var zz = Math.min(1, Math.max(0, cs.z)), wd = innerWidth >= 1000, tz = wd ? 11.9 : 7.0;
@@ -2352,16 +2496,22 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
         var pose = mul(trans(PIV[0] + (gx - PIV[0]) * zz, PIV[1] + (gy - PIV[1]) * zz, PIV[2] + (tz - PIV[2]) * zz), mul(rotY(1.16 * zz), trans(-PIV[0], -PIV[1], -PIV[2])));
         gl.depthMask(true); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
         var solid = mesh && mesh.draw(model, PROJ, reduce ? 4.0 : t, cs.mix, cs.alpha, pose, cs.z);
-        gl.useProgram(prog); bindPoints(); gl.enable(gl.BLEND); gl.depthMask(false);
+        var inM = state.active && state.active.id === 'method'; cs.cut += ((wd && (inM || cs.mix < 1.2) ? 1 : 0) - cs.cut) * Math.min(1, dt * 2.5);
+        var mc = { model: model, t: reduce ? 4.0 : t, mix: cs.mix, x: cs.x, vis: (inM || cs.mix > 2.6 || cs.mix < 1.2 ? cs.alpha : Math.min(0.42, cs.alpha * 0.85)) * (wd ? 1 : (inM ? 0.92 : 0.8)), sv: cs.alpha, ph: (cs.ph += ((innerWidth < 860 && inM ? 1 : 0) - cs.ph) * Math.min(1, dt * 3)), cut: [-0.12 - 1.4 * (1 - cs.cut), 0.24 - 1.3 * (1 - cs.cut)] };
+        cs.vis += (mc.vis - cs.vis) * Math.min(1, dt * 3); mc.vis = cs.vis;
+        var met = metal ? metal.solid(mc) : { s: 0, g: 0 };
+        gl.useProgram(prog); bindPoints(); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.blendEquation(isLight ? gl.FUNC_REVERSE_SUBTRACT : gl.FUNC_ADD); gl.depthMask(false);
+        gl.uniform2f(U.uMet, met.s, met.g); gl.uniform1f(U.uMet2, isLight ? 1 : 0); solid = solid || met.g > 0;
         if (solid) gl.enable(gl.DEPTH_TEST); else gl.disable(gl.DEPTH_TEST);
-        gl.uniform1f(U.uSolid, solid ? 1 : 0);
-        gl.uniformMatrix4fv(U.uPose, false, pose); gl.uniform1f(U.uPz, zz); gl.uniform4f(U.uRow, ROX, ROZ, RDX, RDZ); gl.uniform2f(U.uCut, wd ? -0.12 : -3, wd ? 0.22 : -2);
+        gl.uniform1f(U.uSolid, solid && cs.mix < 0.6 ? 1 : 0);
+        gl.uniformMatrix4fv(U.uPose, false, pose); gl.uniform1f(U.uPz, zz); gl.uniform4f(U.uRow, ROX, ROZ, RDX, RDZ); gl.uniform2f(U.uCut, wd ? mc.cut[0] : -3, wd ? mc.cut[1] : -2);
         gl.uniformMatrix4fv(U.uModel, false, model);
         gl.uniform2f(U.uMouse, nx * halfH * aspect, -ny * halfH);
         gl.uniform1f(U.uTime, reduce ? 4.0 : t);
         gl.uniform1f(U.uMix, cs.mix);
         gl.uniform1f(U.uAlpha, cs.alpha);
         gl.drawArrays(gl.POINTS, 0, N);
+        if (metal) metal.light(mc);
       }
     };
   }
