@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#090d11">
+<title>Author · Arjun M</title>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<script>
+window.SITE_AUTHOR = true; window.SITE_PREVIEW = [];
+try { if (localStorage.getItem('am_theme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {}
+</script>
+<script src="../visibility.js?v=1"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root { --ink: #090d11; --card: #10161c; --card-2: #17202a; --line: #24303a; --text: #ebeee9; --muted: #93a0aa; --gold: #e9bd62; --fill: #e9bd62; --on: #1a1306; --bad: #f0917f; --ok: #7fcf9a;
+  --display: "Archivo", "Arial Narrow", Arial, sans-serif; --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; color-scheme: dark; }
+:root[data-theme="light"] { --ink: #f4f1ea; --card: #fffdf8; --card-2: #f0ebdf; --line: #d6cfbf; --text: #161b1f; --muted: #5a666e; --gold: #805806; --fill: #dcaa45; --bad: #a8321d; --ok: #226b3c; color-scheme: light; }
+* { box-sizing: border-box; } [hidden] { display: none !important; }
+body { margin: 0; background: var(--ink); color: var(--text); font: 16px/1.55 "IBM Plex Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; } h1, h2, h3, p { margin: 0; } h1, h2, h3 { font-family: var(--display); }
+button, input { font: inherit; color: inherit; } :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px clamp(16px, 3vw, 36px); border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-family: var(--display); font-weight: 700; }
+.mark { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 13px; color: #1a1306; background: conic-gradient(from 200deg, #cd8a57, #e9bd62, #bfcad2, #cd8a57); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 20px; border-radius: 100px; border: 1px solid var(--line); background: transparent; cursor: pointer; text-decoration: none; font-weight: 500; }
+.btn:hover { border-color: var(--gold); } .btn.solid { background: var(--fill); border-color: var(--fill); color: var(--on); font-weight: 600; }
+.btn:disabled { opacity: .45; cursor: default; } .btn.text { border-color: transparent; padding-inline: 12px; }
+.gate { max-width: 420px; margin: clamp(40px, 12vh, 120px) auto; padding: 0 16px; display: grid; gap: 18px; }
+.gate h1 { font-size: 1.9rem; line-height: 1.15; font-weight: 800; } .gate form { display: grid; gap: 14px; }
+label.f { display: grid; gap: 6px; font-size: .92rem; } label.f input { min-height: 48px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); padding: 10px 14px; font-size: 16px; }
+.muted { color: var(--muted); } .small { font-size: .88rem; }
+.msg { padding: 12px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); } .msg.bad { border-color: var(--bad); color: var(--bad); } .msg.ok { border-color: var(--ok); color: var(--ok); }
+.dash { display: grid; grid-template-columns: minmax(340px, 460px) minmax(0, 1fr); gap: clamp(20px, 3vw, 40px); padding: 26px clamp(16px, 3vw, 36px) 120px; align-items: start; }
+.panel { display: grid; gap: 30px; min-width: 0; } .panel h1 { font-size: 1.7rem; line-height: 1.15; font-weight: 800; } .panel h1 + p { margin-top: 8px; }
+.group > h2 { font-size: 1.1rem; font-weight: 700; margin-bottom: 4px; } .group > p { margin-bottom: 10px; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 18px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); cursor: pointer; }
+.row b { font-weight: 600; } .row .d { color: var(--muted); font-size: .88rem; line-height: 1.45; grid-column: 1; } .row.off b { color: var(--muted); }
+.row.blocked { opacity: .5; cursor: default; }
+.sw { position: relative; grid-column: 2; grid-row: 1 / span 2; width: 58px; height: 32px; border-radius: 100px; border: 1px solid var(--line); background: var(--card-2); cursor: pointer; padding: 0; transition: background .25s, border-color .25s; }
+.sw::after { content: ""; position: absolute; left: 3px; top: 3px; width: 24px; height: 24px; border-radius: 50%; background: var(--muted); transition: transform .25s cubic-bezier(.16,1,.3,1), background .25s; }
+.sw::before { content: ""; position: absolute; inset: -8px; } .sw[aria-checked="true"] { background: var(--fill); border-color: var(--fill); } .sw[aria-checked="true"]::after { transform: translateX(26px); background: var(--on); }
+.chg { display: inline-block; margin-left: 8px; font: 500 12px var(--mono); color: var(--gold); }
+.side { position: sticky; top: 20px; display: grid; gap: 14px; min-width: 0; }
+.nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+.nums div { padding: 14px 16px; } .nums div + div { border-left: 1px solid var(--line); } .nums b { display: block; font: 800 1.6rem/1.1 var(--display); font-variant-numeric: tabular-nums; } .nums span { color: var(--muted); font-size: .84rem; } .nums i { font: 500 12px var(--mono); color: var(--gold); }
+.pv-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; } .pv-bar .btn { min-height: 40px; padding: 6px 16px; font-size: .9rem; } .pv-bar .btn[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
+.frame { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--card); height: min(66vh, 720px); } .frame iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; background: var(--ink); }
+.bar { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px clamp(16px, 3vw, 36px) calc(14px + env(safe-area-inset-bottom, 0px)); background: var(--card); border-top: 1px solid var(--line); }
+.bar .acts { display: flex; gap: 8px; }
+@media (max-width: 980px) { .dash { grid-template-columns: minmax(0, 1fr); } .side { position: static; } .frame { height: 70vh; } }
+@media (max-width: 560px) { .nums { grid-template-columns: repeat(2, minmax(0, 1fr)); } .nums div:nth-child(3) { border-left: 0; } .nums div:nth-child(n+3) { border-top: 1px solid var(--line); } .bar { flex-wrap: wrap; } .bar p { flex: 1 1 100%; } .bar .acts { width: 100%; } .bar .acts .btn { flex: 1; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="../"><span class="mark">AM</span>Arjun M</a><button class="btn text" id="out" type="button" hidden>Sign out</button></header>
+<main>
+  <section class="gate" id="gate">
+    <h1>Author page</h1>
+    <p class="muted" id="gateNote">Checking…</p>
+    <form id="form" hidden>
+      <label class="f">Email<input type="email" id="email" autocomplete="username" required></label>
+      <label class="f">Password<input type="password" id="pass" autocomplete="current-password" required></label>
+      <button class="btn solid" id="in" type="submit">Sign in</button>
+    </form>
+    <p class="msg bad" id="gateErr" role="alert" hidden></p>
+  </section>
+  <section class="dash" id="dash" hidden>
+    <div class="panel">
+      <div><h1>What visitors see</h1><p class="muted" id="when"></p></div>
+      <div id="groups" class="panel"></div>
+    </div>
+    <div class="side">
+      <div class="nums" aria-live="polite" id="nums"></div>
+      <div class="pv-bar"><div><button class="btn" type="button" data-view="desk" aria-pressed="true">Computer</button> <button class="btn" type="button" data-view="phone" aria-pressed="false">Phone</button></div><button class="btn" type="button" id="full">Open full preview</button></div>
+      <div class="frame" id="frame"><iframe id="pv" title="Preview of the site"></iframe></div>
+    </div>
+  </section>
+</main>
+<div class="bar" id="bar" hidden><p id="state" role="status"></p><div class="acts"><button class="btn" id="undo" type="button">Undo changes</button><button class="btn solid" id="pub" type="button">Publish</button></div></div>
+<script>
+(function () {
+  'use strict';
+  /* Sign-in uses the same author account as Settle. The web config comes from Firebase Hosting, so no key is kept in this repository.
+     Only the account listed at admin/owners can write public/portfolio (see firestore.rules in the Settle project). */
+  var $ = function (id) { return document.getElementById(id); }, KEY = '', REFRESH = 'am_author', tok = null, exp = 0, live = [], draft = [], when = 0, view = innerWidth < 700 ? 'phone' : 'desk', focus = '', busy = false;
+  var BASE = SITE.url.replace(/public\/portfolio$/, '');
+  var GROUPS = [
+    ['Projects', 'Turning one off also updates the totals, lists and sentences that mention it.', [
+      ['telemetry', 'Connected-car telemetry', '115 tests, 11 failures, timeline, stack, incident log, 3D laptop screen', 'telemetry'],
+      ['lakehouse', 'Batch lakehouse', '120 tests, 22 failures, timeline, stack, incident log, 3D laptop screen', 'lakehouse'],
+      ['specflow', 'SpecFlow', '124 tests, timeline, stack, incident log, vision', 'lab'],
+      ['settle', 'Settle', '116 tests, timeline, stack', 'settle'],
+      ['youtube', 'YouTube data pipeline', 'Earlier build', 'projects'], ['stock', 'StockPulse', 'Earlier build', 'projects'], ['retail', 'Retail sales warehouse', 'Earlier build', 'projects']]],
+    ['Sections', 'The menu follows these.', [
+      ['about', 'About and timeline', '', 'about'], ['work', 'Day job', 'Also removes the 640+ tables number at the top', 'work'], ['log', 'Incident log', 'What broke and how you fixed it, Settle\'s included', 'projects'],
+      ['stack', 'Stack', 'Toolbox, certificates and awards', 'stack'], ['creds', 'Certificates and awards', '', 'stack', 'stack'], ['vision', 'Vision', '', 'vision'], ['desk', 'On my desk now', 'Inside Vision', 'vision', 'vision']]],
+    ['Details', '', [
+      ['sfdemo', 'SpecFlow mini demo', '', 'lab', 'specflow'], ['stdemo', 'Settle mini demo', '', 'settle', 'settle'],
+      ['linkstack', 'Stack follows the projects', 'On: tools used only in a hidden project leave the Stack too. Off: every tool stays, without naming the project.', 'stack', 'stack']]]];
+  function show(id, on) { $(id).hidden = !on; }
+  function store(v) { try { v ? localStorage.setItem(REFRESH, v) : localStorage.removeItem(REFRESH); } catch (e) { /* storage is off */ } }
+  function saved() { try { return localStorage.getItem(REFRESH); } catch (e) { return null; } }
+  function same(a, b) { return a.slice().sort().join() === b.slice().sort().join(); }
+  function fail(code) { var e = new Error(code); e.code = code; return e; }
+  function say(e) {
+    var c = String(e && (e.code || e.message) || '');
+    if (/INVALID_LOGIN|INVALID_PASSWORD|EMAIL_NOT_FOUND|INVALID_EMAIL/.test(c)) return 'Email or password is incorrect.';
+    if (/TOO_MANY/.test(c)) return 'Too many attempts. Wait a few minutes and try again.';
+    if (/NOT_AUTHOR/.test(c)) return 'This account is not the author, so it cannot change anything.';
+    if (/RULES/.test(c)) return 'Not saved: the database rule for the portfolio is not in place yet. Run Settle-Update once, then publish again.';
+    if (/EXPIRED|INVALID_REFRESH|DISABLED|USER_NOT/.test(c)) return 'You were signed out. Sign in again.';
+    if (/fetch|network|CONFIG/i.test(c)) return 'No connection to the database. Check the internet and try again.';
+    return 'Something went wrong. Try again.';
+  }
+  function post(url, body, form) {
+    return fetch(url + '?key=' + encodeURIComponent(KEY), { method: 'POST', headers: { 'Content-Type': form ? 'application/x-www-form-urlencoded' : 'application/json' }, body: form ? new URLSearchParams(body).toString() : JSON.stringify(body) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw fail(j.error && j.error.message || 'HTTP ' + r.status); return j; }); });
+  }
+  function config() {
+    if (KEY) return Promise.resolve();
+    return new Promise(function (ok, no) {
+      window.firebase = { initializeApp: function (c) { KEY = c.apiKey; } };
+      var s = document.createElement('script'); s.src = 'https://settle-app.web.app/__/firebase/init.js'; s.onload = function () { KEY ? ok() : no(fail('CONFIG')); }; s.onerror = function () { s.remove(); no(fail('CONFIG')); }; document.head.appendChild(s);
+    });
+  }
+  function token() {
+    if (tok && Date.now() < exp) return Promise.resolve(tok);
+    var r = saved(); if (!r) return Promise.reject(fail('EXPIRED'));
+    return config().then(function () { return post('https://securetoken.googleapis.com/v1/token', { grant_type: 'refresh_token', refresh_token: r }, true); })
+      .then(function (j) { tok = j.id_token; exp = Date.now() + (+j.expires_in - 120) * 1000; store(j.refresh_token); return tok; });
+  }
+  function check() { // only the author can read admin/owners
+    return token().then(function (t) { return fetch(BASE + 'admin/owners', { headers: { Authorization: 'Bearer ' + t } }); }).then(function (r) { if (r.status === 403 || r.status === 404) throw fail('NOT_AUTHOR'); if (!r.ok) throw fail('HTTP ' + r.status); });
+  }
+  function load() {
+    return fetch(SITE.url, { cache: 'no-store' }).then(function (r) {
+      if (r.status === 404 || r.status === 403) return null; if (!r.ok) throw fail('HTTP ' + r.status); return r.json();
+    }).then(function (d) { live = d ? SITE.parse(d) : []; draft = live.slice(); when = d && d.fields && d.fields.updatedAt ? +d.fields.updatedAt.integerValue : 0; });
+  }
+  function gate(note, err) { show('dash', false); show('bar', false); show('out', false); show('gate', true); show('form', true); $('gateNote').textContent = note; show('gateErr', !!err); $('gateErr').textContent = err || ''; }
+  function enter() { return check().then(load).then(function () { show('gate', false); show('dash', true); show('bar', true); show('out', true); draw(); preview(); }); }
+  var NOTE = 'Use the same email and password as your Settle author page.';
+
+  function draw() {
+    $('when').textContent = when ? 'Last published ' + new Date(when).toLocaleString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' }) : 'Nothing published yet, so visitors see everything.';
+    var box = $('groups'); box.textContent = '';
+    GROUPS.forEach(function (g) {
+      var s = document.createElement('section'); s.className = 'group'; var h = document.createElement('h2'); h.textContent = g[0]; s.appendChild(h);
+      if (g[1]) { var p = document.createElement('p'); p.className = 'muted small'; p.textContent = g[1]; s.appendChild(p); }
+      g[2].forEach(function (it) {
+        var on = draft.indexOf(it[0]) < 0, blocked = it[4] && draft.indexOf(it[4]) >= 0, moved = on !== (live.indexOf(it[0]) < 0);
+        var r = document.createElement('div'); r.className = 'row' + (on ? '' : ' off') + (blocked ? ' blocked' : '');
+        var b = document.createElement('b'); b.id = 'n-' + it[0]; b.textContent = it[1]; if (moved) { var c = document.createElement('span'); c.className = 'chg'; c.textContent = on ? 'will show' : 'will hide'; b.appendChild(c); }
+        var w = document.createElement('button'); w.type = 'button'; w.className = 'sw'; w.id = 's-' + it[0]; w.setAttribute('role', 'switch'); w.setAttribute('aria-checked', on ? 'true' : 'false'); w.setAttribute('aria-label', it[1]); w.disabled = !!blocked;
+        r.appendChild(b); r.appendChild(w); if (it[2]) { var d = document.createElement('span'); d.className = 'd'; d.textContent = it[2]; r.appendChild(d); }
+        if (!blocked) r.addEventListener('click', function () { flip(it); });
+        s.appendChild(r);
+      });
+      box.appendChild(s);
+    });
+    status();
+  }
+  function status(t) {
+    var n = SITE.items.filter(function (x) { return (draft.indexOf(x) < 0) !== (live.indexOf(x) < 0); }).length;
+    $('state').textContent = t || (n ? n + (n > 1 ? ' changes' : ' change') + ' not published' : 'Visitors see exactly this');
+    $('pub').disabled = busy || !n; $('undo').disabled = busy || !n; $('pub').textContent = busy ? 'Publishing…' : 'Publish';
+  }
+  function flip(it) {
+    if (busy) return; var i = draft.indexOf(it[0]); if (i < 0) draft.push(it[0]); else draft.splice(i, 1);
+    focus = it[3]; var y = window.scrollY; draw(); window.scrollTo(0, y); $('s-' + it[0]).focus({ preventScroll: true }); preview();
+  }
+  var tPv = null, before = null;
+  function preview() { window.SITE_PREVIEW = draft.slice(); clearTimeout(tPv); tPv = setTimeout(function () { try { sessionStorage.setItem('am_boot', '1'); } catch (e) { /* fine */ } size(); $('pv').contentWindow.location.replace('../?preview=' + Date.now() + (focus ? '#' + focus : '')); }, 250); }
+  function size() { var f = $('frame'), w = view === 'desk' ? 1360 : 390, k = Math.min(1, f.clientWidth / w), p = $('pv'); p.style.width = w + 'px'; p.style.height = f.clientHeight / k + 'px'; p.style.transform = 'scale(' + k + ')'; p.style.left = Math.max(0, (f.clientWidth - w * k) / 2) + 'px'; }
+  $('pv').addEventListener('load', function () {
+    var st; try { st = $('pv').contentWindow.SITE.stats; } catch (e) { return; } if (!st) return; if (!before || same(draft, live)) before = st;
+    var N = [['projects', 'main projects'], ['tests', 'tests'], ['aws', 'AWS pipelines'], ['failures', 'failures fixed']], box = $('nums'); box.textContent = '';
+    N.forEach(function (n) { var d = document.createElement('div'), b = document.createElement('b'), s = document.createElement('span'); b.textContent = st[n[0]]; s.textContent = n[1]; d.appendChild(b); d.appendChild(s); if (st[n[0]] !== before[n[0]]) { var i = document.createElement('i'); i.textContent = ' was ' + before[n[0]]; d.appendChild(i); } box.appendChild(d); });
+  });
+  window.addEventListener('resize', size);
+  [].forEach.call(document.querySelectorAll('[data-view]'), function (b) { b.addEventListener('click', function () { view = b.dataset.view; [].forEach.call(document.querySelectorAll('[data-view]'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); preview(); }); });
+  $('full').addEventListener('click', function () { window.SITE_PREVIEW = draft.slice(); window.open('../?preview=1', '_blank'); });
+  $('undo').addEventListener('click', function () { draft = live.slice(); draw(); preview(); });
+  $('pub').addEventListener('click', function () {
+    if (busy) return; busy = true; status(); var at = Date.now(), next = draft.slice();
+    token().then(function (t) {
+      return fetch(SITE.url, { method: 'PATCH', headers: { Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' }, body: JSON.stringify({ fields: { hidden: { arrayValue: { values: next.map(function (x) { return { stringValue: x }; }) } }, updatedAt: { integerValue: String(at) } } }) });
+    }).then(function (r) { if (r.status === 403) throw fail('RULES'); if (r.status === 401) throw fail('EXPIRED'); if (!r.ok) throw fail('HTTP ' + r.status); busy = false; live = next; when = at; before = null; draw(); preview(); status('Published. Visitors see it on their next page load.'); })
+      .catch(function (e) { busy = false; status(); status(say(e)); });
+  });
+  $('form').addEventListener('submit', function (e) {
+    e.preventDefault(); $('in').disabled = true; show('gateErr', false);
+    config().then(function () { return post('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword', { email: $('email').value.trim(), password: $('pass').value, returnSecureToken: true }); })
+      .then(function (j) { tok = j.idToken; exp = Date.now() + (+j.expiresIn - 120) * 1000; store(j.refreshToken); $('pass').value = ''; return enter(); })
+      .catch(function (err) { if (err.code === 'NOT_AUTHOR') { store(null); tok = null; } gate(NOTE, say(err)); }).then(function () { $('in').disabled = false; });
+  });
+  $('out').addEventListener('click', function () { store(null); tok = null; $('pv').contentWindow.location.replace('about:blank'); gate(NOTE); });
+  window.addEventListener('beforeunload', function (e) { if (!$('dash').hidden && !same(draft, live)) { e.preventDefault(); e.returnValue = ''; } });
+  [].forEach.call(document.querySelectorAll('[data-view]'), function (x) { x.setAttribute('aria-pressed', x.dataset.view === view ? 'true' : 'false'); });
+  if (saved()) enter().catch(function (e) { if (/EXPIRED|INVALID|DISABLED|USER_NOT|NOT_AUTHOR/.test(e.code || '')) store(null); gate(NOTE, say(e)); }); else gate(NOTE);
+})();
+</script>
+</body>
+</html>
