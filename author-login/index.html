@@ -12,7 +12,7 @@
 window.SITE_AUTHOR = true; window.SITE_PREVIEW = [];
 try { if (localStorage.getItem('am_theme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {}
 </script>
-<script src="../visibility.js?v=2"></script>
+<script src="../visibility.js?v=3"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -45,10 +45,14 @@ button, input { font: inherit; color: inherit; } :focus-visible { outline: 2px s
 .sw::before { content: ""; position: absolute; inset: -8px; } .sw[aria-checked="true"] { background: var(--fill); border-color: var(--fill); } .sw[aria-checked="true"]::after { transform: translateX(26px); background: var(--on); }
 .chg { display: inline-block; margin-left: 8px; font: 500 12px var(--mono); color: var(--gold); }
 .fx { border: 1px solid var(--line); border-radius: 16px; background: var(--card); padding: 18px 18px 14px; display: grid; gap: 6px; } .fx h2 { font-size: 1.1rem; font-weight: 700; } .fx-now { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-top: 8px; } .fx-now b { font: 800 1.5rem/1.1 var(--display); }
-.fx p { min-height: 2.9em; } .fx input { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 0; background: transparent; cursor: pointer; --at: 50%; }
-.fx input::-webkit-slider-runnable-track { height: 8px; border-radius: 9px; background: linear-gradient(90deg, #cd8a57, #bfcad2 50%, var(--fill)) 0 0 / var(--at) 100% no-repeat, var(--line); } .fx input::-moz-range-track { height: 8px; border-radius: 9px; background: linear-gradient(90deg, #cd8a57, #bfcad2 50%, var(--fill)) 0 0 / var(--at) 100% no-repeat, var(--line); }
-.fx input::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -10px; border-radius: 50%; background: var(--text); border: 6px solid var(--fill); box-shadow: 0 2px 8px rgba(0,0,0,.35); } .fx input::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--text); border: 6px solid var(--fill); }
+.fx p { min-height: 2.9em; } .fx input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 0; background: transparent; cursor: pointer; --at: 50%; }
+.fx input[type=range]::-webkit-slider-runnable-track { height: 8px; border-radius: 9px; background: linear-gradient(90deg, #cd8a57, #bfcad2 50%, var(--fill)) 0 0 / var(--at) 100% no-repeat, var(--line); } .fx input[type=range]::-moz-range-track { height: 8px; border-radius: 9px; background: linear-gradient(90deg, #cd8a57, #bfcad2 50%, var(--fill)) 0 0 / var(--at) 100% no-repeat, var(--line); }
+.fx input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -10px; border-radius: 50%; background: var(--text); border: 6px solid var(--fill); box-shadow: 0 2px 8px rgba(0,0,0,.35); } .fx input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--text); border: 6px solid var(--fill); }
 .fx-ends { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 0 -10px; } .fx-ends button { border: 0; background: none; padding: 8px 0; font-size: .74rem; color: var(--muted); cursor: pointer; } .fx-ends button[aria-current="true"] { color: var(--gold); font-weight: 600; }
+.style { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 4px; } .style summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 10px; list-style: none; } .style summary::-webkit-details-marker { display: none; } .style summary::after { content: "+"; margin-left: auto; font: 500 1.3rem var(--mono); color: var(--gold); } .style[open] summary::after { content: "\2212"; }
+.opt { border: 0; padding: 0; margin: 14px 0 0; min-width: 0; } .opt legend { padding: 0; font-weight: 600; font-size: .92rem; } .opt div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.opt label { position: relative; } .opt input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; } .opt span { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 15px; border: 1px solid var(--line); border-radius: 100px; font-size: .88rem; background: var(--card-2); } .opt input:hover + span { border-color: var(--gold); } .opt input:checked + span { background: var(--fill); border-color: var(--fill); color: var(--on); font-weight: 600; } .opt input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 3px; }
+.opt.na { opacity: .5; } .mix { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 6px; }
 .side { position: sticky; top: 20px; display: grid; gap: 14px; min-width: 0; }
 .nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
 .nums div { padding: 14px 16px; } .nums div + div { border-left: 1px solid var(--line); } .nums b { display: block; font: 800 1.6rem/1.1 var(--display); font-variant-numeric: tabular-nums; } .nums span { color: var(--muted); font-size: .84rem; } .nums i { font: 500 12px var(--mono); color: var(--gold); }
@@ -56,8 +60,8 @@ button, input { font: inherit; color: inherit; } :focus-visible { outline: 2px s
 .frame { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--card); height: min(66vh, 720px); } .frame iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; background: var(--ink); }
 .bar { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px clamp(16px, 3vw, 36px) calc(14px + env(safe-area-inset-bottom, 0px)); background: var(--card); border-top: 1px solid var(--line); }
 .bar .acts { display: flex; gap: 8px; }
-@media (max-width: 980px) { .dash { grid-template-columns: minmax(0, 1fr); } .side { position: static; } .frame { height: 70vh; } }
-@media (max-width: 560px) { .nums { grid-template-columns: repeat(2, minmax(0, 1fr)); } .nums div:nth-child(3) { border-left: 0; } .nums div:nth-child(n+3) { border-top: 1px solid var(--line); } .bar { flex-wrap: wrap; } .bar p { flex: 1 1 100%; } .bar .acts { width: 100%; } .bar .acts .btn { flex: 1; } }
+@media (max-width: 980px) { .dash { grid-template-columns: minmax(0, 1fr); } .side { order: -1; position: sticky; top: 0; z-index: 4; gap: 10px; margin: 0 -16px; padding: 10px 16px 12px; background: var(--ink); border-bottom: 1px solid var(--line); } .frame { height: 42vh; } }
+@media (max-width: 560px) { .nums div { padding: 7px 8px; } .nums b { font-size: 1.1rem; } .nums span { font-size: .68rem; line-height: 1.2; display: block; } .bar { flex-wrap: wrap; } .bar p { flex: 1 1 100%; } .bar .acts { width: 100%; } .bar .acts .btn { flex: 1; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
@@ -75,7 +79,10 @@ button, input { font: inherit; color: inherit; } :focus-visible { outline: 2px s
       <div><h1>What visitors see</h1><p class="muted" id="when"></p></div>
       <section class="fx" aria-labelledby="fxH"><h2 id="fxH">Background effects</h2><p class="muted small" style="min-height:0">Move the slider and watch the preview. Works in dark and light, on computer and phone.</p>
         <div class="fx-now"><b id="fxName">High</b><span class="chg" id="fxChg" hidden>not published</span></div><p class="muted small" id="fxText"></p>
-        <input type="range" id="fx" min="0" max="6" step="1" value="3" aria-labelledby="fxH"><div class="fx-ends" id="fxEnds"></div></section>
+        <input type="range" id="fx" min="0" max="6" step="1" value="3" aria-labelledby="fxH"><div class="fx-ends" id="fxEnds"></div>
+        <details class="style" id="style"><summary><b>Style options</b> <span class="muted small" id="styleSum"></span></summary>
+          <p class="muted small" style="min-height:0" id="styleNote"></p><div id="styles"></div>
+          <div class="mix"><button class="btn" type="button" id="mix">Surprise me</button><button class="btn" type="button" id="std">Standard look</button></div></details></section>
       <div id="groups" class="panel"></div>
     </div>
     <div class="side">
@@ -151,9 +158,10 @@ button, input { font: inherit; color: inherit; } :focus-visible { outline: 2px s
   function enter() { return check().then(load).then(function () { show('gate', false); show('dash', true); show('bar', true); show('out', true); draw(); preview(); }); }
   var NOTE = 'Use the Google account that owns Settle.';
 
-  var LEVELS = [['Basic', 'The first design: dotted cabinets, thin bronze and silver lines, gold outlines, a thin wheel at the end.'], ['Low', 'Solid server racks, then simple lines, outlines and the wheel.'], ['Medium', 'Liquid silver, plain gold bars and a simple handshake.'], ['High', 'The design visitors know: engraved bars, data turning to gold, the handshake.'], ['Highest', 'High with real glow, finer metal, more particles and floating lights.'], ['Extreme', 'Studio light on every metal, beads of liquid silver and gold, light shafts, drifting haze.'], ['Realistic', 'Solid polished metal, contact shadows, a wet floor, lens blur and film tone. Needs a good graphics card; slower devices step down by themselves.']];
+  var LEVELS = [['Basic', 'The first design: dotted cabinets, thin bronze and silver lines, gold outlines, a thin wheel at the end.'], ['Low', 'Solid server racks, then simple lines, outlines and the wheel.'], ['Medium', 'Liquid silver, plain gold bars and a quiet hand clasp.'], ['High', 'The design visitors know: engraved bars, data turning to gold, the hand clasp.'], ['Highest', 'High with real glow, finer metal, more particles and floating lights.'], ['Extreme', 'Studio light on every metal, beads of liquid silver and gold, light shafts, drifting haze.'], ['Realistic', 'Solid polished metal, contact shadows, a wet floor, lens blur and film tone. Needs a good graphics card; slower devices step down by themselves.']];
   function fxOf(list) { return SITE.level(list); }
   function drawFx() {
+    drawStyle();
     var n = fxOf(draft), r = $('fx'); r.value = n; r.style.setProperty('--at', (n / 6 * 100) + '%'); r.setAttribute('aria-valuetext', LEVELS[n][0]); $('fxName').textContent = LEVELS[n][0]; $('fxText').textContent = LEVELS[n][1]; show('fxChg', n !== fxOf(live));
     [].forEach.call($('fxEnds').children, function (b, i) { b.setAttribute('aria-current', i === n ? 'true' : 'false'); });
   }
@@ -161,6 +169,37 @@ button, input { font: inherit; color: inherit; } :focus-visible { outline: 2px s
     if (busy || n === fxOf(draft)) return; draft = draft.filter(function (x) { return !/^fx:/.test(x); }); if (n !== 3) draft.push('fx:' + n); window.SITE_PREVIEW = draft.slice(); drawFx(); status();
     try { $('pv').contentWindow.SITE.setFx(n); } catch (e) { preview(); }   // changes in place, no reload
   }
+  var STYLE = [
+    ['gold', 'Gold shape', [['', 'Bars'], ['biscuits', 'Biscuits'], ['cubes', 'Cubes'], ['coins', 'Coins']]],
+    ['stamp', 'Engraving on the gold', [['', 'On'], ['off', 'Off']]],
+    ['tone', 'Gold colour', [['', 'Yellow gold'], ['rose', 'Rose gold'], ['copper', 'Copper'], ['platinum', 'White gold']]],
+    ['silver', 'Silver', [['', 'Ribbons'], ['cables', 'Cables'], ['pearls', 'Pearls'], ['sea', 'Liquid sea']]],
+    ['data', 'What the data is made of', [['', '0s and 1s'], ['dots', 'Particles'], ['pixels', 'Pixels'], ['stars', 'Stars'], ['code', 'Code < >']]],
+    ['end', 'Ending', [['', 'Hand clasp'], ['wheel', 'Chakra'], ['globe', 'Globe'], ['logo', 'AM logo']]],
+    ['leds', 'Server lights', [['', 'Amber'], ['ice', 'Ice blue'], ['green', 'Green'], ['mixed', 'Mixed']]],
+    ['sparks', 'Sparkles', [['none', 'None'], ['', 'Standard'], ['rich', 'Many']]],
+    ['speed', 'Movement', [['calm', 'Calm'], ['', 'Standard'], ['lively', 'Lively']]]];
+  function pick(list, g) { var o = SITE.styleOf(list) || {}; return o[g] || ''; }
+  function look(g) {   // take the preview to the place where the choice shows
+    try { var w = $('pv').contentWindow, d = w.document, m = d.getElementById('method').getBoundingClientRect(), at = { gold: 0.95, stamp: 0.95, tone: 0.95, sparks: 0.95, silver: 0.5, data: 0.21 }[g], y = g === 'leds' ? 0 : g === 'end' ? d.documentElement.scrollHeight : at ? m.top + w.scrollY + (m.height - w.innerHeight) * at : -1; if (y >= 0) w.scrollTo({ top: y, behavior: 'instant' }); } catch (e) { /* the preview is still loading */ }
+  }
+  function setStyle(want) {   // want: { group: choice }, '' is the standard one
+    if (busy) return; draft = draft.filter(function (x) { return !(x.split(':')[0] in want); }); Object.keys(want).forEach(function (g) { if (want[g]) draft.push(g + ':' + want[g]); });
+    if (fxOf(draft) < 3 && Object.keys(want).some(function (g) { return want[g]; })) draft = draft.filter(function (x) { return !/^fx:/.test(x); });   // the simple levels have one fixed look, so go to High to show the choice
+    window.SITE_PREVIEW = draft.slice(); drawFx(); status(); try { $('pv').contentWindow.SITE.setFx(fxOf(draft), SITE.styleOf(draft)); } catch (e) { preview(); }
+  }
+  function drawStyle() {
+    var n = 0, moved = false; STYLE.forEach(function (g) { var v = pick(draft, g[0]); if (v) n++; if (v !== pick(live, g[0])) moved = true; var i = document.querySelector('input[name="s-' + g[0] + '"][value="' + v + '"]'); if (i) i.checked = true; });
+    $('styleSum').textContent = (n ? n + (n > 1 ? ' choices' : ' choice') + ' of your own' : 'Standard look') + (moved ? ', not published' : '');
+    $('styleNote').textContent = fxOf(draft) < 3 ? 'Basic, Low and Medium keep their own fixed look. Choosing something here moves the level to High.' : 'Works on High, Highest, Extreme and Realistic.';
+  }
+  STYLE.forEach(function (g) {
+    var f = document.createElement('fieldset'), l = document.createElement('legend'), d = document.createElement('div'); f.className = 'opt'; l.textContent = g[1]; f.appendChild(l); f.appendChild(d);
+    g[2].forEach(function (c) { var b = document.createElement('label'), i = document.createElement('input'), t = document.createElement('span'); i.type = 'radio'; i.name = 's-' + g[0]; i.value = c[0]; t.textContent = c[1]; i.addEventListener('change', function () { var w = {}; w[g[0]] = c[0]; setStyle(w); look(g[0]); }); b.appendChild(i); b.appendChild(t); d.appendChild(b); });
+    $('styles').appendChild(f);
+  });
+  $('mix').addEventListener('click', function () { var w = {}; STYLE.forEach(function (g) { w[g[0]] = g[2][Math.floor(Math.random() * g[2].length)][0]; }); setStyle(w); });
+  $('std').addEventListener('click', function () { var w = {}; STYLE.forEach(function (g) { w[g[0]] = ''; }); setStyle(w); });
   LEVELS.forEach(function (l, i) { var b = document.createElement('button'); b.type = 'button'; b.textContent = l[0]; b.addEventListener('click', function () { setFx(i); }); $('fxEnds').appendChild(b); });
   $('fx').addEventListener('input', function () { setFx(+this.value); });
   function draw() {
@@ -184,7 +223,7 @@ button, input { font: inherit; color: inherit; } :focus-visible { outline: 2px s
     status();
   }
   function status(t) {
-    var n = SITE.items.filter(function (x) { return (draft.indexOf(x) < 0) !== (live.indexOf(x) < 0); }).length + (fxOf(draft) !== fxOf(live) ? 1 : 0);
+    var n = SITE.items.filter(function (x) { return (draft.indexOf(x) < 0) !== (live.indexOf(x) < 0); }).length + (fxOf(draft) !== fxOf(live) ? 1 : 0) + STYLE.filter(function (g) { return pick(draft, g[0]) !== pick(live, g[0]); }).length;
     $('state').textContent = t || (n ? n + (n > 1 ? ' changes' : ' change') + ' not published' : 'Visitors see exactly this');
     $('pub').disabled = busy || !n; $('undo').disabled = busy || !n; $('pub').textContent = busy ? 'Publishing…' : 'Publish';
   }
@@ -194,7 +233,7 @@ button, input { font: inherit; color: inherit; } :focus-visible { outline: 2px s
   }
   var tPv = null, before = null;
   function preview() { window.SITE_PREVIEW = draft.slice(); clearTimeout(tPv); tPv = setTimeout(function () { try { sessionStorage.setItem('am_boot', '1'); } catch (e) { /* fine */ } size(); $('pv').contentWindow.location.replace('../?preview=' + Date.now() + (focus ? '#' + focus : '')); }, 250); }
-  function size() { var f = $('frame'), w = view === 'desk' ? 1360 : 390, k = Math.min(1, f.clientWidth / w), p = $('pv'); p.style.width = w + 'px'; p.style.height = f.clientHeight / k + 'px'; p.style.transform = 'scale(' + k + ')'; p.style.left = Math.max(0, (f.clientWidth - w * k) / 2) + 'px'; }
+  function size() { var f = $('frame'), w = view === 'desk' ? 1360 : 390, k = Math.min(1, f.clientWidth / w, view === 'desk' ? 1 : f.clientHeight / 740), p = $('pv'); p.style.width = w + 'px'; p.style.height = f.clientHeight / k + 'px'; p.style.transform = 'scale(' + k + ')'; p.style.left = Math.max(0, (f.clientWidth - w * k) / 2) + 'px'; }
   $('pv').addEventListener('load', function () {
     var st; try { st = $('pv').contentWindow.SITE.stats; } catch (e) { return; } if (!st) return; if (!before || same(draft, live)) before = st;
     var N = [['projects', 'main projects'], ['tests', 'tests'], ['aws', 'AWS pipelines'], ['failures', 'failures fixed']], box = $('nums'); box.textContent = '';
