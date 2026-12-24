@@ -2287,8 +2287,10 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
           gl.uniform3fv(MU.uScr, scr); if (lt) gl.uniform3f(MU.uBg, 244 / 255, 241 / 255, 234 / 255); else gl.uniform3f(MU.uBg, 9 / 255, 13 / 255, 17 / 255);
           var wide = innerWidth >= 1000, k = Math.max(0, (alpha - 0.2) / 0.8);
           gl.uniform1f(MU.uVis, wide ? k : Math.pow(k, 1.6)); if (wide) gl.uniform2f(MU.uFade, FADE[0], FADE[1]); else gl.uniform2f(MU.uFade, -3, -2);
-          gl.uniform1f(MU.uMir, 1); gl.drawArrays(gl.TRIANGLES, 0, count);
-          gl.uniform1f(MU.uMir, 0); gl.drawArrays(gl.TRIANGLES, 0, count);
+          if (dis <= 0) { gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK); }
+          gl.frontFace(gl.CCW); gl.uniform1f(MU.uMir, 0); gl.drawArrays(gl.TRIANGLES, 0, count);
+          gl.frontFace(gl.CW); gl.uniform1f(MU.uMir, 1); gl.drawArrays(gl.TRIANGLES, 0, count);
+          gl.frontFace(gl.CCW); gl.disable(gl.CULL_FACE);
           return true;
         }
       };
@@ -2371,7 +2373,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
       q = [];
       var F = [[[-1, 0, 1], [1, 0, 1], [1, 1, 1], [-1, 1, 1], [0, 0, 1]], [[1, 0, -1], [-1, 0, -1], [-1, 1, -1], [1, 1, -1], [0, 0, -1]], [[1, 0, 1], [1, 0, -1], [1, 1, -1], [1, 1, 1], [1, 0, 0]], [[-1, 0, -1], [-1, 0, 1], [-1, 1, 1], [-1, 1, -1], [-1, 0, 0]], [[-1, 1, 1], [1, 1, 1], [1, 1, -1], [-1, 1, -1], [0, 1, 0]]];
       BARS.forEach(function (b) { F.forEach(function (f) { [0, 1, 2, 0, 2, 3].forEach(function (v) { q.push(f[v][0], f[v][1], f[v][2], f[4][0], f[4][1], f[4][2], b[0], b[1], b[2], b[3]); }); }); });
-      var gBuf = buffer(q), gN = q.length / 10;
+      var gBuf = buffer(q), BO = BARS.map(function (b, i) { return { x: b[0], y: b[1], i: i, z: 0 }; });
 
       // sparks: four-pointed glints that are born on the metal, drift, turn and flare
       var spark = link(['precision highp float; attribute vec4 aS1; attribute vec4 aS2; uniform mat4 uModel; uniform mat4 uProj; uniform float uT; uniform vec3 uW; uniform float uPx; varying float vA; varying float vH; varying float vG; varying float vTw;', VIEW, RIB, BREATHE,
@@ -2409,7 +2411,11 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
           }
           if (m > 1.3 && m < 2.5) {
             use(gold, gBuf, c); gl.uniform1f(gold.u.uGrow, Math.min(1, Math.max(0, (m - 1.32) / 0.63))); gl.uniform1f(gold.u.uDis, Math.min(1, Math.max(0, (m - 2.03) / 0.42))); gl.uniform1f(gold.u.uVis, c.vis);
-            gl.uniform1f(gold.u.uMir, 1); gl.drawArrays(gl.TRIANGLES, 0, gN); gl.uniform1f(gold.u.uMir, 0); gl.drawArrays(gl.TRIANGLES, 0, gN); r.g = s01(1.6, 1.95, m) * (1 - s01(2.03, 2.4, m));
+            var M = c.model; BO.forEach(function (o) { o.z = M[2] * o.x + M[10] * o.y; }); BO.sort(function (a, b) { return b.z - a.z; });
+            if (m < 2.03) { gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK); }
+            gl.uniform1f(gold.u.uMir, 0); gl.frontFace(gl.CCW); BO.forEach(function (o) { gl.drawArrays(gl.TRIANGLES, o.i * 30, 30); });
+            gl.uniform1f(gold.u.uMir, 1); gl.frontFace(gl.CW); BO.forEach(function (o) { gl.drawArrays(gl.TRIANGLES, o.i * 30, 30); });
+            gl.frontFace(gl.CCW); gl.disable(gl.CULL_FACE); r.g = s01(1.6, 1.95, m) * (1 - s01(2.03, 2.4, m));
           }
           return r;
         },
@@ -2441,12 +2447,18 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
     }
     setTheme(root.getAttribute('data-theme') === 'light');
 
+    var DPR0 = dpr, slow = 0, seen = 0;
+    function pace(dt) {   // if frames stay slow, draw fewer pixels instead of dropping frames
+      if (dt >= 0.05) return; slow += dt; if (++seen < 50) return;
+      if (slow / seen > 0.0215 && dpr > DPR0 * 0.6) { dpr = Math.max(DPR0 * 0.6, dpr * 0.86); resize(); }
+      slow = 0; seen = 0;
+    }
     function resize() {
       isMobile = innerWidth < 860;
       canvas.width = Math.round(innerWidth * dpr); canvas.height = Math.round(innerHeight * dpr);
       gl.viewport(0, 0, canvas.width, canvas.height);
       aspect = innerWidth / innerHeight;
-      PROJ = persp(FOV, aspect, 0.5, 60); gl.useProgram(prog); gl.uniformMatrix4fv(U.uProj, false, PROJ);
+      PROJ = persp(FOV, aspect, 0.5, 60); gl.useProgram(prog); gl.uniform1f(U.uPixel, dpr); gl.uniformMatrix4fv(U.uProj, false, PROJ);
       scale = innerWidth < 600 ? 0.62 : (innerWidth < 1000 ? 0.8 : 1);
     }
     // keep the console clear of the headline: place the row from the headline's real right edge
@@ -2464,6 +2476,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
     return {
       setTheme: setTheme,
       frame: function (t, dt) {
+        pace(dt);
         // camera move: a critically damped spring follows the eased scroll, so it starts and stops softly.
         // The racks only break up once it has arrived, and it only pulls back once they are whole again.
         var zT = cs.mix > 0.03 || state.mix > 0.95 ? 1 : state.pose, OM = 5.2;
