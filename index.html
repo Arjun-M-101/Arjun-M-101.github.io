@@ -1999,7 +1999,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
       'attribute vec3 aP0; attribute vec3 aP1; attribute vec3 aP2; attribute vec3 aP3; attribute float aR; attribute vec2 aS; attribute vec4 aK;',
       'uniform mat4 uModel; uniform mat4 uView; uniform mat4 uProj;',
       'uniform float uTime; uniform float uSolid; uniform mat4 uPose; uniform float uPz; uniform vec4 uRow; uniform vec2 uCut; uniform float uMix; uniform float uAlpha; uniform float uSize; uniform float uPixel; uniform vec2 uMouse;',
-      'varying vec3 vColor; varying float vA; varying float vS; varying float vW; varying float vDig; uniform vec3 uMet; uniform float uMet2; uniform float uDr; uniform float uCs;', RIB, BREATHE,
+      'varying vec3 vColor; varying float vA; varying float vS; varying float vW; varying float vDig; uniform vec3 uMet; uniform float uMet2; uniform float uDr; uniform float uCs; uniform vec2 uPut;', RIB, BREATHE,
       'void main(){',
       '  float fx = mod(aP1.x + uTime*(0.9 + aR*1.1) + 25.0, 50.0) - 25.0;',
       '  vec3 p0 = aP0 + vec3(sin(uTime*0.55 + aR*40.0), cos(uTime*0.47 + aR*23.0), sin(uTime*0.41 + aR*11.0))*0.01;',
@@ -2014,7 +2014,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
       '  if (aS.x > 0.5) vis *= 1.0 - smoothstep(8.5 + 5.0*uPz, 10.5 + 5.0*uPz, p0.z);',
       '  vec3 p1 = rib(fx, aP1.y, aP1.z, uTime);',
       '  vec3 p2 = aP2; p2.y = BASE + (p2.y - BASE)*tall(cell(aP2.xz), uDr); p2 = p2*GS + GO;',
-      '  vec3 p3 = aP3 * (1.0 + sin(uTime*1.2 - length(aP3.xy)*1.4)*0.012);',
+      '  vec3 p3 = aP3 * uPut.x + vec3(0.0, uPut.y, 0.0);',
       '  vec3 cB = vec3(0.80,0.52,0.33); vec3 cS = vec3(0.70,0.77,0.82); vec3 cG = vec3(0.92,0.72,0.36); vec3 cM = vec3(1.0,0.79,0.43);',
       '  vec3 c0 = mix(cB, cM, aK.w);',   // status LEDs burn warm white-gold
       '  float m = clamp(uMix, 0.0, 3.0);',
@@ -2037,8 +2037,8 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
       '  if (seg < 0.5) vf *= mix(1.0, smoothstep(uCut.x, uCut.y, gl_Position.x / gl_Position.w), uPz * (1.0 - t));',
       '  vColor = col * (0.86 + fract(aR*7.31)*0.28);',
       '  float tw = 0.55 + 1.5*pow(0.5 + 0.5*sin(uTime*(1.5 + aR*4.0) + aR*97.0), 7.0); float sil = seg < 0.5 ? t : (seg < 1.5 ? 1.0 - t : 0.0), gol = seg < 0.5 ? 0.0 : (seg < 1.5 ? t : 1.0 - t);',
-      '  vf *= mix(1.0, tw*mix(0.75, 0.16, uMet2), sil*uMet.x) * mix(1.0, tw*0.07, gol*uMet.y);',
-      '  if (seg > 1.5) vf *= mix(1.0, 1.35, t) * (1.0 - uMet.z);',
+      '  if (seg > 1.5) vf *= 1.0 - 0.80 * clamp((1.0 - uPut.x) / 0.2, 0.0, 1.0) * smoothstep(0.08, -0.12, gl_Position.y / gl_Position.w); vf *= 1.0 - 0.80 * gol * smoothstep(0.72, 1.0, uDr); vf *= mix(1.0, tw*mix(0.75, 0.16, uMet2), sil*uMet.x) * mix(1.0, tw*0.07, gol*uMet.y);',
+      '  if (seg > 1.5) vf *= mix(1.0, 1.35, t) * max(0.0, 1.0 - uMet.z);',
       '  vf *= mix(1.0, mix(0.10, 1.0, smoothstep(uCut.x, uCut.y, gl_Position.x / gl_Position.w)), step(-1.5, uCut.x)*max(sil, gol));',
       '  if (uCut.x < -1.5 && seg < 1.5) vf *= mix(0.10, 1.0, smoothstep(0.12, 0.42, gl_Position.y / gl_Position.w)); ',
       '  vA = uAlpha * (0.72 + fract(aR*3.17)*0.42) * vf;',
@@ -2186,7 +2186,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
     function bindPoints() { ATTR.forEach(function (a) { gl.bindBuffer(gl.ARRAY_BUFFER, a[1]); gl.enableVertexAttribArray(a[0]); gl.vertexAttribPointer(a[0], a[2], gl.FLOAT, false, 0, 0); }); }
     attr('aP0', P0, 3); attr('aP1', P1, 3); attr('aP2', P2, 3); attr('aP3', P3, 3); attr('aR', R, 1); attr('aS', S, 2); attr('aK', K, 4);
     var U = {};
-    ['uModel', 'uView', 'uProj', 'uTime', 'uMix', 'uAlpha', 'uSize', 'uPixel', 'uMouse', 'uLight', 'uSolid', 'uPose', 'uPz', 'uRow', 'uCut', 'uMet', 'uMet2', 'uDr', 'uCs', 'uInk', 'uHalo', 'uGlow'].forEach(function (k) { U[k] = gl.getUniformLocation(prog, k); });
+    ['uModel', 'uView', 'uProj', 'uTime', 'uMix', 'uAlpha', 'uSize', 'uPixel', 'uMouse', 'uLight', 'uSolid', 'uPose', 'uPz', 'uRow', 'uCut', 'uMet', 'uMet2', 'uDr', 'uCs', 'uPut', 'uInk', 'uHalo', 'uGlow'].forEach(function (k) { U[k] = gl.getUniformLocation(prog, k); });
 
     // column-major mat4 helpers
     function mul(a, b) { var o = new Float32Array(16);
@@ -2688,7 +2688,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
             gl.frontFace(gl.CCW); gl.disable(gl.CULL_FACE); r.g = (lt ? 0.95 : 0.10) * s01(1.6, 1.95, m) * (1 - s01(2.03, 2.4, m)) + 1e-4;
           }
           if (m > 2.24) {
-            use(hnd, hBufs.b, c); gl.uniform1f(hnd.u.uQuiet, c.qt); gl.uniform1f(hnd.u.uGold, c.gd); gl.uniform1f(hnd.u.uVis, HANDS); gl.uniform1f(hnd.u.uFloorK, 0); drawHands(c, m); r.m = 0.93 * s01(2.38, 2.60, m) + 1e-4;
+            use(hnd, hBufs.b, c); gl.uniform1f(hnd.u.uQuiet, c.qt); gl.uniform1f(hnd.u.uGold, c.gd); gl.uniform1f(hnd.u.uVis, HANDS); gl.uniform1f(hnd.u.uFloorK, 0); drawHands(c, m); r.m = s01(2.40, 2.60, m) + 1e-4;
           }
           return r;
         },
@@ -2760,7 +2760,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
         var zT = cs.mix > 0.03 || state.mix > 0.95 ? 1 : state.pose, OM = 5.2;
         for (var ss = 0; ss < 2; ss++) { cs.zv += (OM * OM * (zT - cs.z) - 2 * OM * cs.zv) * dt / 2; cs.z += cs.zv * dt / 2; }
         var mixT = state.mix < 0.95 && cs.mix < 0.03 && cs.z < 0.985 ? 0 : state.mix;
-        var dm = (mixT - cs.mix) * Math.min(1, dt * 3.2); if (cs.mix > 1.9 && mixT > 2) dm = Math.min(dt * 0.85, mixT - cs.mix); cs.mix += dm;
+        var dm = (mixT - cs.mix) * Math.min(1, dt * 3.2); if (cs.mix > 1.9 && mixT > 2) { cs.mv = (cs.mv || 0) + (0.50 - (cs.mv || 0)) * Math.min(1, dt * 2.2); dm = Math.min(dt * Math.min(cs.mv, (mixT - cs.mix) * 4 + 0.03), mixT - cs.mix); } else cs.mv = 0; cs.mix += dm;
         cs.alpha += (state.alpha - cs.alpha) * Math.min(1, dt * 2.5);
         var wide = innerWidth >= 1000;
         var tx = state.x * (wide ? rowX : 0) * (1 - Math.min(1, Math.max(0, cs.mix - 0.2)));
@@ -2787,14 +2787,14 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
         var solid = mesh && mesh.draw(model, PROJ, reduce ? 4.0 : t, cs.mix, cs.alpha, pose, cs.z);
         var inM = state.active && state.active.id === 'method'; cs.cut += ((wd && (inM || cs.mix < 1.2) ? 1 : 0) - cs.cut) * Math.min(1, dt * 2.5);
         var mc = { live: !!inM, model: model, t: reduce ? 4.0 : t, mix: cs.mix, x: cs.x, vis: (inM || cs.mix > 2.6 || cs.mix < 1.2 ? cs.alpha : Math.min(0.24, cs.alpha * 0.6)) * (wd ? 1 : (inM ? 0.92 : 0.8)), sv: cs.alpha, dr: cs.dr, qt: cs.qt, gd: cs.gd, ph: (cs.ph += ((innerWidth < 860 && inM ? 1 : 0) - cs.ph) * Math.min(1, dt * 3)), cut: [-0.12 - 1.4 * (1 - cs.cut), 0.24 - 1.3 * (1 - cs.cut)] };
-        cs.dr += (state.drain - cs.dr) * Math.min(1, dt * 3); cs.qt += (state.quiet - cs.qt) * Math.min(1, dt * 4); cs.gd += ((cs.mix > 2.82 ? state.gold : 0) - cs.gd) * Math.min(1, dt * 3.4); cs.vis += (mc.vis - cs.vis) * Math.min(1, dt * 3); mc.vis = cs.vis;
+        cs.dr += (state.drain - cs.dr) * Math.min(1, dt * 3); cs.qt += (state.quiet - cs.qt) * Math.min(1, dt * 4); cs.gd += ((cs.mix > 2.88 ? state.gold : 0) - cs.gd) * Math.min(1, dt * 2.4); cs.vis += (mc.vis - cs.vis) * Math.min(1, dt * 3); mc.vis = cs.vis;
         warm++; if (metal && warm === 24) {   // prepare the metal scenes once, early and unseen, so the first scroll is already smooth
           [0.8, 1.0, 1.9, 2.4, 2.7].forEach(function (q) { var w = {}; for (var kk in mc) w[kk] = mc[kk]; w.mix = q; metal.solid(w); metal.light(w); });
           gl.depthMask(true); gl.disable(gl.BLEND); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); if (mesh) solid = mesh.draw(model, PROJ, reduce ? 4.0 : t, cs.mix, cs.alpha, pose, cs.z);
         }
         var met = metal ? metal.solid(mc) : { s: 0, g: 0, m: 0 };
         gl.useProgram(prog); bindPoints(); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.blendEquation(isLight ? gl.FUNC_REVERSE_SUBTRACT : gl.FUNC_ADD); gl.depthMask(false);
-        gl.uniform3f(U.uMet, met.s, met.g, met.m); gl.uniform1f(U.uDr, cs.dr); gl.uniform1f(U.uCs, CSC); gl.uniform1f(U.uMet2, isLight ? 1 : 0); solid = solid || met.g > 0 || met.m > 0;
+        gl.uniform3f(U.uMet, met.s, met.g, met.m); gl.uniform1f(U.uDr, cs.dr); gl.uniform1f(U.uCs, CSC); gl.uniform2f(U.uPut, 1 - (isMobile ? 0.2 : 0.27) * cs.qt, (isMobile ? 3.7 : 2.35) * cs.qt); gl.uniform1f(U.uMet2, isLight ? 1 : 0); solid = solid || met.g > 0 || met.m > 0;
         if (solid) gl.enable(gl.DEPTH_TEST); else gl.disable(gl.DEPTH_TEST);
         gl.uniform1f(U.uSolid, solid && cs.mix < 0.6 ? 1 : 0);
         gl.uniformMatrix4fv(U.uPose, false, pose); gl.uniform1f(U.uPz, zz); gl.uniform4f(U.uRow, ROX, ROZ, RDX, RDZ); gl.uniform2f(U.uCut, wd ? mc.cut[0] : -3, wd ? mc.cut[1] : -2);
