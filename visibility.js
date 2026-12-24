@@ -129,7 +129,7 @@
   S.start = function (fn) { queue.push(fn); };
   S.run = function () { ready = true; go(); };
   function early(n) {   // fetch the files of the chosen background while the page is still being read
-    (n > 3 ? ['pro'] : n < 3 ? [['basic', 'low', 'medium'][n]] : []).concat(S.look && n > 2 ? ['look'] : []).forEach(function (f) { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'script'; l.href = 'fx/' + f + '.js?v=3'; document.head.appendChild(l); });
+    (n > 3 ? ['pro'] : n < 3 ? [['basic', 'low', 'medium'][n]] : []).concat(S.look && n > 2 ? ['look'] : []).forEach(function (f) { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'script'; l.href = 'fx/' + f + '.js?v=4'; document.head.appendChild(l); });
   }
   function use(list) { if (hidden === null) { hidden = clean(list); S.fx = S.level(hidden); S.look = S.styleOf(hidden); early(S.fx); go(); } }
   function last() { try { return JSON.parse(localStorage.getItem('am_hidden') || '[]'); } catch (e) { return []; } }
