@@ -12,7 +12,7 @@
 window.SITE_AUTHOR = true; window.SITE_PREVIEW = [];
 try { if (localStorage.getItem('am_theme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {}
 </script>
-<script src="../visibility.js?v=1"></script>
+<script src="../visibility.js?v=2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -44,6 +44,11 @@ button, input { font: inherit; color: inherit; } :focus-visible { outline: 2px s
 .sw::after { content: ""; position: absolute; left: 3px; top: 3px; width: 24px; height: 24px; border-radius: 50%; background: var(--muted); transition: transform .25s cubic-bezier(.16,1,.3,1), background .25s; }
 .sw::before { content: ""; position: absolute; inset: -8px; } .sw[aria-checked="true"] { background: var(--fill); border-color: var(--fill); } .sw[aria-checked="true"]::after { transform: translateX(26px); background: var(--on); }
 .chg { display: inline-block; margin-left: 8px; font: 500 12px var(--mono); color: var(--gold); }
+.fx { border: 1px solid var(--line); border-radius: 16px; background: var(--card); padding: 18px 18px 14px; display: grid; gap: 6px; } .fx h2 { font-size: 1.1rem; font-weight: 700; } .fx-now { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-top: 8px; } .fx-now b { font: 800 1.5rem/1.1 var(--display); }
+.fx p { min-height: 2.9em; } .fx input { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 0; background: transparent; cursor: pointer; --at: 50%; }
+.fx input::-webkit-slider-runnable-track { height: 8px; border-radius: 9px; background: linear-gradient(90deg, #cd8a57, #bfcad2 50%, var(--fill)) 0 0 / var(--at) 100% no-repeat, var(--line); } .fx input::-moz-range-track { height: 8px; border-radius: 9px; background: linear-gradient(90deg, #cd8a57, #bfcad2 50%, var(--fill)) 0 0 / var(--at) 100% no-repeat, var(--line); }
+.fx input::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -10px; border-radius: 50%; background: var(--text); border: 6px solid var(--fill); box-shadow: 0 2px 8px rgba(0,0,0,.35); } .fx input::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--text); border: 6px solid var(--fill); }
+.fx-ends { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 0 -10px; } .fx-ends button { border: 0; background: none; padding: 8px 0; font-size: .74rem; color: var(--muted); cursor: pointer; } .fx-ends button[aria-current="true"] { color: var(--gold); font-weight: 600; }
 .side { position: sticky; top: 20px; display: grid; gap: 14px; min-width: 0; }
 .nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
 .nums div { padding: 14px 16px; } .nums div + div { border-left: 1px solid var(--line); } .nums b { display: block; font: 800 1.6rem/1.1 var(--display); font-variant-numeric: tabular-nums; } .nums span { color: var(--muted); font-size: .84rem; } .nums i { font: 500 12px var(--mono); color: var(--gold); }
@@ -68,6 +73,9 @@ button, input { font: inherit; color: inherit; } :focus-visible { outline: 2px s
   <section class="dash" id="dash" hidden>
     <div class="panel">
       <div><h1>What visitors see</h1><p class="muted" id="when"></p></div>
+      <section class="fx" aria-labelledby="fxH"><h2 id="fxH">Background effects</h2><p class="muted small" style="min-height:0">Move the slider and watch the preview. Works in dark and light, on computer and phone.</p>
+        <div class="fx-now"><b id="fxName">High</b><span class="chg" id="fxChg" hidden>not published</span></div><p class="muted small" id="fxText"></p>
+        <input type="range" id="fx" min="0" max="6" step="1" value="3" aria-labelledby="fxH"><div class="fx-ends" id="fxEnds"></div></section>
       <div id="groups" class="panel"></div>
     </div>
     <div class="side">
@@ -143,7 +151,20 @@ button, input { font: inherit; color: inherit; } :focus-visible { outline: 2px s
   function enter() { return check().then(load).then(function () { show('gate', false); show('dash', true); show('bar', true); show('out', true); draw(); preview(); }); }
   var NOTE = 'Use the Google account that owns Settle.';
 
+  var LEVELS = [['Basic', 'The first design: dotted cabinets, thin bronze and silver lines, gold outlines, a thin wheel at the end.'], ['Low', 'Solid server racks, then simple lines, outlines and the wheel.'], ['Medium', 'Liquid silver, plain gold bars and a simple handshake.'], ['High', 'The design visitors know: engraved bars, data turning to gold, the handshake.'], ['Highest', 'High with real glow, finer metal, more particles and floating lights.'], ['Extreme', 'Studio light on every metal, beads of liquid silver and gold, light shafts, drifting haze.'], ['Realistic', 'Solid polished metal, contact shadows, a wet floor, lens blur and film tone. Needs a good graphics card; slower devices step down by themselves.']];
+  function fxOf(list) { return SITE.level(list); }
+  function drawFx() {
+    var n = fxOf(draft), r = $('fx'); r.value = n; r.style.setProperty('--at', (n / 6 * 100) + '%'); r.setAttribute('aria-valuetext', LEVELS[n][0]); $('fxName').textContent = LEVELS[n][0]; $('fxText').textContent = LEVELS[n][1]; show('fxChg', n !== fxOf(live));
+    [].forEach.call($('fxEnds').children, function (b, i) { b.setAttribute('aria-current', i === n ? 'true' : 'false'); });
+  }
+  function setFx(n) {
+    if (busy || n === fxOf(draft)) return; draft = draft.filter(function (x) { return !/^fx:/.test(x); }); if (n !== 3) draft.push('fx:' + n); window.SITE_PREVIEW = draft.slice(); drawFx(); status();
+    try { $('pv').contentWindow.SITE.setFx(n); } catch (e) { preview(); }   // changes in place, no reload
+  }
+  LEVELS.forEach(function (l, i) { var b = document.createElement('button'); b.type = 'button'; b.textContent = l[0]; b.addEventListener('click', function () { setFx(i); }); $('fxEnds').appendChild(b); });
+  $('fx').addEventListener('input', function () { setFx(+this.value); });
   function draw() {
+    drawFx();
     $('when').textContent = when ? 'Last published ' + new Date(when).toLocaleString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' }) : 'Nothing published yet, so visitors see everything.';
     var box = $('groups'); box.textContent = '';
     GROUPS.forEach(function (g) {
@@ -163,7 +184,7 @@ button, input { font: inherit; color: inherit; } :focus-visible { outline: 2px s
     status();
   }
   function status(t) {
-    var n = SITE.items.filter(function (x) { return (draft.indexOf(x) < 0) !== (live.indexOf(x) < 0); }).length;
+    var n = SITE.items.filter(function (x) { return (draft.indexOf(x) < 0) !== (live.indexOf(x) < 0); }).length + (fxOf(draft) !== fxOf(live) ? 1 : 0);
     $('state').textContent = t || (n ? n + (n > 1 ? ' changes' : ' change') + ' not published' : 'Visitors see exactly this');
     $('pub').disabled = busy || !n; $('undo').disabled = busy || !n; $('pub').textContent = busy ? 'Publishing…' : 'Publish';
   }
