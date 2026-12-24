@@ -36,6 +36,20 @@
 .foldback { display: block; margin: 28px auto 6px; padding: 12px 22px; border: 1px solid var(--line); border-radius: 100px; background: rgb(var(--card-rgb)); color: var(--text); font: 500 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; transition: border-color .3s, transform .4s var(--ease); }
 .foldback:hover { border-color: var(--gold); transform: translateY(-2px); }
 @media (max-width: 700px) { .fold.big > summary { flex-wrap: nowrap; padding: 18px 16px 18px 18px; } .fold.big > summary > span, .ph { display: none; } .fold.big .ph + .pm { margin-left: auto; } }
+/* ---------- short page: details live in folds ---------- */
+.fold.big { margin: 26px 0 30px; } .band { padding-block: clamp(64px, 10vh, 116px); } .incidents, .earlier { margin-top: clamp(56px, 8vh, 84px); }
+.fullpath { display: grid; gap: 26px; padding-top: 34px; } .fullpath > p { max-width: 68ch; color: var(--text-2, var(--muted)); }
+.fold-in > .sub.full { margin: 34px 0 26px; max-width: 78ch; color: var(--muted); } .proj .fold-in > .sub.full { margin-top: 34px; } .sub.full strong { color: var(--text); }
+.fold-in > .app, .fold-in > .cases, .fold-in > .inc-grid, .fold-in > .mini-grid, .fold-in > .describe, .fold-in > .board { margin-top: 34px; }
+.fold-in > .collab { margin-top: 40px; }
+.describe table.core td:first-child { width: 160px; }
+@media (max-width: 700px) {
+  .lab .principles li > span { display: none; } .lab .principles li { padding: 10px 14px; }
+  .creds { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .describe table.core, .describe table.core tbody, .describe table.core tr, .describe table.core td { display: block; width: auto !important; min-width: 0; border: 0; }
+  .describe table.core { min-width: 0 !important; } .describe table.core tr { padding: 10px 14px; border-top: 1px solid var(--line); } .describe table.core tr:first-child { border-top: 0; } .describe table.core td { padding: 2px 0; white-space: normal; }
+}
+@media (max-width: 700px) { .step code { font-size: 11px; letter-spacing: -.02em; white-space: normal; overflow-wrap: anywhere; } }
 </style>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
@@ -286,7 +300,7 @@ header.nav.solid { background: rgba(var(--ink-rgb),.72); backdrop-filter: blur(1
 
 
 /* ---------- method (sticky medallion) ---------- */
-.method { height: 500svh; }
+.method { height: 300svh; }
 .method .stage { position: sticky; top: 0; height: 100svh; display: flex; align-items: center; padding-top: 72px; }
 .method .stage .wrap { width: 100%; display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 1fr); gap: 40px; }
 .steps { list-style: none; margin: 30px 0 0; padding: 0; display: grid; gap: 14px; }
@@ -309,7 +323,7 @@ header.nav.solid { background: rgba(var(--ink-rgb),.72); backdrop-filter: blur(1
 .stage-label b { display: block; font-family: var(--display); font-size: clamp(3rem, 8vw, 7rem); letter-spacing: -.02em; line-height: 1; font-weight: 850;
   font-variation-settings: "wdth" 120; color: transparent; -webkit-text-stroke: 1.4px rgba(var(--text-rgb),.55); }
 @media (max-width: 860px) {
-  .method { height: 440svh; }
+  .method { height: 280svh; }
   .method .stage { align-items: flex-end; padding-bottom: 28px; }
   .method .stage .wrap { grid-template-columns: minmax(0, 1fr); }
   .stage-label { display: none; }
@@ -507,7 +521,7 @@ header.nav.solid { background: rgba(var(--ink-rgb),.72); backdrop-filter: blur(1
 
 /* ---------- contact ---------- */
 .contact { min-height: 100svh; display: flex; align-items: flex-end; padding-block: 0 clamp(20px, 5vh, 56px) !important; text-align: center; }
-.hands-stage { height: 240vh; height: 240svh; }
+.hands-stage { height: 6vh; height: 6svh; }
 .contact .links .btn, .contact .meta { background: rgba(var(--ink-rgb),.86); }
 .contact .meta { padding: 7px 16px; border-radius: 100px; }
 .contact .wrap { width: 100%; display: grid; justify-items: center; gap: clamp(14px, 2.5vh, 26px); }
@@ -931,9 +945,15 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
         <div class="copy" data-reveal>
           <p>My first job put me on <strong>Db2 for z/OS</strong>: JCL, EBCDIC, packed decimals, system catalogs. It is an unfashionable stack, and it taught me the lesson every data engineer learns eventually. Data rarely fails loudly. It fails in a date format, an encoding or a null indicator that nobody checked.</p>
           <p>Today I'm on the extraction side of a <strong>mainframe-to-AWS migration</strong> for a global automotive and fleet client. Alongside it, I build the rest of the journey: pipelines that land raw data safely, validate every record and serve tables people can trust.</p>
-          <p>I started locally with Airflow, Spark and Kafka. Then I rebuilt the work on AWS: deployed on a real account, tested, documented, and torn down when idle so it costs nothing.</p>
         </div>
         <ol class="timeline" data-reveal>
+          <li><span class="yr">Sep 2023</span><span class="t">Joined Kyndryl</span><span class="d">Db2 z/OS administration for a global enterprise client.</span></li>
+          <li><span class="yr">2026</span><span class="t">Two pipelines run live on AWS</span><span class="d">A batch lakehouse and connected-car telemetry.</span></li>
+          <li><span class="yr">Late 2026</span><span class="t">SpecFlow and Settle, open to everyone</span><span class="d">An AI-assisted pipeline builder and a life planner, both live.</span></li>
+          <li class="now"><span class="yr">Now</span><span class="t">Moving into data engineering</span><span class="d">Building on AWS, every week.</span></li>
+        </ol>
+      </div>
+      <details class="fold big"><summary><b>The full path</b><span>2019 to now, step by step</span><i class="pm" aria-hidden="true"></i></summary><div class="fold-in"><div class="fullpath"><p>I started locally with Airflow, Spark and Kafka. Then I rebuilt the work on AWS: deployed on a real account, tested, documented, and torn down when idle so it costs nothing.</p><ol class="timeline" data-reveal>
           <li><span class="yr">2019 – 2023</span><span class="t">B.Tech, Information Technology</span><span class="d">Panimalar Engineering College · CGPA 9.06</span></li>
           <li><span class="yr">Sep 2023</span><span class="t">Joined Kyndryl</span><span class="d">Db2 z/OS administration for a global enterprise client. Later received the Kyndryl Eminence Award for data governance and system availability.</span></li>
           <li><span class="yr">2025</span><span class="t">AWS Certified Cloud Practitioner</span><span class="d">CLF-C02</span></li>
@@ -945,8 +965,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
           <li><span class="yr">Dec 2026</span><span class="t">Both AWS pipelines upgraded</span><span class="d">Title history as SCD Type 2 in Iceberg, dbt inside the VPC, replay of failed readings, deployment by GitHub Actions with approval. The batch run went from 9 min 56 s to 2 min 35 s.</span></li>
           <li><span class="yr">Dec 2026</span><span class="t">SpecFlow 1.3, open to everyone</span><span class="d">One approved spec on Athena, Glue Spark and Kinesis with the same counts as the local engine. Deploy, live check and teardown run from GitHub Actions, and the app is open to everyone as a live demo.</span></li>
           <li class="now"><span class="yr">Now</span><span class="t">Moving into data engineering</span><span class="d">Building on AWS, every week.</span></li>
-        </ol>
-      </div>
+        </ol></div><button class="foldback" type="button">Fold it back <span aria-hidden="true">↑</span></button></div></details>
     </div>
   </section>
 
@@ -991,6 +1010,15 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
       </div>
       <div class="cases">
         <article class="case wide" data-reveal>
+          <span class="kk">The bug that became the template</span>
+          <h3>Loads were failing quietly on dates.</h3>
+          <p>The mainframe wrote dates as MM/DD/YYYY. The database on AWS expected YYYY-MM-DD, so some tables were rejected. I traced the problem back to the extraction step and fixed it there. Every later wave reuses that fix.</p>
+          <div class="diff" aria-label="Date format before and after">
+            <span class="bad">10/14/2026<small>mainframe</small></span><em>→</em><span class="good">2026-10-14<small>AWS</small></span>
+          </div>
+        </article>
+      </div>
+      <details class="fold big"><summary><b>How I did it</b><span>Four methods in eight months, and the work around them</span><i class="pm" aria-hidden="true"></i></summary><div class="fold-in"><div class="cases">        <article class="case wide" data-reveal>
           <span class="kk">How the method evolved</span>
           <h3>Each approach fixed the slowest part of the last one.</h3>
           <ol class="evo">
@@ -1000,15 +1028,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
             <li><span class="yr">4 · Next, for production</span><h4>Live replication (CDC)</h4><p>We recommended a replication tool such as IBM IIDR. It copies only what changes and keeps both systems in sync, so the final switch needs little downtime.</p></li>
           </ol>
         </article>
-        <article class="case" data-reveal>
-          <span class="kk">The bug that became the template</span>
-          <h3>Loads were failing quietly on dates.</h3>
-          <p>The mainframe wrote dates as MM/DD/YYYY. The database on AWS expected YYYY-MM-DD, so some tables were rejected. I traced the problem back to the extraction step and fixed it there. Every later wave reuses that fix.</p>
-          <div class="diff" aria-label="Date format before and after">
-            <span class="bad">10/14/2026<small>mainframe</small></span><em>→</em><span class="good">2026-10-14<small>AWS</small></span>
-          </div>
-        </article>
-        <article class="case" data-reveal>
+        <article class="case wide" data-reveal>
           <span class="kk">Around the migration</span>
           <ul class="feat" style="grid-template-columns:minmax(0,1fr);margin:0">
             <li><span>Text, date and number formats converted during extraction, then <b>row counts matched</b> on both sides.</span></li>
@@ -1016,7 +1036,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
             <li><span>Led SOX and ITGC audit evidence with SQL. <b>Kyndryl Eminence Award</b> for data governance and system availability.</span></li>
           </ul>
         </article>
-      </div>
+</div><button class="foldback" type="button">Fold it back <span aria-hidden="true">↑</span></button></div></details>
     </div>
   </section>
 
@@ -1032,7 +1052,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
           <div>
             <div class="tags"><span class="tag">IoT · streaming</span><span class="tag">Kinesis</span><span class="tag">CloudFormation</span><span class="tag">v5.1 · Dec 2026</span></div>
             <h3 class="ttl">Connected-car telemetry on AWS</h3>
-            <p class="sub">Tyre pressure, pedal and fuel readings from simulated cars, sent over MQTT. The pipeline validates each reading, stores the history as Parquet for SQL, keeps the newest valid state of every car, e-mails an alert when a tyre drops below 28 psi, notices when a car goes silent and answers questions in plain English. Version 5.0 rebuilt it on a Kinesis stream after I worked out where the first design would stop scaling. Version 5.1 keeps every reading that fails its retries and can replay it.</p>
+            <p class="sub">Simulated cars send tyre, pedal and fuel readings over MQTT. The pipeline validates every reading, keeps the latest state of each car, sends an alert when a tyre is low and answers questions in plain English.</p>
           </div>
           <div class="links"><a class="btn solid" href="https://github.com/Arjun-M-101/connected-car-telemetry-aws" target="_blank" rel="noopener">See the code on GitHub <span class="arr">↗</span></a></div>
         </div>
@@ -1056,14 +1076,14 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
           <div><div class="n">11/11</div><div class="l">real-world resilience checks passed on AWS</div></div>
           <div><div class="n">115</div><div class="l">pytest tests + cfn-lint in GitHub Actions</div></div>
         </div>
-        <ul class="feat" data-reveal>
+        <details class="fold big"><summary><b>See how it works</b><span>Design choices, v4.1 against v5.0, evidence from AWS</span><i class="pm" aria-hidden="true"></i></summary><div class="fold-in"><p class="sub full">Tyre pressure, pedal and fuel readings from simulated cars, sent over MQTT. The pipeline validates each reading, stores the history as Parquet for SQL, keeps the newest valid state of every car, e-mails an alert when a tyre drops below 28 psi, notices when a car goes silent and answers questions in plain English. Version 5.0 rebuilt it on a Kinesis stream after I worked out where the first design would stop scaling. Version 5.1 keeps every reading that fails its retries and can replay it.</p>        <ul class="feat" data-reveal>
           <li><span><b>One certificate per car.</b> A device can publish only to its own topic, and every rule reads the vehicle ID from the topic. A spoofing test was rejected by AWS IoT.</span></li>
           <li><span><b>Schema drift without data loss.</b> The validation Lambda types and range-checks fields, keeps unknown fields in <span class="mono">extras</span> and flags problems in <span class="mono">dq_issues</span>.</span></li>
           <li><span><b>A chatbot that can't write SQL.</b> Gemini chooses one of seven read-only queries and phrases the result. Prompt injection has nothing to inject into.</span></li>
           <li><span><b>Built for what real cars do.</b> Late and duplicate readings can't move the state backwards, a wrong device clock is rejected, impossible values are never stored, and alerts use a cool-down and hysteresis instead of one e-mail per reading.</span></li>
           <li><span><b>Failures are visible.</b> After the last retry the whole reading is kept in S3 and can be replayed; 11 alarms for throttling, lag, Parquet conversion and Lambda errors; an offline check e-mails when cars go silent.</span></li>
         </ul>
-        <details class="fold big"><summary><b>Compare v4.1 with v5.0</b><span>Six limits and how each was removed</span><i class="pm" aria-hidden="true"></i></summary><div class="fold-in"><div class="describe cmp" data-reveal>
+        <div class="describe cmp" data-reveal>
           <div class="bar"><i></i><i></i><i></i><span class="q"><b>COMPARE</b> v4_1 WITH v5_0;</span></div>
           <div class="tbl">
             <table>
@@ -1079,7 +1099,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
             </table>
           </div>
           <div class="foot">Why Kinesis and not MSK: no servers, VPC or always-on cluster, and IoT Core writes to it directly. MSK fits a team that already runs Kafka.</div>
-        </div></div></details>
+        </div>
         <div class="evidence">
           <div class="cap"><span>Evidence from the live AWS run</span><span>Click to enlarge</span></div>
           <div class="shots">
@@ -1092,6 +1112,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
             <button class="shot" data-full="img/tel-spoof.webp" data-cap="Spoofing test: CAR-101 publishing to CAR-102's topic is rejected"><img src="img/tel-spoof.webp" alt="Device certificate spoofing test" loading="lazy"><figcaption>Spoof test rejected</figcaption></button>
           </div>
         </div>
+<button class="foldback" type="button">Fold it back <span aria-hidden="true">↑</span></button></div></details>
       </article>
 
       <!-- Lakehouse -->
@@ -1100,7 +1121,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
           <div>
             <div class="tags"><span class="tag">Batch · lakehouse</span><span class="tag">Terraform</span><span class="tag">2026</span></div>
             <h3 class="ttl">Event-driven batch lakehouse on AWS</h3>
-            <p class="sub">YouTube trending data from several countries goes through Bronze, Silver and Gold on AWS. Uploading a file starts the whole run. A data-quality gate decides whether the file is trusted; only then is it written to the Iceberg tables. Gold feeds a private warehouse and a QuickSight dashboard, and a history table keeps every title a video had. Terraform builds the infrastructure.</p>
+            <p class="sub">Uploading a file starts the whole run: Bronze, Silver and Gold on AWS, with a data-quality gate that decides whether the file is trusted. Terraform builds the infrastructure.</p>
           </div>
           <div class="links"><a class="btn solid" href="https://github.com/Arjun-M-101/event-driven-batch-lakehouse-on-aws" target="_blank" rel="noopener">See the code on GitHub <span class="arr">↗</span></a></div>
         </div>
@@ -1126,7 +1147,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
           <div><div class="n">0</div><div class="l">NAT gateways: VPC endpoints only</div></div>
           <div><div class="n">22</div><div class="l">real problems fixed and documented</div></div>
         </div>
-        <ul class="feat" data-reveal>
+        <details class="fold big"><summary><b>See how it works</b><span>Design choices and evidence from AWS</span><i class="pm" aria-hidden="true"></i></summary><div class="fold-in"><p class="sub full">YouTube trending data from several countries goes through Bronze, Silver and Gold on AWS. Uploading a file starts the whole run. A data-quality gate decides whether the file is trusted; only then is it written to the Iceberg tables. Gold feeds a private warehouse and a QuickSight dashboard, and a history table keeps every title a video had. Terraform builds the infrastructure.</p>        <ul class="feat" data-reveal>
           <li><span><b>Quarantine with a reason.</b> Rejected rows land in S3 partitioned by reason code, so nothing is dropped and every rejection can be explained.</span></li>
           <li><span><b>History that answers questions.</b> A Type 2 dimension keeps every title of a video with its dates: 22,656 videos, 428 changes. A join on the dates shows which title earned the views.</span></li>
           <li><span><b>Iceberg as the lake format.</b> Silver, Gold and the history are Iceberg tables with ACID commits and snapshots, queried from Athena without the warehouse.</span></li>
@@ -1142,6 +1163,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
             <button class="shot" data-full="img/lh-iceberg.webp" data-cap="Athena querying the Iceberg table's snapshot history"><img src="img/lh-iceberg.webp" alt="Athena Iceberg history query" loading="lazy"><figcaption>Iceberg time travel</figcaption></button>
           </div>
         </div>
+<button class="foldback" type="button">Fold it back <span aria-hidden="true">↑</span></button></div></details>
       </article>
 
       <!-- Incidents -->
@@ -1159,6 +1181,16 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
             </dl></div></details>
           </article>
           <article class="inc" data-reveal>
+            <div class="top"><span>Telemetry · scale</span><span class="sev">Design review</span></div>
+            <h4>The first design would have stopped at about 1,000 cars.</h4>
+            <details class="fold story"><summary><span>See how I fixed it</span><i class="pm" aria-hidden="true"></i></summary><div class="fold-in"><dl>
+              <dt>Saw</dt><dd>On paper, Firehose Direct PUT allows 1,000 requests a second per stream in Mumbai, and each message was one request.</dd>
+              <dt>Cause</dt><dd>No buffer between IoT Core and its consumers: no replay, no ordering, one alert per reading, and late data could overwrite newer state.</dd>
+              <dt>Fix</dt><dd>A Kinesis stream in front, Parquet history, a state Lambda where the newest valid reading wins, then a load test and a resilience test on AWS to prove it.</dd>
+            </dl></div></details>
+          </article>
+        </div>
+        <details class="fold big"><summary><b>8 more from the log</b><span>What I saw, the cause and the fix for each</span><i class="pm" aria-hidden="true"></i></summary><div class="fold-in"><div class="inc-grid">          <article class="inc" data-reveal>
             <div class="top"><span>Lakehouse · networking</span><span class="sev">Job timeout</span></div>
             <h4>Adding Iceberg made a Glue job time out.</h4>
             <details class="fold story"><summary><span>See how I fixed it</span><i class="pm" aria-hidden="true"></i></summary><div class="fold-in"><dl>
@@ -1183,15 +1215,6 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
               <dt>Saw</dt><dd><code>Thing CAR-101 is still attached to one or more principals</code>, an empty <code>$BUCKET</code> and a stack stuck in <code>DELETE_FAILED</code>.</dd>
               <dt>Cause</dt><dd>A second provisioning run replaced the local certificate record, so the old certificate stayed attached. The commands trusted local files instead of AWS.</dd>
               <dt>Fix</dt><dd>One script that asks AWS what exists, deletes in the right order, retries known failures and checks 18 resource types until <code>ALL CLEAN</code>.</dd>
-            </dl></div></details>
-          </article>
-          <article class="inc" data-reveal>
-            <div class="top"><span>Telemetry · scale</span><span class="sev">Design review</span></div>
-            <h4>The first design would have stopped at about 1,000 cars.</h4>
-            <details class="fold story"><summary><span>See how I fixed it</span><i class="pm" aria-hidden="true"></i></summary><div class="fold-in"><dl>
-              <dt>Saw</dt><dd>On paper, Firehose Direct PUT allows 1,000 requests a second per stream in Mumbai, and each message was one request.</dd>
-              <dt>Cause</dt><dd>No buffer between IoT Core and its consumers: no replay, no ordering, one alert per reading, and late data could overwrite newer state.</dd>
-              <dt>Fix</dt><dd>A Kinesis stream in front, Parquet history, a state Lambda where the newest valid reading wins, then a load test and a resilience test on AWS to prove it.</dd>
             </dl></div></details>
           </article>
           <article class="inc" data-reveal>
@@ -1239,13 +1262,12 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
               <dt>Fix</dt><dd>The test removes both. The replay then merged 206 rows, added none and kept the watermark.</dd>
             </dl></div></details>
           </article>
-        </div>
+</div><button class="foldback" type="button">Fold it back <span aria-hidden="true">↑</span></button></div></details>
       </div>
 
       <!-- Earlier builds -->
       <div class="earlier">
-        <p class="eyebrow">Earlier builds</p>
-        <div class="mini-grid">
+        <details class="fold big"><summary><b>Earlier builds</b><span>Three local projects: batch, streaming and a SQL warehouse</span><i class="pm" aria-hidden="true"></i></summary><div class="fold-in">        <div class="mini-grid">
           <a class="mini" href="https://github.com/Arjun-M-101/Youtube_DE_Project" target="_blank" rel="noopener" data-reveal>
             <span class="k">Local batch</span><h4>YouTube data pipeline</h4>
             <p>The local version of the lakehouse: Airflow 3 orchestration, Spark transforms, Postgres serving layer and a Streamlit dashboard.</p>
@@ -1262,6 +1284,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
             <span class="go">View code ↗</span>
           </a>
         </div>
+<button class="foldback" type="button">Fold it back <span aria-hidden="true">↑</span></button></div></details>
       </div>
     </div>
   </section>
@@ -1274,7 +1297,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
           <p class="eyebrow">Latest builds · 01 SpecFlow</p>
           <span class="status-pill">v1.3 · live demo open to everyone · checked on AWS</span>
           <h2 data-decode style="margin-top:22px">One spec. Batch, streaming or hybrid.</h2>
-          <p class="lead" data-reveal><strong>SpecFlow</strong> is an AI-assisted, human-approved pipeline builder that I designed and built. You drop a file or connect a live feed. It profiles every field, proposes cleaning steps and business metrics, and asks you only where a wrong guess would be costly. You approve a plan, and a tested engine runs it into Silver, Gold and Quarantine tables and a dashboard: DuckDB on a laptop, Spark Structured Streaming on Kafka, Apache Iceberg on AWS. Every column it writes can be traced back to its source.</p>
+          <p class="lead" data-reveal><strong>SpecFlow</strong> is an AI-assisted, human-approved pipeline builder that I designed and built. Drop a file: it profiles every field, proposes the cleaning steps and asks where a wrong guess would be costly. You approve the plan, and a tested engine runs it.</p>
           <div class="links" style="margin-top:26px" data-reveal>
             <button class="btn locked" id="sfCode" type="button" aria-disabled="true" aria-label="Code: private repository, walkthrough on request" data-tip="Private repository · walkthrough on request">
               <span class="lk-txt">Code <span class="arr">↗</span></span>
@@ -1292,7 +1315,13 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
         </ul>
       </div>
 
-      <div class="app" data-reveal aria-label="SpecFlow interactive replica">
+      <div class="pstats" data-reveal>
+        <div><div class="n">78,301</div><div class="l">real YouTube rows in = 73,357 clean + 4,944 quarantined</div></div>
+        <div><div class="n">124</div><div class="l">tests, 6 of them on real Spark, green in GitHub Actions</div></div>
+        <div><div class="n">22</div><div class="l">operations, compiled to DuckDB, Athena and Spark SQL</div></div>
+        <div><div class="n">29/29</div><div class="l">live checks passed on AWS: Athena, Glue Spark and Kinesis give the same counts as the laptop</div></div>
+      </div>
+      <details class="fold big"><summary><b>Play with the mini demo</b><span>Toggle fields and steps, right here on the page</span><i class="pm" aria-hidden="true"></i></summary><div class="fold-in"><div class="app" data-reveal aria-label="SpecFlow interactive replica">
         <div class="app-bar">
           <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
           <span class="name">SpecFlow <em>· in-browser replica</em></span>
@@ -1329,15 +1358,8 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
           </div>
         </div>
         <div class="app-foot"><span>A lightweight replica of the real plan screen. Toggle fields and steps, switch the mode, and watch the spec and validator react.</span><span>The real app is <a href="https://specflow-live.onrender.com/" target="_blank" rel="noopener">live here</a>.</span></div>
-      </div>
-
-      <div class="pstats" data-reveal>
-        <div><div class="n">78,301</div><div class="l">real YouTube rows in = 73,357 clean + 4,944 quarantined</div></div>
-        <div><div class="n">124</div><div class="l">tests, 6 of them on real Spark, green in GitHub Actions</div></div>
-        <div><div class="n">22</div><div class="l">operations, compiled to DuckDB, Athena and Spark SQL</div></div>
-        <div><div class="n">29/29</div><div class="l">live checks passed on AWS: Athena, Glue Spark and Kinesis give the same counts as the laptop</div></div>
-      </div>
-      <details class="fold big"><summary><b>Read more about SpecFlow</b><span>Features, proof from CI and AWS, 8 phases</span><em class="ph" aria-hidden="true"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i></em><i class="pm" aria-hidden="true"></i></summary><div class="fold-in"><ul class="feat" data-reveal>
+      </div><button class="foldback" type="button">Fold it back <span aria-hidden="true">↑</span></button></div></details>
+      <details class="fold big"><summary><b>Read more about SpecFlow</b><span>Features, proof from CI and AWS, 8 phases</span><em class="ph" aria-hidden="true"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i></em><i class="pm" aria-hidden="true"></i></summary><div class="fold-in"><p class="sub full" data-reveal><strong>SpecFlow</strong> is an AI-assisted, human-approved pipeline builder that I designed and built. You drop a file or connect a live feed. It profiles every field, proposes cleaning steps and business metrics, and asks you only where a wrong guess would be costly. You approve a plan, and a tested engine runs it into Silver, Gold and Quarantine tables and a dashboard: DuckDB on a laptop, Spark Structured Streaming on Kafka, Apache Iceberg on AWS. Every column it writes can be traced back to its source.</p><ul class="feat" data-reveal>
         <li><span><b>The AI never writes code.</b> Gemini, Bedrock or Claude returns a JSON plan through tool use and sees only a masked profile. The plan is checked for schema, column references and SQL safety, then dry-run. If it fails, the rules plan is used.</span></li>
         <li><span><b>It asks instead of guessing.</b> Business metrics, dedupe keys and personal data become questions with options. Nothing runs until a person approves the spec.</span></li>
         <li><span><b>Every row is accounted for.</b> Each run checks that rows in equal clean plus quarantined plus malformed. A failing error-level check blocks publishing, and every rejected row keeps a reason code.</span></li>
@@ -1395,15 +1417,14 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
         <li class="done"><span class="p">Phase 5 · done</span><b>Streaming</b><span>Spark Structured Streaming, checked on Kafka in CI and on Kinesis in AWS. MSK is built, not run yet.</span></li>
         <li class="done"><span class="p">Phase 6 · done</span><b>Hybrid and drift</b><span>Backfill then live on one table, with schema-drift detection.</span></li>
         <li class="done"><span class="p">Phase 7 · done</span><b>Lineage and cost</b><span>Column lineage, OpenLineage, Glue catalog notes, cost per run, a scale benchmark.</span></li>
-      </ol><button class="foldback" type="button">Fold it back <span aria-hidden="true">↑</span></button></div></details>
-
-      <div class="collab" data-reveal>
+      </ol><div class="collab" data-reveal>
         <div>
           <h3>Open to everyone. Proven on AWS.</h3>
           <p>All eight phases are done. On AWS, Athena, Glue Spark and Kinesis gave the same counts as the local engine in 29 of 29 live checks. GitHub Actions can bring the stack up in minutes and delete it after a demo, so it costs nothing while idle. The public demo runs the same app on DuckDB. The code is private; I'm happy to walk you through the design, the AWS run and the code.</p>
         </div>
         <a class="btn solid" href="#contact" data-link>Ask for a walkthrough <span class="arr">→</span></a>
-      </div>
+      </div><button class="foldback" type="button">Fold it back <span aria-hidden="true">↑</span></button></div></details>
+
     </div>
   </section>
 
@@ -1416,7 +1437,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
           <p class="eyebrow">Latest builds · 02 Settle</p>
           <span class="status-pill">v2.0 · live on Google Cloud + Firebase · Play Store next</span>
           <h2 data-decode style="margin-top:22px">A life plan that learns from live data.</h2>
-          <p class="lead" data-reveal><strong>Settle</strong> is a finished, end-to-end product that I designed and built from scratch: a life-settlement planner for India, live at <a href="https://settle-app.web.app/" target="_blank" rel="noopener">settle-app.web.app</a>. You enter your income, spending, savings, PF, NPS, property and goals. It simulates 2,000 possible lifetimes, with recessions, inflation, job loss, hospital bills and tax, and tells you in plain words how likely you are to get settled and exactly what to do next. Behind it runs a data platform I built on Google Cloud: nightly batch and minute-by-minute streaming into BigQuery, dbt tests, and forecasting models that must beat a simple baseline on data they never saw before the app is allowed to use them.</p>
+          <p class="lead" data-reveal><strong>Settle</strong> is a life planner for India that I designed and built from scratch. It plays out 2,000 possible lifetimes with live market and inflation data, and explains what moved your plan.</p>
           <div class="links" style="margin-top:26px" data-reveal>
             <button class="btn locked" id="stCode" type="button" aria-disabled="true" aria-label="Code: private repository, walkthrough on request" data-tip="Private repository · walkthrough on request">
               <span class="lk-txt">Code <span class="arr">↗</span></span>
@@ -1433,7 +1454,13 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
         </ul>
       </div>
 
-      <div class="app st-app" data-reveal aria-label="Settle interactive replica">
+      <div class="pstats" data-reveal>
+        <div><div class="n">2,000</div><div class="l">simulated lifetimes in every forecast, run in a Web Worker on your device</div></div>
+        <div><div class="n">17</div><div class="l">candidate models across 5 forecasting tasks, scored walk-forward every night</div></div>
+        <div><div class="n">116</div><div class="l">automated tests: 85 for the app, 31 for the data platform</div></div>
+        <div><div class="n">60s</div><div class="l">from an NSE price to the app, every minute the market is open</div></div>
+      </div>
+      <details class="fold big"><summary><b>Play with the mini demo</b><span>Move a slider, switch the market, see what changes</span><i class="pm" aria-hidden="true"></i></summary><div class="fold-in"><div class="app st-app" data-reveal aria-label="Settle interactive replica">
         <div class="app-bar">
           <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
           <span class="name">Settle <em>· in-browser replica</em></span>
@@ -1471,15 +1498,8 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
           </div>
         </div>
         <div class="app-foot"><span>A lightweight replica of the Forecast and Data &amp; AI screens: move a slider, switch the market regime, turn the models off, and watch both runs and the comparison react. Prices here are simulated.</span><span>The real app's screens are under &ldquo;Read more&rdquo;.</span></div>
-      </div>
-
-      <div class="pstats" data-reveal>
-        <div><div class="n">2,000</div><div class="l">simulated lifetimes in every forecast, run in a Web Worker on your device</div></div>
-        <div><div class="n">17</div><div class="l">candidate models across 5 forecasting tasks, scored walk-forward every night</div></div>
-        <div><div class="n">116</div><div class="l">automated tests: 85 for the app, 31 for the data platform</div></div>
-        <div><div class="n">60s</div><div class="l">from an NSE price to the app, every minute the market is open</div></div>
-      </div>
-      <details class="fold big"><summary><b>Read more about Settle</b><span>Features, tests, four incidents, 13 phases</span><em class="ph" aria-hidden="true"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="n"></i></em><i class="pm" aria-hidden="true"></i></summary><div class="fold-in"><ul class="feat" data-reveal>
+      </div><button class="foldback" type="button">Fold it back <span aria-hidden="true">↑</span></button></div></details>
+      <details class="fold big"><summary><b>Read more about Settle</b><span>Features, tests, four incidents, 13 phases</span><em class="ph" aria-hidden="true"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="n"></i></em><i class="pm" aria-hidden="true"></i></summary><div class="fold-in"><p class="sub full" data-reveal><strong>Settle</strong> is a finished, end-to-end product that I designed and built from scratch: a life-settlement planner for India, live at <a href="https://settle-app.web.app/" target="_blank" rel="noopener">settle-app.web.app</a>. You enter your income, spending, savings, PF, NPS, property and goals. It simulates 2,000 possible lifetimes, with recessions, inflation, job loss, hospital bills and tax, and tells you in plain words how likely you are to get settled and exactly what to do next. Behind it runs a data platform I built on Google Cloud: nightly batch and minute-by-minute streaming into BigQuery, dbt tests, and forecasting models that must beat a simple baseline on data they never saw before the app is allowed to use them.</p><ul class="feat" data-reveal>
         <li><span><b>A forecast, not a formula.</b> A Monte Carlo engine plays out 2,000 lifetimes month by month: market crashes, inflation, job loss, hospital bills, the new and old tax regimes, EPF, PPF, NPS, property and loans. It shows odds and ranges, never one confident number.</span></li>
         <li><span><b>A medallion data platform on GCP.</b> A 13-task Cloud Run job runs every night at 02:30 IST: idempotent ingest of Nifty, gold, the rupee and official MoSPI inflation into BigQuery Bronze, data contracts that quarantine bad rows, then dbt into Silver and Gold with tests and freshness checks.</span></li>
         <li><span><b>Real streaming, not polling.</b> Every minute in market hours, Cloud Scheduler triggers a poll that publishes ticks to Pub/Sub. One subscription lands them in BigQuery; another pushes them to Cloud Run, which merges a rolling window into Firestore. The app listens and updates in seconds. Poison messages go to a dead-letter queue I can replay.</span></li>
@@ -1602,15 +1622,14 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
         <li class="done"><span class="p">Phase 11 · done</span><b>MLOps and deep learning</b><span>Registry, drift, live track record, alerts, and an LSTM challenger in PyTorch.</span></li>
         <li class="done"><span class="p">Phase 12 · done</span><b>Visible AI</b><span>Data &amp; AI tab, AI impact, personal model, analyst briefing, customizable view.</span></li>
         <li class="now"><span class="p">Phase 13 · next</span><b>Play Store app</b><span>An official Android app, so the plan and the monthly check-in are one tap away.</span></li>
-      </ol><button class="foldback" type="button">Fold it back <span aria-hidden="true">↑</span></button></div></details>
-
-      <div class="collab" data-reveal>
+      </ol><div class="collab" data-reveal>
         <div>
           <h3>Built end to end. Next stop: the Play Store.</h3>
           <p>Settle is live and running on its own: the pipeline retrains every night, prices stream in every minute, and the app shows when anything is stale. The next phase is an official Android app on the Play Store. The code is private; I'm happy to walk you through the platform, the models and the app.</p>
         </div>
         <a class="btn solid" href="https://settle-app.web.app/" target="_blank" rel="noopener">Try Settle <span class="arr">↗</span></a>
-      </div>
+      </div><button class="foldback" type="button">Fold it back <span aria-hidden="true">↑</span></button></div></details>
+
     </div>
   </section>
 
@@ -1628,6 +1647,21 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
     </div>
     <div class="wrap">
       <div class="describe" data-reveal>
+        <div class="bar"><i></i><i></i><i></i><span class="q"><b>SELECT</b> core <b>FROM</b> arjun_m.skills;</span></div>
+        <div class="tbl">
+          <table class="core">
+            <tbody>
+              <tr><td>languages</td><td>SQL, Python, PySpark</td></tr>
+              <tr><td>aws</td><td>S3, Glue, Athena, Lambda, Step Functions, Redshift Serverless, Kinesis, DynamoDB, IoT Core</td></tr>
+              <tr><td>lakehouse</td><td>Apache Iceberg, Parquet, dbt, DuckDB, data quality gates</td></tr>
+              <tr><td>streaming</td><td>Apache Kafka, Spark Structured Streaming, Kinesis</td></tr>
+              <tr><td>delivery</td><td>Terraform, CloudFormation, GitHub Actions, pytest</td></tr>
+              <tr><td>day_job</td><td>Db2 z/OS, JCL, mainframe-to-AWS migration</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <details class="fold big"><summary><b>The full toolbox</b><span>15 groups, and where I used each</span><i class="pm" aria-hidden="true"></i></summary><div class="fold-in"><div class="describe" data-reveal>
         <div class="bar"><i></i><i></i><i></i><span class="q"><b>DESCRIBE</b> arjun_m.skills;</span></div>
         <div class="tbl">
           <table>
@@ -1652,7 +1686,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
           </table>
         </div>
         <div class="foot">15 rows returned</div>
-      </div>
+      </div><button class="foldback" type="button">Fold it back <span aria-hidden="true">↑</span></button></div></details>
       <div class="creds" data-reveal>
         <div class="cred"><span class="k">Certification</span><b>AWS Certified Cloud Practitioner</b><span>CLF-C02 · 2025</span></div>
         <div class="cred"><span class="k">Award</span><b>Kyndryl Eminence Award</b><span>Data governance and system availability</span></div>
@@ -1668,23 +1702,22 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
       <p class="eyebrow">Vision</p>
       <h2 data-decode>Where this is going.</h2>
       <p class="lead" style="margin-top:30px" data-reveal>I want to spend my working days building data systems: batch and streaming pipelines on AWS that are tested, documented, cheap to run and easy to rebuild. The migration work taught me the source side. The projects taught me the target side. The next step is doing both full time.</p>
-      <div class="board" data-reveal>
-        <div class="tile"><span class="k">Writing</span><b>Implementation guides for both AWS projects</b><p>Preparing them for publication on Kyndryl's internal knowledge platform.</p></div>
-        <div class="tile"><span class="k">Reading next</span><b>Serverless ETL and Analytics with AWS Glue</b><p>A deeper look at the engine behind my lakehouse.</p></div>
-        <div class="tile"><span class="k">Just shipped</span><b>SpecFlow, open to everyone</b><p>The real app is <a href="https://specflow-live.onrender.com/" target="_blank" rel="noopener">live as a free demo</a>, and the same spec passes every check on AWS.</p></div>
-        <div class="tile"><span class="k">Open to</span><b>Collaborators and conversations</b><p>Data engineering, data quality and AI tooling for data teams.</p></div>
-      </div>
       <div class="horizon" data-reveal>
         <div><span class="k metal-b">Now</span><h3>A full-time data engineering role</h3><p>Building and running production pipelines on AWS with a team that cares how its data is checked.</p></div>
         <div><span class="k metal-s">Next</span><h3>AWS Certified Data Engineer – Associate</h3><p>And deeper work on streaming, open table formats and data quality at scale.</p></div>
         <div><span class="k metal-g">Later</span><h3>Data platforms, end to end</h3><p>Designing platforms from ingestion to dashboards, growing SpecFlow with real feedback, and writing in public about data engineering and how AI is changing the work.</p></div>
       </div>
-      <ol class="rules" data-reveal>
+      <details class="fold big"><summary><b>On my desk now</b><span>What I am working on, and four rules I build by</span><i class="pm" aria-hidden="true"></i></summary><div class="fold-in"><div class="board" data-reveal>
+        <div class="tile"><span class="k">Writing</span><b>Implementation guides for both AWS projects</b><p>Preparing them for publication on Kyndryl's internal knowledge platform.</p></div>
+        <div class="tile"><span class="k">Reading next</span><b>Serverless ETL and Analytics with AWS Glue</b><p>A deeper look at the engine behind my lakehouse.</p></div>
+        <div class="tile"><span class="k">Just shipped</span><b>SpecFlow, open to everyone</b><p>The real app is <a href="https://specflow-live.onrender.com/" target="_blank" rel="noopener">live as a free demo</a>, and the same spec passes every check on AWS.</p></div>
+        <div class="tile"><span class="k">Open to</span><b>Collaborators and conversations</b><p>Data engineering, data quality and AI tooling for data teams.</p></div>
+      </div><ol class="rules" data-reveal>
         <li><span class="r">Land the raw data before you change it.</span><span class="w">raw/ and Bronze are never edited</span></li>
         <li><span class="r">Quarantine with a reason. Never drop silently.</span><span class="w">every rejected row has a reason code</span></li>
         <li><span class="r">Let the model choose. Never let it write the SQL.</span><span class="w">7 fixed, read-only queries</span></li>
         <li><span class="r">If it isn't torn down, it's costing money.</span><span class="w">one command to create, one to delete</span></li>
-      </ol>
+      </ol><button class="foldback" type="button">Fold it back <span aria-hidden="true">↑</span></button></div></details>
     </div>
   </section>
 
@@ -1877,12 +1910,17 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
       b.addEventListener('mouseleave', function () { b.style.transform = ''; });
     });
   }
-  window.addEventListener('pointermove', function (e) { mx = e.clientX; my = e.clientY; }, { passive: true });
+  var ptr = { on: false, touch: false, at: 0, tap: 0 };
+  window.addEventListener('pointermove', function (e) { mx = e.clientX; my = e.clientY; ptr.on = true; ptr.touch = e.pointerType === 'touch'; ptr.at = performance.now(); }, { passive: true });
+  window.addEventListener('pointerdown', function (e) { mx = e.clientX; my = e.clientY; ptr.on = true; ptr.touch = e.pointerType === 'touch'; ptr.at = ptr.tap = performance.now(); }, { passive: true });
+  window.addEventListener('touchmove', function (e) { var q = e.touches[0]; if (q) { mx = q.clientX; my = q.clientY; ptr.on = ptr.touch = true; ptr.at = performance.now(); } }, { passive: true });
+  document.documentElement.addEventListener('mouseleave', function () { ptr.on = false; });
 
   /* ---------------- page state from scroll ---------------- */
   var sections = Array.prototype.slice.call(document.querySelectorAll('main > section'));
-  var method = document.getElementById('method'), contact = document.getElementById('contact');
+  var method = document.getElementById('method'), contact = document.getElementById('contact'), endWrap = contact.querySelector('.wrap');
   var steps = document.querySelectorAll('#steps .step');
+  var LAYERS = ['bronze/', 'silver/', 'gold/'];
   var stageBig = document.getElementById('stageBig'), hudPath = document.getElementById('hudPath'), hud = document.querySelector('.hud');
   var progressEl = document.getElementById('progress');
   var navLinks = document.querySelectorAll('#navlinks a');
@@ -1903,21 +1941,24 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
     // first the camera turns and closes in on the racks, then it holds still, then they break into data
     var pz = Math.min(1, Math.max(0, (vh * 0.95 - mr.top) / (vh * 1.35)));
     state.pose = pz * pz * pz * (pz * (pz * 6 - 15) + 10);
-    var mix = smooth01(0.13, 0.42, p) + smooth01(0.56, 0.80, p);
+    var mix = smooth01(0.10, 0.34, p) + smooth01(0.60, 0.82, p);
     var cr = contact.getBoundingClientRect();
     // the towers melt away over the whole read, from the end of this scene to the last screen
-    state.drain = Math.min(1, Math.max(0, (vh * 0.75 - mr.bottom) / Math.max(1, cr.top - mr.bottom - vh * 2.35)));
+    state.drain = Math.min(1, Math.max(0, (vh * 0.75 - mr.bottom) / Math.max(1, cr.top - mr.bottom - vh * 1.1)));
     // the hands get the screen to themselves, then lift and make room when the headline arrives
-    state.quiet = smooth01(vh * 0.95, vh * 0.4, cr.top);
-    state.gold = Math.min(1, Math.max(0, (vh * 0.98 - cr.top) / (vh * 0.90)));   // and only then does the data turn to solid gold
-    mix += Math.min(1, Math.max(0, (vh * 3.1 - cr.top) / (vh * 1.9)));
+    // the headline rides in right behind the last card and settles lower down; the hands start with it, never before it
+    var gap = Math.max(0, endWrap.offsetTop - (endWrap.offsetParent === contact ? 0 : contact.offsetTop) - 34), late = Math.min(1, Math.max(0, cr.top / vh)), ends = cr.top + gap * (1 - late) < vh * 0.76;
+    endWrap.style.transform = late > 0 ? 'translateY(' + (-gap * late).toFixed(1) + 'px)' : 'none';
+    state.quiet = ends ? 1 : 0; state.lift = Math.max(0, -cr.top) / vh;
+    state.gold = ends ? 1 : 0;   // and only then does the data turn to solid gold
+    mix += ends ? 1 : 0;   // the ending plays by itself as soon as the headline comes in
     state.mix = mix;
 
     var idx = p < 0.31 ? 0 : (p < 0.69 ? 1 : 2);
     if (idx !== lastStep) {
       lastStep = idx;
       steps.forEach(function (s, i) { s.classList.toggle('on', i === idx); });
-      stageBig.textContent = STAGES[idx];
+      stageBig.textContent = STAGES[idx]; if (state.active && state.active.id === 'method') hudPath.textContent = LAYERS[idx];
     }
 
     var mid = vh * 0.5, act = sections[0];
@@ -1927,7 +1968,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
     }
     if (act !== state.active) {
       state.active = act;
-      hudPath.textContent = act.dataset.hud || 'raw/';
+      hudPath.textContent = act.id === 'method' ? LAYERS[idx] : act.dataset.hud || 'raw/';
       hud.style.opacity = (act.classList.contains('hero') || act.id === 'contact') ? '0' : '1';
       navLinks.forEach(function (a) { a.classList.toggle('on', act.id && a.getAttribute('href') === '#' + act.id); });
     }
@@ -1950,8 +1991,9 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
       '  float z = sin(x*0.21 + a*2.1 + t*0.30)*2.0 - k*0.25;',
       '  float ph = sin(x*0.24 + a*1.4 + t*0.33)*1.2 + 0.32*sin(x*0.62 - t*0.5 + a); float w = 0.86 + 0.34*sin(x*0.17 + a);',
       '  float f = sin(v*4.4 + x*0.9 + t*0.8 + a)*0.13; return vec3(x, y + cos(ph)*v*w - sin(ph)*f, z + sin(ph)*v*w + cos(ph)*f); }'].join('\n');
-    var BREATHE = ['const float BASE = -2.6; const float HB = 0.36; const float GS = 1.42; const vec3 GO = vec3(0.0, 0.35, 0.0);',
-      'float tall(vec2 c, float dr){ float w = min(1.0, length(c)/5.985); float d0 = (1.0 - w)*0.42 + fract(sin(dot(floor(c/1.05 + 0.5), vec2(12.9, 78.2)))*437.5)*0.13; float k = clamp((dr - d0)/0.45, 0.0, 1.0); return 1.0 - k*k*(3.0 - 2.0*k); }'].join('\n');
+    var BREATHE = ['const float BASE = -2.6; const float GS = 1.42; const float IH = 0.46; const vec2 CELL = vec2(1.36, 2.20); const vec3 GO = vec3(0.0, 0.35, 0.0);',
+      'vec2 cell(vec2 p){ return (floor(p / CELL + vec2(0.5, 1.0)) - vec2(0.0, 0.5)) * CELL; }',
+      'float tall(vec2 c, float dr){ float w = min(1.0, length(c)/4.30); float d0 = (1.0 - w)*0.42 + fract(sin(dot(floor(c/CELL + vec2(0.5, 1.0)), vec2(12.9, 78.2)))*437.5)*0.13; float k = clamp((dr - d0)/0.45, 0.0, 1.0); return 1.0 - k*k*(3.0 - 2.0*k); }'].join('\n');
     var BARS = [];
     var VS = [
       'attribute vec3 aP0; attribute vec3 aP1; attribute vec3 aP2; attribute vec3 aP3; attribute float aR; attribute vec2 aS; attribute vec4 aK;',
@@ -1971,7 +2013,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
       '  p0 = (uPose * vec4(p0, 1.0)).xyz;',
       '  if (aS.x > 0.5) vis *= 1.0 - smoothstep(8.5 + 5.0*uPz, 10.5 + 5.0*uPz, p0.z);',
       '  vec3 p1 = rib(fx, aP1.y, aP1.z, uTime);',
-      '  vec3 p2 = aP2; p2.y = BASE + (p2.y - BASE)*tall(floor(aP2.xz/1.05 + 0.5)*1.05, uDr); p2 = p2*GS + GO;',
+      '  vec3 p2 = aP2; p2.y = BASE + (p2.y - BASE)*tall(cell(aP2.xz), uDr); p2 = p2*GS + GO;',
       '  vec3 p3 = aP3 * (1.0 + sin(uTime*1.2 - length(aP3.xy)*1.4)*0.012);',
       '  vec3 cB = vec3(0.80,0.52,0.33); vec3 cS = vec3(0.70,0.77,0.82); vec3 cG = vec3(0.92,0.72,0.36); vec3 cM = vec3(1.0,0.79,0.43);',
       '  vec3 c0 = mix(cB, cM, aK.w);',   // status LEDs burn warm white-gold
@@ -1988,7 +2030,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
       '  vW = w;',
       '  vec4 world = uModel * vec4(pos, 1.0);',
       '  vec2 dm = world.xy - uMouse; float dist = length(dm);',
-      '  world.xy += normalize(dm + 0.0001) * smoothstep(2.8, 0.0, dist) * 0.9 * (aS.x > 0.5 ? 1.0 : 1.0 - hold);',
+      '  world.xy += normalize(dm + 0.0001) * smoothstep(2.8, 0.0, dist) * 0.9 * (aS.x > 0.5 ? 1.0 : 1.0 - hold) * (1.0 - smoothstep(1.3, 1.7, uMix) * (1.0 - smoothstep(2.2, 2.5, uMix)));',
       '  vec4 mv = uView * world;',
       '  gl_Position = uProj * mv;',
       '  gl_PointSize = uSize * (0.62 + aR*0.62) * mix(1.0, w, 0.55) * uPixel * min(14.0 / -mv.z, 1.75) * grow;',
@@ -2089,21 +2131,17 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
     (function () { var a = LAP.x - LAP.w / 2, h2 = LAP.h, y = LAP.y + 0.05, c = Math.cos(LAP.tilt), s = Math.sin(LAP.tilt);
       cab.rect([a, y, LAP.z0 + 0.012], [LAP.w, 0, 0], [0, h2 * c, -h2 * s], 2.6, 0.9); cab.rect([a, y, LAP.z0], [LAP.w, 0, 0], [0, 0, LAP.z1 - LAP.z0], 1.8, 0.8); })();
 
-    // ---- 3. gold bars: wireframe columns with level rings, standing on a floor grid
-    var barsS = new Shape(), G = 9, sp = 1.05, bw = 0.72, hb = bw / 2, base = -2.6;
-    for (var i = 0; i < G; i++) for (var j = 0; j < G; j++) {
-      var h = 0.7 + 5.0 * (0.5 + 0.5 * Math.sin(i * 0.72 + 1.3) * Math.cos(j * 0.58 - 0.4)) * (1 - 0.3 * Math.hypot(i - 4, j - 4) / 5.7);
-      var bx = (i - (G - 1) / 2) * sp, bz = (j - (G - 1) / 2) * sp;
-      BARS.push([bx, bz, h, Math.min(1, Math.hypot(i - 4, j - 4) / 5.7)]);
-      [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (q) { barsS.seg([bx + q[0] * hb, base, bz + q[1] * hb], [bx + q[0] * hb, base + h, bz + q[1] * hb], 1.15, 1.15); });
-      barsS.rect([bx - hb, base + h, bz - hb], [bw, 0, 0], [0, 0, bw], 1.5, 1.35);
-      barsS.rect([bx - hb, base, bz - hb], [bw, 0, 0], [0, 0, bw], 0.6, 0.75);
-      for (var yy = base + 0.55; yy < base + h - 0.25; yy += 0.55) barsS.rect([bx - hb, yy, bz - hb], [bw, 0, 0], [0, 0, bw], 0.42, 0.6);
-    }
-    for (var g = 0; g <= G; g++) {
-      var gp = (g - G / 2) * sp, ge = (G / 2) * sp + 0.2;
-      barsS.seg([gp, base, -ge], [gp, base, ge], 0.3, 0.5); barsS.seg([-ge, base, gp], [ge, base, gp], 0.3, 0.5);
-    }
+    // ---- 3. gold bars: five by four stacks of real ingots, low in front and high at the back
+    var barsS = new Shape(), base = -2.6, IH = 0.46, HWB = 0.60, HLB = 1.00, TAP = 0.13, INGOTS = [];
+    [[7, 9, 6, 8, 6], [5, 6, 8, 5, 7], [3, 5, 4, 6, 4], [2, 1, 3, 2, 3]].forEach(function (row, j) { row.forEach(function (nn, i) {
+      var bx = (i - 2) * 1.36, bz = (j - 1.5) * 2.20, rr = Math.min(1, Math.hypot(bx, bz) / 4.30); BARS.push([bx, bz, nn * IH, rr]);
+      for (var k = 0; k < nn; k++) {
+        var jt = function (q) { var v = Math.sin((i * 7.1 + j * 13.7 + k * 3.3) * q) * 43758.5; return v - Math.floor(v) - 0.5; }, a = jt(1.7) * 0.07, ca = Math.cos(a), sa = Math.sin(a), ox = bx + jt(2.9) * 0.05, oz = bz + jt(4.1) * 0.07;
+        var g = { b: BARS.length - 1, k: k, at: function (x, z) { return [ox + x * ca + z * sa, oz - x * sa + z * ca]; }, ca: ca, sa: sa }; INGOTS.push(g);
+        var y1 = base + (k + 1) * IH, y0 = base + k * IH, top = k === nn - 1, T = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(function (q) { return g.at(q[0] * (HWB - TAP), q[1] * (HLB - TAP)); }), B = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(function (q) { return g.at(q[0] * HWB, q[1] * HLB); });
+        for (var e = 0; e < 4; e++) { var n2 = (e + 1) % 4; barsS.seg([T[e][0], y1, T[e][1]], [T[n2][0], y1, T[n2][1]], top ? 1.3 : 0.45, top ? 1.2 : 0.7); barsS.seg([B[e][0], y0, B[e][1]], [T[e][0], y1, T[e][1]], 0.5, 0.7); }
+      }
+    }); });
 
     // ---- 4. the medallion: a minted coin with rim depth, ticks, spokes and a hub
     var med = new Shape();
@@ -2360,6 +2398,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
     var FADE = [-0.12, 0.22];
     // ---- Silver and Gold as real metal: liquid chrome ribbons, towers of bullion, and star-shaped sparks
     //      that keep rising until the medallion. All light comes from one small procedural studio.
+    var HANDS = 0.42, deriv = gl.getExtension('OES_standard_derivatives');   // gold: see-through faces, bright polished edges
     function Metal() {
       var ENV = [
         'uniform float uT; uniform float uLt; uniform vec3 uBg; uniform vec2 uFade; uniform float uVis; uniform float uFloorK;',
@@ -2408,36 +2447,80 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
       }
       var sBuf = buffer(q), sN = q.length / 3;
 
-      // gold: a field of towers, each a stack of ingots with rounded edges
-      var gold = link(['precision highp float; attribute vec3 aP; attribute vec3 aN; attribute vec4 aB; uniform mat4 uModel; uniform mat4 uProj; uniform float uT; uniform float uGrow; uniform float uDr; uniform float uMir; varying vec3 vN; varying vec3 vV; varying vec3 vL; varying vec3 vF; varying vec4 vB; varying vec2 vC; varying vec3 vP;', VIEW, BREATHE,
-        'void main(){ float g = smoothstep(aB.w * 0.45, aB.w * 0.45 + 0.55, uGrow); g = g * (1.0 + 0.10 * sin(g * 3.1416)); float left = tall(aB.xy, uDr); float H = aB.z * left * g;',
-        '  vec3 p = vec3(aB.x + aP.x * HB, BASE + aP.y * H, aB.y + aP.z * HB); vP = p; vL = vec3(aP.x, aP.y * H, aP.z); vF = aN; vB = vec4(aB.xy, H, 4.0 * left * (1.0 - left));',
+      // gold: stacks of cast bars. At rest dark, see-through and softly lit; touched, they fill with polished gold
+      var gold = link(['precision highp float; attribute vec3 aP; attribute vec3 aN; attribute vec4 aB; attribute float aL; attribute vec4 aU; uniform mat4 uModel; uniform mat4 uProj; uniform float uT; uniform float uGrow; uniform float uDr; uniform float uMir; varying vec3 vN; varying vec3 vV; varying vec3 vP; varying vec4 vU; varying vec4 vB; varying vec2 vC; varying float vS;', VIEW, BREATHE,
+        'void main(){ float g = smoothstep(aB.w * 0.45, aB.w * 0.45 + 0.55, uGrow); float left = tall(aB.xy, uDr), H = aB.z * left * g; float s = clamp(H / IH - aL, 0.0, 1.0);',
+        '  vec3 p = vec3(aP.x, BASE + (aL + aP.y * s) * IH, aP.z); vP = p; vU = aU; vS = s; vB = vec4(aB.xy, H, 4.0 * left * (1.0 - left));',
         '  if (uMir > 0.5) p.y = 2.0 * BASE - p.y; vec3 nn = aN; if (uMir > 0.5) nn.y = -nn.y; mat3 m = mat3(uModel[0].xyz, uModel[1].xyz, uModel[2].xyz); vN = m * nn;',
         '  vec4 w = uModel * vec4(p * GS + GO, 1.0); w.z -= CZ; vV = w.xyz; gl_Position = uProj * w; vC = gl_Position.xy / gl_Position.w; }'].join('\n'),
-        ['precision highp float; varying vec3 vN; varying vec3 vV; varying vec3 vL; varying vec3 vF; varying vec4 vB; varying vec2 vC; varying vec3 vP; uniform mat4 uModel; uniform float uDis; uniform float uMir;', ENV,
-        'void main(){ float n = hs(floor(vP * 7.0)); if (n < uDis || vB.z < 0.01) discard;',
-        '  float ING = 0.62; float yc = vL.y / ING; float fy = fract(yc) * 2.0 - 1.0; vec3 b = vec3(0.0);',
-        '  if (abs(vF.y) > 0.5) { b.x = vL.x * 0.16 + sign(vL.x) * smoothstep(0.86, 1.0, abs(vL.x)); b.z = vL.z * 0.16 + sign(vL.z) * smoothstep(0.86, 1.0, abs(vL.z)); }',
-        '  else { float s = abs(vF.x) > 0.5 ? vL.z : vL.x; float bs = s * 0.24 + sign(s) * smoothstep(0.84, 1.0, abs(s)); if (abs(vF.x) > 0.5) b.z = bs; else b.x = bs; b.y = fy * 0.30 + sign(fy) * smoothstep(0.80, 1.0, abs(fy)) * 0.7; }',
-        '  if (uMir > 0.5) b.y = -b.y; mat3 m = mat3(uModel[0].xyz, uModel[1].xyz, uModel[2].xyz); vec3 N = normalize(normalize(vN) + normalize(m * vec3(1.0, 0.0, 0.0)) * b.x * 0.8 + normalize(m * vec3(0.0, 1.0, 0.0)) * b.y * 0.8 + normalize(m * vec3(0.0, 0.0, 1.0)) * b.z * 0.8);',
-        '  float seat = hs(vec3(floor(vB.xy * 4.0 + 0.5), floor(yc + 0.001))); N = normalize(N + (seat - 0.5) * 0.16);',                                       // no two ingots sit exactly alike
-        '  vec3 V = normalize(vV), R = reflect(V, N); vec3 e = studio(R); float l = dot(e, vec3(0.33)); float fr = pow(1.0 - max(dot(-V, N), 0.0), 4.0);',
-        '  vec3 lo = vec3(0.26, 0.135, 0.028), mi = vec3(0.96, 0.69, 0.25), hi = vec3(1.0, 0.95, 0.76);',
-        '  vec3 c = mix(lo * 0.55, mi, smoothstep(0.04, 0.72, l + 0.06)); c = mix(c, hi, smoothstep(0.55, 1.35, l)); c += hi * smoothstep(1.2, 2.0, l) * 0.6 + mi * fr * 0.55;',
-        '  float dc = length(vB.xy), ring = mod(uT * 2.1, 13.0); float wv = bx(dc, ring, 0.75); float up = vL.y / max(vB.z, 0.01);',
-        '  c += (mi * 0.62 + hi * 0.16) * wv * (0.20 + 0.80 * up * up);',                                                              // the pulse that runs out through the towers
-        '  float sw = bx(fract((vP.x + vP.y * 0.9 - vP.z * 0.4) / 16.0 - uT * 0.075), 0.5, 0.022); c += hi * sw * 0.85;',
-        '  float melt = exp(-(vB.z - vL.y) * 5.5) * clamp(vB.w * 1.6, 0.0, 1.0); c += (hi * 0.9 + mi * 0.5) * melt * (0.75 + 0.25 * sin(uT * 5.0 + vB.x * 7.0));',   // the top glows where it is melting away
-        '  float seam = smoothstep(0.93, 1.0, abs(fy)) * step(abs(vF.y), 0.5); c *= 1.0 - 0.55 * seam; c *= mix(0.42, 1.0, smoothstep(0.0, 1.9, vL.y));',
-        '  c = mix(c, vec3(1.0) - exp(-c * vec3(1.45, 1.30, 1.05)), smoothstep(0.55, 1.15, c));',
-        '  if (uLt > 0.5) { c = mix(c, vec3(0.96, 0.72, 0.30), 0.20) * 1.10; c += vec3(0.08, 0.06, 0.03); }',
-        '  c += (uLt > 0.5 ? vec3(0.1, 0.0, -0.1) : hi) * smoothstep(0.09, 0.0, n - uDis) * step(0.001, uDis);',
-        '  c = mix(c, uBg, smoothstep(-20.0, -29.0, vV.z) * 0.6); float a = uVis * mix(0.05, 1.0, smoothstep(uFade.x, uFade.y, vC.x)) * mix(1.0, mix(0.10, 1.0, smoothstep(0.04, 0.36, vC.y)), uFloorK); if (uMir > 0.5) a *= (uLt > 0.5 ? 0.26 : 0.42) * exp(-vL.y * 0.75);',
-        '  gl_FragColor = vec4(mix(uBg, c, a), 1.0); }'].join('\n'), ['uGrow', 'uDis', 'uMir', 'uDr'], [['aP', 3], ['aN', 3], ['aB', 4]]);
-      q = [];
-      var F = [[[-1, 0, 1], [1, 0, 1], [1, 1, 1], [-1, 1, 1], [0, 0, 1]], [[1, 0, -1], [-1, 0, -1], [-1, 1, -1], [1, 1, -1], [0, 0, -1]], [[1, 0, 1], [1, 0, -1], [1, 1, -1], [1, 1, 1], [1, 0, 0]], [[-1, 0, -1], [-1, 0, 1], [-1, 1, 1], [-1, 1, -1], [-1, 0, 0]], [[-1, 1, 1], [1, 1, 1], [1, 1, -1], [-1, 1, -1], [0, 1, 0]]];
-      BARS.forEach(function (b) { F.forEach(function (f) { [0, 1, 2, 0, 2, 3].forEach(function (v) { q.push(f[v][0], f[v][1], f[v][2], f[4][0], f[4][1], f[4][2], b[0], b[1], b[2], b[3]); }); }); });
-      var gBuf = buffer(q), BO = BARS.map(function (b, i) { return { x: b[0], y: b[1], i: i, z: 0 }; });
+        [(deriv ? '#extension GL_OES_standard_derivatives : enable\n#define FW(x) fwidth(x)\n' : '#define FW(x) 0.012\n') + 'precision highp float; varying vec3 vN; varying vec3 vV; varying vec3 vP; varying vec4 vU; varying vec4 vB; varying vec2 vC; varying float vS; uniform mat4 uModel; uniform float uDis; uniform float uMir; uniform float uHot; uniform sampler2D uEng;', ENV,
+        // what a polished bar sees: a dark room, one long soft window, and its amber neighbours below
+        'float room(vec3 d){ float a = d.z + 0.30 * d.x + 0.05 * sin(uT * 0.31); float win = smoothstep(-0.50, -0.38, a) * (1.0 - smoothstep(-0.02, 0.20, a)); float l = 0.10 + 0.62 * win * smoothstep(-0.1, 0.5, d.y); l += 0.55 * bx(d.x, 0.80, 0.09) + 0.40 * bx(d.x, -0.72, 0.12); l += 0.30 * bx(d.y, -0.72, 0.16) + 0.14 * smoothstep(0.0, -1.0, d.y); return l; }',
+        'vec3 metal(float l){ vec3 c = mix(vec3(0.085, 0.048, 0.012), vec3(0.52, 0.29, 0.045), smoothstep(0.04, 0.26, l)); c = mix(c, vec3(0.93, 0.67, 0.22), smoothstep(0.20, 0.56, l)); c = mix(c, vec3(1.0, 0.90, 0.60), smoothstep(0.54, 0.86, l)); return mix(c, vec3(1.0, 0.98, 0.90), smoothstep(0.90, 1.35, l)); }',
+        'void main(){ float n = hs(floor(vP * 7.0)); if (n < uDis || vS < 0.02) discard;',
+        '  float cap = step(0.5, abs(normalize(vN).y) * 0.0 + step(9.0, vU.w)), hw = vU.z, hh = cap > 0.5 ? vU.w - 10.0 : vU.w; vec2 q = vU.xy; float y = vP.y - (-2.6), up = clamp(y / max(vB.z, 0.01), 0.0, 1.0);',
+        '  mat3 m = mat3(uModel[0].xyz, uModel[1].xyz, uModel[2].xyz); vec3 X = normalize(m[0]), Y = normalize(m[1]) * (uMir > 0.5 ? -1.0 : 1.0), Z = normalize(m[2]), N = normalize(vN);',
+        '  vec2 e2 = vec2((1.0 - abs(q.x)) * hw, (1.0 - abs(q.y)) * hh); float ed = min(e2.x, e2.y);',
+        '  float eng = 0.0; vec3 T1 = abs(dot(N, X)) > 0.5 && cap < 0.5 ? Z : X;',
+        '  if (cap > 0.5) { vec2 uv = vec2(0.5 + 0.5 * q.x, 0.5 - 0.5 * q.y); vec2 px = vec2(1.6 / 512.0, 1.6 / 1024.0); eng = texture2D(uEng, uv).r; float gx = texture2D(uEng, uv + vec2(px.x, 0.0)).r - texture2D(uEng, uv - vec2(px.x, 0.0)).r, gy = texture2D(uEng, uv + vec2(0.0, px.y)).r - texture2D(uEng, uv - vec2(0.0, px.y)).r;',
+        '    N = normalize(N + X * (q.x * 0.07 + gx * 1.1) + Z * (q.y * 0.17 - gy * 1.1) + (X * sign(q.x) * smoothstep(0.055, 0.0, e2.x) + Z * sign(q.y) * smoothstep(0.055, 0.0, e2.y)) * 0.75); }',
+        '  else N = normalize(N + T1 * q.x * 0.10 * sign(dot(T1, vec3(1.0))) + Y * (q.y * 0.16 + smoothstep(0.05, 0.0, e2.y) * sign(q.y) * 0.8));',
+        '  float seat = hs(vec3(floor(vB.xy * 4.0 + 0.5), floor(y / 0.46 - 0.001 * cap + 0.0005))); N = normalize(N + (X * (seat - 0.5) + Z * (fract(seat * 7.3) - 0.5)) * 0.09);',   // no two bars sit exactly alike
+        '  vec3 V = normalize(vV), R = reflect(V, N); float l = room(R), fr = pow(1.0 - max(dot(-V, N), 0.0), 4.0);',
+        '  float ao = cap > 0.5 ? 1.0 : mix(0.50, 1.0, smoothstep(-1.0, 0.7, q.y)); ao *= mix(0.55, 1.0, smoothstep(0.0, 1.3, y));',
+        '  float dc = length(vB.xy), wv = bx(dc, mod(uT * 1.7, 14.0), 0.9), sw = bx(fract((vP.x + vP.y * 0.8 - vP.z * 0.5) / 15.0 - uT * 0.07), 0.5, 0.025);',
+        '  vec3 c = metal(l + 0.16 * wv + 0.30 * sw + 0.25 * fr); if (cap < 0.5) c += vec3(0.42, 0.17, 0.012) * (0.25 + 0.75 * smoothstep(1.0, -0.8, q.y)) * (0.5 + l); c *= ao;',
+        '  c = mix(c, c * vec3(0.50, 0.40, 0.30), eng * 0.62);',
+        '  if (uLt > 0.5) c = mix(c, vec3(0.98, 0.80, 0.42), 0.26) * 1.04;',
+        // the bright cast edge
+        '  float fwd = FW(ed), line = 1.0 - smoothstep(0.012, 0.012 + 1.5 * fwd + 0.006, ed), near = exp(-ed * 13.0); float gt = 0.5 + 0.5 * sin(vP.x * 1.1 + vP.y * 1.7 - vP.z * 0.8 - uT * 0.9); gt *= gt;',
+        '  vec3 ec = uLt > 0.5 ? mix(vec3(0.62, 0.39, 0.06), vec3(0.88, 0.60, 0.16), gt) : mix(vec3(0.86, 0.60, 0.20), vec3(1.0, 0.93, 0.70), clamp(gt * 0.8 + wv * 0.5, 0.0, 1.0));',
+        '  float lvl = uHot * (vB.z + 0.30) - 0.06 + 0.035 * sin((vP.x + vP.z) * 6.0 + uT * 5.0) * (1.0 - uHot), wet = uHot < 0.004 ? 0.0 : (cap > 0.5 ? smoothstep(y - 0.02, y + 0.16, lvl) : smoothstep(0.0, 0.03, lvl - y));',
+        '  float rest = clamp((cap > 0.5 ? RESTT : RESTS * (0.55 + 0.6 * up)) + 0.18 * near + 0.25 * smoothstep(0.55, 1.0, l), 0.0, 1.0);',
+        '  float glide = bx(fract((q.x * hw * 0.5 + vP.z * 0.55 + vP.y * 0.8) / 3.4 - uT * 0.33), 0.5, 0.06); vec3 full = metal(l * 1.10 + mix(0.03, 0.12, cap) + 0.34 * glide * (1.0 - eng) + 0.25 * fr); if (cap < 0.5) full += vec3(0.30, 0.11, 0.005) * (0.2 + 0.8 * smoothstep(1.0, -0.8, q.y)) * (0.4 + l); full *= mix(0.72, 1.0, ao); full = mix(full, full * vec3(0.34, 0.24, 0.13), eng * 0.80); if (uLt > 0.5) full = mix(full, vec3(1.0, 0.80, 0.36), 0.16);',
+        '  c = mix(mix(uBg, c, rest), full, wet); c += (uLt > 0.5 ? vec3(0.0, -0.06, -0.22) : vec3(1.0, 0.86, 0.52) * 0.8) * exp(-abs(lvl - y) * 17.0) * (1.0 - cap) * step(0.004, uHot) * (1.0 - smoothstep(0.94, 1.0, uHot));',
+        '  float melt = exp(-(vB.z - y) * 5.5) * clamp(vB.w * 1.6, 0.0, 1.0); c += vec3(1.0, 0.80, 0.45) * (uLt > 0.5 ? 0.12 : 0.55) * melt;',
+        '  c = mix(c, ec, line * mix(0.92, 0.60, wet) * mix(1.0, 0.45, smoothstep(-15.0, -27.0, vV.z)) * mix(0.55, 1.0, up));',
+        '  c += (uLt > 0.5 ? vec3(0.1, 0.0, -0.1) : vec3(1.0, 0.95, 0.76)) * smoothstep(0.09, 0.0, n - uDis) * step(0.001, uDis);',
+        '  c = mix(c, uBg, smoothstep(-20.0, -29.0, vV.z) * 0.6); float a = uVis * mix(0.05, 1.0, smoothstep(uFade.x, uFade.y, vC.x)) * mix(1.0, mix(0.10, 1.0, smoothstep(0.04, 0.36, vC.y)), uFloorK);',
+        '  if (uMir > 0.5) a *= (uLt > 0.5 ? 0.22 : 0.36) * exp(-y * 0.9); gl_FragColor = vec4(mix(uBg, c, a), 1.0); }'].join('\n').replace('RESTT', '0.62').replace('RESTS', '0.42'), ['uGrow', 'uDis', 'uMir', 'uDr', 'uHot', 'uEng'], [['aP', 3], ['aN', 3], ['aB', 4], ['aL', 1], ['aU', 4]]);
+      q = []; var BO = BARS.map(function (b, i) { return { x: b[0], y: b[1], h: b[2], i: i, z: 0, from: 0, n: 0, hot: 0, up: 0, hold: 0 }; });
+      INGOTS.forEach(function (g) {
+        var b = BARS[g.b], tw = HWB - TAP, tl = HLB - TAP, sl = Math.sqrt(TAP * TAP + IH * IH), o = BO[g.b]; if (!o.n) o.from = q.length / 15;
+        // four sloping sides and the engraved top: corner x, height, z, then u and v
+        [[[-HWB, 0, HLB, -1, -1], [HWB, 0, HLB, 1, -1], [tw, 1, tl, 1, 1], [-tw, 1, tl, -1, 1], [0, TAP / sl, IH / sl], HWB], [[HWB, 0, -HLB, -1, -1], [-HWB, 0, -HLB, 1, -1], [-tw, 1, -tl, 1, 1], [tw, 1, -tl, -1, 1], [0, TAP / sl, -IH / sl], HWB],
+          [[HWB, 0, HLB, -1, -1], [HWB, 0, -HLB, 1, -1], [tw, 1, -tl, 1, 1], [tw, 1, tl, -1, 1], [IH / sl, TAP / sl, 0], HLB], [[-HWB, 0, -HLB, -1, -1], [-HWB, 0, HLB, 1, -1], [-tw, 1, tl, 1, 1], [-tw, 1, -tl, -1, 1], [-IH / sl, TAP / sl, 0], HLB],
+          [[-tw, 1, tl, -1, 1], [tw, 1, tl, 1, 1], [tw, 1, -tl, 1, -1], [-tw, 1, -tl, -1, -1], [0, 1, 0], tw]].forEach(function (f, fi) {
+          [0, 1, 2, 0, 2, 3].forEach(function (v) { var p = g.at(f[v][0], f[v][2]), nn = f[4]; q.push(p[0], f[v][1], p[1], nn[0] * g.ca + nn[2] * g.sa, nn[1], -nn[0] * g.sa + nn[2] * g.ca, b[0], b[1], b[2], b[3], g.k, f[v][3], f[v][4], f[5], fi === 4 ? 10 + tl : IH / 2); o.n++; }); });
+      });
+      var gBuf = buffer(q);
+      // the stamp on every bar
+      (function () { var k = document.createElement('canvas'); k.width = 512; k.height = 1024; var g = k.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, 512, 1024); g.fillStyle = g.strokeStyle = '#fff'; g.textAlign = 'center'; g.filter = 'blur(1.2px)';
+        function t(s, y, px, w, sp) { g.font = w + ' ' + px + 'px Archivo, "Arial Black", Arial, sans-serif'; if ('letterSpacing' in g) g.letterSpacing = (sp || 0) + 'px'; g.fillText(s, 256 + (sp || 0) / 2, y); }
+        g.lineWidth = 9; g.beginPath(); g.arc(256, 150, 62, 0, 7); g.stroke(); t('AM', 172, 60, 800); t('PURE', 372, 138, 800, 4); t('DATA', 502, 138, 800, 4); t('99.99', 668, 130, 700, 4);
+        g.fillRect(150, 728, 212, 7); t('GOLD', 822, 74, 700, 10); t('LAYER', 900, 74, 700, 6);
+        var tx = gl.createTexture(); gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, tx); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, k); gl.generateMipmap(gl.TEXTURE_2D);
+        [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR]].forEach(function (v) { gl.texParameteri(gl.TEXTURE_2D, v[0], v[1]); });
+        var an = gl.getExtension('EXT_texture_filter_anisotropic'); if (an) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, 8); gl.activeTexture(gl.TEXTURE0); })();
+      // which tower is under the pointer; the rest is a small tank per tower: fills fast, drains slowly
+      var heat = { at: 0, idle: 0, tap: 0, rip: null };
+      function warmUp(c, live) {
+        var now = performance.now(), dt = Math.min(0.05, (now - heat.at) / 1000), M = c.model, W2 = innerWidth / 2, H2 = innerHeight / 2, hit = null; heat.at = now;
+        var on = live && ptr.on && !(ptr.touch && now - ptr.at > 900);
+        if (on) { var nx = (mx / W2 - 1) / PROJ[0], ny = (1 - my / H2) / PROJ[5], s2 = M[0] * M[0] + M[1] * M[1] + M[2] * M[2], ex = -M[12], ey = -M[13], ez = CAMZ - M[14], best = 1e9, bd = 1e9;
+          var O = [0, 4, 8].map(function (c) { return (M[c] * ex + M[c + 1] * ey + M[c + 2] * ez) / s2; }), D = [0, 4, 8].map(function (c) { return (M[c] * nx + M[c + 1] * ny - M[c + 2]) / s2; }); O[1] -= 0.35; O = O.map(function (v) { return v / 1.42; }); D = D.map(function (v) { return v / 1.42; });
+          BO.forEach(function (o) { var lo = [o.x - 0.64, -2.6, o.y - 1.04], hi = [o.x + 0.64, -2.6 + o.h, o.y + 1.04], t0 = 0, t1 = 1e9; for (var a = 0; a < 3; a++) { var p = (lo[a] - O[a]) / D[a], r = (hi[a] - O[a]) / D[a]; t0 = Math.max(t0, Math.min(p, r)); t1 = Math.min(t1, Math.max(p, r)); }
+            if (t0 <= t1 && t0 < best) { best = t0; hit = o; }
+            if (ptr.tap !== heat.tap) { var tt = (hi[1] - O[1]) / D[1], d = tt > 0 ? Math.hypot(O[0] + D[0] * tt - o.x, O[2] + D[2] * tt - o.y) : 1e9; if (d < bd && d < 3.2) { bd = d; heat.nr = o; } } }); }
+        if (hit) { hit.hold = now + 260; heat.idle = now + 2600; }
+        if (on && ptr.tap !== heat.tap) { var c0 = hit || heat.nr; if (c0) { heat.rip = { x: c0.x, y: c0.y, at: now }; heat.idle = now + 2600; } } heat.nr = null; heat.tap = ptr.tap;
+        if (live && !reduce && now > heat.idle) { BO[(Math.random() * BO.length) | 0].hold = now + 700; heat.idle = now + 900; }   // left alone, a tower fills by itself now and then
+        BO.forEach(function (o) {
+          var near = hit && hit !== o && Math.hypot(o.x - hit.x, o.y - hit.y) < 1.5 ? 0.30 : 0, T = live && now < o.hold ? 1 : near;
+          if (heat.rip) { var s = (now - heat.rip.at) / 1000 * 6.5 - Math.hypot(o.x - heat.rip.x, o.y - heat.rip.y); if (s > 0 && s < 2.6) T = 1; if (now - heat.rip.at > 2200) heat.rip = null; }
+          o.up += (T - o.up) * Math.min(1, dt * (T > o.up ? 6.5 : 1.5)); if (o.up < 0.003) o.up = 0; o.hot = Math.min(1, o.up * 1.04);
+        });
+      }
 
       // the ending: two golden hands reach in from both sides, close and lock. One rigged hand, drawn twice, half a turn apart.
       // hand mesh: WebXR Input Profiles generic hand, MIT licence, (c) 2019 Amazon
@@ -2565,7 +2648,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
       var spark = link(['precision highp float; attribute vec4 aS1; attribute vec4 aS2; uniform mat4 uModel; uniform mat4 uProj; uniform float uT; uniform vec3 uW; uniform float uDr; uniform float uPx; varying float vA; varying float vH; varying float vG; varying float vTw;', VIEW, RIB, BREATHE,
         'void main(){ float life = fract(uT * (0.05 + aS1.w * 0.07) + aS1.z); float cyc = floor(uT * (0.05 + aS1.w * 0.07) + aS1.z);',
         '  float fx = mod(aS1.x * 50.0 + uT * (0.8 + aS1.w * 1.3), 50.0) - 25.0; vec3 ps = rib(fx, floor(aS1.y * 5.0), aS2.x * 2.6 - 1.3, uT) + vec3(0.0, sin(life * 6.28 + aS1.w * 20.0) * 0.25, 0.15);',
-        '  vec3 pg = vec3(aS2.y, BASE + aS2.w * tall(floor(aS2.yz / 1.05 + 0.5) * 1.05, uDr) + life * (2.6 + aS1.w * 4.2) - 0.1, aS2.z); pg.x += sin(life * 5.0 + aS1.w * 30.0) * 0.55 * life; pg.z += cos(life * 4.0 + aS1.x * 30.0) * 0.55 * life; pg = pg * GS + GO;',
+        '  vec3 pg = vec3(aS2.y, BASE + aS2.w * tall(cell(aS2.yz), uDr) + life * (2.6 + aS1.w * 4.2) - 0.1, aS2.z); pg.x += sin(life * 5.0 + aS1.w * 30.0) * 0.55 * life; pg.z += cos(life * 4.0 + aS1.x * 30.0) * 0.55 * life; pg = pg * GS + GO;',
         '  float an = aS1.x * 6.2832 + uT * 0.12; float rr = 1.2 + 6.8 * aS1.y + life * 1.6; vec3 pm = vec3(cos(an) * rr * 1.25, sin(an) * rr * 0.8 + life * 1.5, 0.6 + life * 1.8);',
         '  vec3 p = ps * uW.x + pg * uW.y + pm * uW.z; p /= max(uW.x + uW.y + uW.z, 0.001); vec4 w = uModel * vec4(p, 1.0); w.z -= CZ; gl_Position = uProj * w;',
         '  float tw = pow(0.5 + 0.5 * sin(uT * (1.4 + aS1.w * 3.2) + aS1.x * 90.0), 5.0); vTw = tw; float big = step(0.86, aS2.x);',
@@ -2600,12 +2683,12 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
             use(gold, gBuf, c); gl.uniform1f(gold.u.uDr, c.dr); gl.uniform1f(gold.u.uGrow, Math.min(1, Math.max(0, (m - 1.32) / 0.63))); gl.uniform1f(gold.u.uDis, Math.min(1, Math.max(0, (m - 2.03) / 0.42))); gl.uniform1f(gold.u.uVis, c.vis);
             var M = c.model; BO.forEach(function (o) { o.z = M[2] * o.x + M[10] * o.y; }); BO.sort(function (a, b) { return b.z - a.z; });
             if (m < 2.03) { gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK); }
-            gl.uniform1f(gold.u.uMir, 0); gl.frontFace(gl.CCW); BO.forEach(function (o) { gl.drawArrays(gl.TRIANGLES, o.i * 30, 30); });
-            gl.uniform1f(gold.u.uMir, 1); gl.frontFace(gl.CW); BO.forEach(function (o) { gl.drawArrays(gl.TRIANGLES, o.i * 30, 30); });
-            gl.frontFace(gl.CCW); gl.disable(gl.CULL_FACE); r.g = s01(1.6, 1.95, m) * (1 - s01(2.03, 2.4, m));
+            gl.uniform1i(gold.u.uEng, 4); warmUp(c, c.live && m > 1.75 && m < 2.06); gl.uniform1f(gold.u.uMir, 0); gl.frontFace(gl.CCW); BO.forEach(function (o) { gl.uniform1f(gold.u.uHot, o.hot); gl.drawArrays(gl.TRIANGLES, o.from, o.n); });
+            gl.uniform1f(gold.u.uMir, 1); gl.frontFace(gl.CW); BO.forEach(function (o) { gl.uniform1f(gold.u.uHot, o.hot); gl.drawArrays(gl.TRIANGLES, o.from, o.n); });
+            gl.frontFace(gl.CCW); gl.disable(gl.CULL_FACE); r.g = (lt ? 0.95 : 0.10) * s01(1.6, 1.95, m) * (1 - s01(2.03, 2.4, m)) + 1e-4;
           }
           if (m > 2.24) {
-            use(hnd, hBufs.b, c); gl.uniform1f(hnd.u.uQuiet, c.qt); gl.uniform1f(hnd.u.uGold, c.gd); gl.uniform1f(hnd.u.uVis, 1); gl.uniform1f(hnd.u.uFloorK, 0); drawHands(c, m); r.m = s01(2.38, 2.60, m);
+            use(hnd, hBufs.b, c); gl.uniform1f(hnd.u.uQuiet, c.qt); gl.uniform1f(hnd.u.uGold, c.gd); gl.uniform1f(hnd.u.uVis, HANDS); gl.uniform1f(hnd.u.uFloorK, 0); drawHands(c, m); r.m = 0.93 * s01(2.38, 2.60, m) + 1e-4;
           }
           return r;
         },
@@ -2614,7 +2697,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
           var ws = s01(0.6, 1.0, m) * (1 - s01(1.15, 1.75, m)), wm = s01(2.1, 2.9, m), wg = s01(1.3, 1.9, m) * (1 - wm); glow(c);
           use(halo, hBuf, c); gl.uniform4f(halo.u.uC, c.x / (Math.tan(FOV / 2) * CAMZ * aspect), wg * -0.12, wm > 0.5 ? 1.12 / aspect : (wg > ws ? 0.62 : 0.95), wm > 0.5 ? 1.12 : (wg > ws ? 0.85 : 0.6)); gl.uniform1f(halo.u.uRay, wm);
           var gk = wg + wm; if (lt) gl.uniform3f(halo.u.uH, 0.55 * ws + 0.98 * gk, 0.68 * ws + 0.74 * gk, 0.86 * ws + 0.30 * gk); else gl.uniform3f(halo.u.uH, 0.35 * ws + 1.0 * gk, 0.45 * ws + 0.58 * gk, 0.62 * ws + 0.16 * gk);
-          gl.uniform1f(halo.u.uVis, (lt ? 0.16 : 0.13) * (1 + wm * 0.7) * c.sv * (1 + 0.18 * Math.sin(c.t * 0.9))); gl.drawArrays(gl.TRIANGLES, 0, 3);
+          gl.uniform1f(halo.u.uVis, 0.28 * (lt ? 0.16 : 0.13) * (1 + wm * 0.7) * c.sv * (1 + 0.18 * Math.sin(c.t * 0.9))); gl.drawArrays(gl.TRIANGLES, 0, 3);
           use(spark, pBuf, c); gl.uniform3f(spark.u.uW, ws, wg, wm); gl.uniform1f(spark.u.uDr, c.dr); gl.uniform1f(spark.u.uVis, Math.min(1, c.sv * 1.35 + 0.12) * Math.min(1, ws + wg + wm)); gl.drawArrays(gl.POINTS, 0, NS);
         }
       };
@@ -2677,7 +2760,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
         var zT = cs.mix > 0.03 || state.mix > 0.95 ? 1 : state.pose, OM = 5.2;
         for (var ss = 0; ss < 2; ss++) { cs.zv += (OM * OM * (zT - cs.z) - 2 * OM * cs.zv) * dt / 2; cs.z += cs.zv * dt / 2; }
         var mixT = state.mix < 0.95 && cs.mix < 0.03 && cs.z < 0.985 ? 0 : state.mix;
-        cs.mix += (mixT - cs.mix) * Math.min(1, dt * 3.2);
+        var dm = (mixT - cs.mix) * Math.min(1, dt * 3.2); if (cs.mix > 1.9 && mixT > 2) dm = Math.min(dt * 0.85, mixT - cs.mix); cs.mix += dm;
         cs.alpha += (state.alpha - cs.alpha) * Math.min(1, dt * 2.5);
         var wide = innerWidth >= 1000;
         var tx = state.x * (wide ? rowX : 0) * (1 - Math.min(1, Math.max(0, cs.mix - 0.2)));
@@ -2688,16 +2771,14 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
         var wMed = Math.max(0, Math.min(1, cs.mix - 2));
         var pull = Math.max(wStream, wMed);
         var w0 = Math.max(0, 1 - cs.mix);
-        if (!reduce) spin += dt * (0.07 + wGold * 0.12) * (1 - pull) * (1 - w0);
-        var nearest = Math.round(spin / (Math.PI * 2)) * Math.PI * 2;
-        spin += (nearest - spin) * Math.min(1, dt * 2.5) * pull;
-        cs.rx += ((0.12 + wGold * 0.27 - Math.max(0, 1 - cs.mix) * 0.1) - cs.rx) * Math.min(1, dt * 2);
+        spin += (wGold * (-0.42 + (reduce ? 0 : 0.30 * Math.sin(t * 0.23))) - spin) * Math.min(1, dt * 1.6);
+        cs.rx += ((0.12 + wGold * 0.44 - Math.max(0, 1 - cs.mix) * 0.1) - cs.rx) * Math.min(1, dt * 2);
         var nx = (mx / innerWidth) * 2 - 1, ny = (my / innerHeight) * 2 - 1;
         cs.mxw += (nx - cs.mxw) * Math.min(1, dt * 3); cs.myw += (ny - cs.myw) * Math.min(1, dt * 3);
         var ry = spin + cs.mxw * (0.22 - w0 * 0.14) + (reduce ? 0 : Math.sin(t * 0.3) * 0.25 * wMed) + w0 * (reduce ? 0 : Math.sin(t * 0.2) * 0.04);
         var rx = cs.rx + cs.myw * (0.12 - Math.max(0, 1 - cs.mix) * 0.08);
         cs.y += ((innerWidth < 860 ? 2.95 * w0 + (state.active && state.active.id === 'method' ? 2.5 * (1 - w0) : 0) : 0) - cs.y) * Math.min(1, dt * 3);
-        var model = mul(trans(cs.x, cs.y, 0), mul(rotX(rx), mul(rotY(ry), scl(scale * (innerWidth < 860 ? 1 + 0.32 * w0 : 1)))));
+        var model = mul(trans(cs.x, cs.y + (state.lift || 0) * 2 * Math.tan(FOV / 2) * CAMZ, 0), mul(rotX(rx), mul(rotY(ry), scl(scale * (innerWidth < 860 ? 1 + 0.32 * w0 : 1)))));
         var halfH = Math.tan(FOV / 2) * CAMZ;
         var zz = Math.min(1, Math.max(0, cs.z)), wd = innerWidth >= 1000, tz = wd ? 11.9 : 7.0;
         var gx = (wd ? 0.46 * Math.tan(FOV / 2) * (CAMZ - tz) * aspect : 0) - cs.x, gy = wd ? -0.05 : PIV[1];
@@ -2705,8 +2786,8 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
         gl.depthMask(true); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
         var solid = mesh && mesh.draw(model, PROJ, reduce ? 4.0 : t, cs.mix, cs.alpha, pose, cs.z);
         var inM = state.active && state.active.id === 'method'; cs.cut += ((wd && (inM || cs.mix < 1.2) ? 1 : 0) - cs.cut) * Math.min(1, dt * 2.5);
-        var mc = { model: model, t: reduce ? 4.0 : t, mix: cs.mix, x: cs.x, vis: (inM || cs.mix > 2.6 || cs.mix < 1.2 ? cs.alpha : Math.min(0.42, cs.alpha * 0.85)) * (wd ? 1 : (inM ? 0.92 : 0.8)), sv: cs.alpha, dr: cs.dr, qt: cs.qt, gd: cs.gd, ph: (cs.ph += ((innerWidth < 860 && inM ? 1 : 0) - cs.ph) * Math.min(1, dt * 3)), cut: [-0.12 - 1.4 * (1 - cs.cut), 0.24 - 1.3 * (1 - cs.cut)] };
-        cs.dr += (state.drain - cs.dr) * Math.min(1, dt * 3); cs.qt += (state.quiet - cs.qt) * Math.min(1, dt * 4); cs.gd += (state.gold - cs.gd) * Math.min(1, dt * 3); cs.vis += (mc.vis - cs.vis) * Math.min(1, dt * 3); mc.vis = cs.vis;
+        var mc = { live: !!inM, model: model, t: reduce ? 4.0 : t, mix: cs.mix, x: cs.x, vis: (inM || cs.mix > 2.6 || cs.mix < 1.2 ? cs.alpha : Math.min(0.24, cs.alpha * 0.6)) * (wd ? 1 : (inM ? 0.92 : 0.8)), sv: cs.alpha, dr: cs.dr, qt: cs.qt, gd: cs.gd, ph: (cs.ph += ((innerWidth < 860 && inM ? 1 : 0) - cs.ph) * Math.min(1, dt * 3)), cut: [-0.12 - 1.4 * (1 - cs.cut), 0.24 - 1.3 * (1 - cs.cut)] };
+        cs.dr += (state.drain - cs.dr) * Math.min(1, dt * 3); cs.qt += (state.quiet - cs.qt) * Math.min(1, dt * 4); cs.gd += ((cs.mix > 2.82 ? state.gold : 0) - cs.gd) * Math.min(1, dt * 3.4); cs.vis += (mc.vis - cs.vis) * Math.min(1, dt * 3); mc.vis = cs.vis;
         warm++; if (metal && warm === 24) {   // prepare the metal scenes once, early and unseen, so the first scroll is already smooth
           [0.8, 1.0, 1.9, 2.4, 2.7].forEach(function (q) { var w = {}; for (var kk in mc) w[kk] = mc[kk]; w.mix = q; metal.solid(w); metal.light(w); });
           gl.depthMask(true); gl.disable(gl.BLEND); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); if (mesh) solid = mesh.draw(model, PROJ, reduce ? 4.0 : t, cs.mix, cs.alpha, pose, cs.z);
