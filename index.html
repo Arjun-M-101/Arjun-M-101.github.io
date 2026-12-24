@@ -943,7 +943,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
           <li><span class="yr">Oct 2026</span><span class="t">SpecFlow 1.1, tested in CI</span><span class="d">AI-assisted pipeline builder: DuckDB, Spark Structured Streaming on Kafka, OpenLineage, Gemini tool use, Terraform for AWS.</span></li>
           <li><span class="yr">Nov 2026</span><span class="t">Settle, live end to end</span><span class="d">Life-settlement planner on Google Cloud: BigQuery medallion, dbt, Pub/Sub streaming, Cloud Run, walk-forward ML (HMM, HAR, LSTM), Gemini, Firebase.</span></li>
           <li><span class="yr">Dec 2026</span><span class="t">Both AWS pipelines upgraded</span><span class="d">Title history as SCD Type 2 in Iceberg, dbt inside the VPC, replay of failed readings, deployment by GitHub Actions with approval. The batch run went from 9 min 56 s to 2 min 35 s.</span></li>
-          <li><span class="yr">Dec 2026</span><span class="t">SpecFlow 1.3, live on AWS</span><span class="d">One approved spec on Athena, Glue Spark and Kinesis with the same counts as the local engine. Deploy, live check and teardown run from GitHub Actions, and the app is open to everyone as a live demo.</span></li>
+          <li><span class="yr">Dec 2026</span><span class="t">SpecFlow 1.3, open to everyone</span><span class="d">One approved spec on Athena, Glue Spark and Kinesis with the same counts as the local engine. Deploy, live check and teardown run from GitHub Actions, and the app is open to everyone as a live demo.</span></li>
           <li class="now"><span class="yr">Now</span><span class="t">Moving into data engineering</span><span class="d">Building on AWS, every week.</span></li>
         </ol>
       </div>
@@ -1328,7 +1328,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
             </div>
           </div>
         </div>
-        <div class="app-foot"><span>A lightweight replica of the real plan screen. Toggle fields and steps, switch the mode, and watch the spec and validator react.</span><span>The real app's screens are under &ldquo;Read more&rdquo;.</span></div>
+        <div class="app-foot"><span>A lightweight replica of the real plan screen. Toggle fields and steps, switch the mode, and watch the spec and validator react.</span><span>The real app is <a href="https://specflow-live.onrender.com/" target="_blank" rel="noopener">live here</a>.</span></div>
       </div>
 
       <div class="pstats" data-reveal>
@@ -1337,7 +1337,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
         <div><div class="n">22</div><div class="l">operations, compiled to DuckDB, Athena and Spark SQL</div></div>
         <div><div class="n">29/29</div><div class="l">live checks passed on AWS: Athena, Glue Spark and Kinesis give the same counts as the laptop</div></div>
       </div>
-      <details class="fold big"><summary><b>Read more about SpecFlow</b><span>Features, proof from CI, roadmap</span><em class="ph" aria-hidden="true"><i class="d"></i><i class="d"></i><i class="d"></i><i class="n"></i><i class="d"></i><i class="n"></i><i class="d"></i><i class="n"></i></em><i class="pm" aria-hidden="true"></i></summary><div class="fold-in"><ul class="feat" data-reveal>
+      <details class="fold big"><summary><b>Read more about SpecFlow</b><span>Features, proof from CI and AWS, 8 phases</span><em class="ph" aria-hidden="true"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i></em><i class="pm" aria-hidden="true"></i></summary><div class="fold-in"><ul class="feat" data-reveal>
         <li><span><b>The AI never writes code.</b> Gemini, Bedrock or Claude returns a JSON plan through tool use and sees only a masked profile. The plan is checked for schema, column references and SQL safety, then dry-run. If it fails, the rules plan is used.</span></li>
         <li><span><b>It asks instead of guessing.</b> Business metrics, dedupe keys and personal data become questions with options. Nothing runs until a person approves the spec.</span></li>
         <li><span><b>Every row is accounted for.</b> Each run checks that rows in equal clean plus quarantined plus malformed. A failing error-level check blocks publishing, and every rejected row keeps a reason code.</span></li>
@@ -1399,10 +1399,10 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
 
       <div class="collab" data-reveal>
         <div>
-          <h3>The same spec, on a laptop and on AWS.</h3>
-          <p>Athena, Glue Spark and Kinesis are checked against the laptop run, row for row, after every deployment. The stack comes up from GitHub Actions in minutes and is deleted after the demo, so it costs nothing while idle. The public demo runs the same app on the local DuckDB engine. The code is private while SpecFlow is in development; I'm happy to walk you through it. If you care about data quality and developer tools, I'd like to build this with you.</p>
+          <h3>Open to everyone. Proven on AWS.</h3>
+          <p>All eight phases are done. On AWS, Athena, Glue Spark and Kinesis gave the same counts as the local engine in 29 of 29 live checks. GitHub Actions can bring the stack up in minutes and delete it after a demo, so it costs nothing while idle. The public demo runs the same app on DuckDB. The code is private; I'm happy to walk you through the design, the AWS run and the code.</p>
         </div>
-        <a class="btn solid" href="#contact" data-link>Build it with me <span class="arr">→</span></a>
+        <a class="btn solid" href="#contact" data-link>Ask for a walkthrough <span class="arr">→</span></a>
       </div>
     </div>
   </section>
@@ -1671,13 +1671,13 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
       <div class="board" data-reveal>
         <div class="tile"><span class="k">Writing</span><b>Implementation guides for both AWS projects</b><p>Preparing them for publication on Kyndryl's internal knowledge platform.</p></div>
         <div class="tile"><span class="k">Reading next</span><b>Serverless ETL and Analytics with AWS Glue</b><p>A deeper look at the engine behind my lakehouse.</p></div>
-        <div class="tile"><span class="k">Building</span><b>SpecFlow, open to everyone</b><p>The real app is <a href="https://specflow-live.onrender.com/" target="_blank" rel="noopener">live as a free demo</a>, and the same spec passes every check on AWS.</p></div>
+        <div class="tile"><span class="k">Just shipped</span><b>SpecFlow, open to everyone</b><p>The real app is <a href="https://specflow-live.onrender.com/" target="_blank" rel="noopener">live as a free demo</a>, and the same spec passes every check on AWS.</p></div>
         <div class="tile"><span class="k">Open to</span><b>Collaborators and conversations</b><p>Data engineering, data quality and AI tooling for data teams.</p></div>
       </div>
       <div class="horizon" data-reveal>
         <div><span class="k metal-b">Now</span><h3>A full-time data engineering role</h3><p>Building and running production pipelines on AWS with a team that cares how its data is checked.</p></div>
         <div><span class="k metal-s">Next</span><h3>AWS Certified Data Engineer – Associate</h3><p>And deeper work on streaming, open table formats and data quality at scale.</p></div>
-        <div><span class="k metal-g">Later</span><h3>Data platforms, end to end</h3><p>Designing platforms from ingestion to dashboards, shipping SpecFlow in phases, and writing in public about data engineering and how AI is changing the work.</p></div>
+        <div><span class="k metal-g">Later</span><h3>Data platforms, end to end</h3><p>Designing platforms from ingestion to dashboards, growing SpecFlow with real feedback, and writing in public about data engineering and how AI is changing the work.</p></div>
       </div>
       <ol class="rules" data-reveal>
         <li><span class="r">Land the raw data before you change it.</span><span class="w">raw/ and Bronze are never edited</span></li>
