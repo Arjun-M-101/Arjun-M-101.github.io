@@ -19,8 +19,13 @@
   var WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
   var S = window.SITE = { items: Object.keys(ITEMS), url: URL_, stats: null, fx: 3 };
 
+  // style choices for the background travel in the list too, as "group:choice"; what is not listed is the standard look
+  var STYLES = S.styles = { gold: ['biscuits', 'cubes', 'coins'], stamp: ['off'], tone: ['rose', 'copper', 'platinum'], silver: ['cables', 'pearls', 'sea'], data: ['dots', 'pixels', 'stars', 'code'],
+    end: ['wheel', 'globe', 'logo'], leds: ['ice', 'green', 'mixed'], speed: ['calm', 'lively'], sparks: ['none', 'rich'] };
+  function styled(x) { var p = String(x).split(':'); return p.length === 2 && STYLES.hasOwnProperty(p[0]) && STYLES[p[0]].indexOf(p[1]) >= 0; }
+  S.styleOf = function (list) { var o = null; list.forEach(function (x) { if (styled(x)) { x = x.split(':'); (o = o || {})[x[0]] = x[1]; } }); return o; };
   var FX = /^fx:[0-6]$/;   // the background level travels in the same list: fx:0 Basic ... fx:3 High ... fx:6 Realistic
-  function clean(list) { return (Array.isArray(list) ? list : []).filter(function (x, i, a) { return (ITEMS[x] === 1 || FX.test(x)) && a.indexOf(x) === i; }); }
+  function clean(list) { return (Array.isArray(list) ? list : []).filter(function (x, i, a) { return (ITEMS[x] === 1 || FX.test(x) || styled(x)) && a.indexOf(x) === i; }); }
   S.level = function (list) { var l = 3; list.forEach(function (x) { if (FX.test(x)) l = +x.slice(3); }); return l; };
   S.clean = clean;
   S.parse = function (doc) { // Firestore REST document -> list of hidden ids
@@ -124,9 +129,9 @@
   S.start = function (fn) { queue.push(fn); };
   S.run = function () { ready = true; go(); };
   function early(n) {   // fetch the files of the chosen background while the page is still being read
-    if (n === 3) return; var l = document.createElement('link'); l.rel = 'preload'; l.as = 'script'; l.href = 'fx/' + (n > 3 ? 'pro' : ['basic', 'low', 'medium'][n]) + '.js?v=1'; document.head.appendChild(l);
+    (n > 3 ? ['pro'] : n < 3 ? [['basic', 'low', 'medium'][n]] : []).concat(S.look && n > 2 ? ['look'] : []).forEach(function (f) { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'script'; l.href = 'fx/' + f + '.js?v=2'; document.head.appendChild(l); });
   }
-  function use(list) { if (hidden === null) { hidden = clean(list); S.fx = S.level(hidden); early(S.fx); go(); } }
+  function use(list) { if (hidden === null) { hidden = clean(list); S.fx = S.level(hidden); S.look = S.styleOf(hidden); early(S.fx); go(); } }
   function last() { try { return JSON.parse(localStorage.getItem('am_hidden') || '[]'); } catch (e) { return []; } }
   function keep(list) { try { localStorage.setItem('am_hidden', JSON.stringify(list)); } catch (e) { /* storage is off */ } }
 
