@@ -17,9 +17,11 @@
   };
   var MAIN = ['telemetry', 'lakehouse', 'specflow', 'settle'], LOCAL = ['youtube', 'stock', 'retail'];
   var WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
-  var S = window.SITE = { items: Object.keys(ITEMS), url: URL_, stats: null };
+  var S = window.SITE = { items: Object.keys(ITEMS), url: URL_, stats: null, fx: 3 };
 
-  function clean(list) { return (Array.isArray(list) ? list : []).filter(function (x, i, a) { return ITEMS[x] === 1 && a.indexOf(x) === i; }); }
+  var FX = /^fx:[0-6]$/;   // the background level travels in the same list: fx:0 Basic ... fx:3 High ... fx:6 Realistic
+  function clean(list) { return (Array.isArray(list) ? list : []).filter(function (x, i, a) { return (ITEMS[x] === 1 || FX.test(x)) && a.indexOf(x) === i; }); }
+  S.level = function (list) { var l = 3; list.forEach(function (x) { if (FX.test(x)) l = +x.slice(3); }); return l; };
   S.clean = clean;
   S.parse = function (doc) { // Firestore REST document -> list of hidden ids
     var v = doc && doc.fields && doc.fields.hidden && doc.fields.hidden.arrayValue && doc.fields.hidden.arrayValue.values;
@@ -121,7 +123,10 @@
   }
   S.start = function (fn) { queue.push(fn); };
   S.run = function () { ready = true; go(); };
-  function use(list) { if (hidden === null) { hidden = clean(list); go(); } }
+  function early(n) {   // fetch the files of the chosen background while the page is still being read
+    if (n === 3) return; var l = document.createElement('link'); l.rel = 'preload'; l.as = 'script'; l.href = 'fx/' + (n > 3 ? 'pro' : ['basic', 'low', 'medium'][n]) + '.js?v=1'; document.head.appendChild(l);
+  }
+  function use(list) { if (hidden === null) { hidden = clean(list); S.fx = S.level(hidden); early(S.fx); go(); } }
   function last() { try { return JSON.parse(localStorage.getItem('am_hidden') || '[]'); } catch (e) { return []; } }
   function keep(list) { try { localStorage.setItem('am_hidden', JSON.stringify(list)); } catch (e) { /* storage is off */ } }
 
