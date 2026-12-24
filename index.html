@@ -56,7 +56,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#090d11">
-<script src="visibility.js?v=4"></script>
+<script src="visibility.js?v=5"></script>
 <title>Arjun M · From mainframe to medallion</title>
 <meta name="description" content="Arjun M builds batch and streaming data pipelines on AWS, coming from three years of enterprise Db2 on IBM mainframes.">
 <link rel="canonical" href="https://arjun-m-101.github.io/">
@@ -2629,15 +2629,15 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
         wrap(0, 48, 34, function (a, v) { var g = v * v * (3 - 2 * v), k = 1 + 0.62 * Math.min(1, v * 1.5) * (1 - 0.18 * Math.max(0, v - 0.6)) - 0.05 * Math.exp(-v * 30); var sq = 1 + 0.03 * Math.cos(2 * a); return [CX + 0.004 * g + Math.cos(a) * RX * (k + 0.25 * g) * sq, 0.056 + v * 0.30, CZ0 + 0.004 * g + Math.sin(a) * RZ * k * sq]; });
         var n0 = q.length / 16, pw = function (x, e) { return (x < 0 ? -1 : 1) * Math.pow(Math.abs(x), e); };
         // the watch: a link strap, a turned case, a crown and a dial that shows the visitor's own time
-        var WY = 0.1000, WX = CX + 0.0232;
-        wrap(2, 216, 14, function (a, v) { var b = v * TAU, g = Math.pow(Math.abs(Math.cos(a * 13)), 16), h = 0.0078, y = pw(Math.sin(b), 0.45), t = 0.0017 * (1 - 0.6 * g) * (1 - 0.35 * Math.exp(-Math.pow((Math.abs(y) - 0.42) * 9, 2))); return [CX + Math.cos(a) * (RX * 1.13 + pw(Math.cos(b), 0.5) * t), WY + y * h, CZ0 + 0.0005 + Math.sin(a) * (RZ * 1.11 + pw(Math.cos(b), 0.5) * t)]; });
+        var WY = 0.1000, WX = CX + 0.0253;
+        wrap(2, 216, 14, function (a, v) { var b = v * TAU, g = Math.pow(Math.abs(Math.cos(a * 13)), 16), h = 0.0078, y = pw(Math.sin(b), 0.45), t = 0.0017 * (1 - 0.6 * g) * (1 - 0.35 * Math.exp(-Math.pow((Math.abs(y) - 0.42) * 9, 2))); return [CX + Math.cos(a) * (RX * 1.235 + pw(Math.cos(b), 0.5) * t), WY + y * h, CZ0 + 0.0005 + Math.sin(a) * (RZ * 1.20 + pw(Math.cos(b), 0.5) * t)]; });
         var prof = [[0.0148, -0.0045], [0.0162, -0.0030], [0.0166, 0.0010], [0.0160, 0.0030], [0.0148, 0.0044], [0.0136, 0.0046], [0.0131, 0.0036]];
         wrap(2, 60, 24, function (a, v) { var s = Math.max(0, Math.min(5.999, v * 6)), i = Math.floor(s), f = s - i, A = prof[i], B = prof[i + 1], R = A[0] + (B[0] - A[0]) * f; return [WX + A[1] + (B[1] - A[1]) * f, WY + Math.sin(a) * R, CZ0 + Math.cos(a) * R]; });
         wrap(4, 40, 3, function (a, v) { var R = 0.0001 + v * 0.0133; return [WX + 0.0037, WY + Math.sin(a) * R, CZ0 + Math.cos(a) * R]; }, function (p) { return [(WY - p[1]) / 0.0132, (CZ0 - p[2]) / 0.0132, -1, 4]; });
         wrap(2, 40, 10, function (a, v) { var b = v * Math.PI, R = 0.0022 * (1 + 0.10 * Math.cos(a * 14)) * Math.pow(Math.sin(b), 0.35); return [WX + Math.cos(a) * R, WY - 0.0180 + Math.cos(b) * 0.0020, CZ0 + Math.sin(a) * R]; });
         var n1 = q.length / 16;
         // the bracelet: a curb chain, each link turned against the next
-        for (var L = 0; L < 34; L++) (function (a0, tw) { var ca = Math.cos(a0), sa = Math.sin(a0), RA = RX * 1.16, RB = RZ * 1.14, tx = [-sa * RA, 0, ca * RB], tl = Math.hypot(tx[0], tx[2]); tx = [tx[0] / tl, 0, tx[2] / tl]; var out = [tx[2], 0, -tx[0]], c0 = [CX + ca * RA, 0.0930 + 0.0016 * Math.sin(a0 + 0.6), CZ0 + sa * RB], sd = [out[0] * Math.sin(tw), Math.cos(tw), out[2] * Math.sin(tw)], nn = crs(tx, sd);
+        for (var L = 0; L < 34; L++) (function (a0, tw) { var ca = Math.cos(a0), sa = Math.sin(a0), RA = RX * 1.24, RB = RZ * 1.215, tx = [-sa * RA, 0, ca * RB], tl = Math.hypot(tx[0], tx[2]); tx = [tx[0] / tl, 0, tx[2] / tl]; var out = [tx[2], 0, -tx[0]], c0 = [CX + ca * RA, 0.0930 + 0.0016 * Math.sin(a0 + 0.6), CZ0 + sa * RB], sd = [out[0] * Math.sin(tw), Math.cos(tw), out[2] * Math.sin(tw)], nn = crs(tx, sd);
           wrap(2, 18, 8, function (a, v) { var b = v * TAU, A = Math.cos(a), B = Math.sin(a), l = 0.0036 + Math.cos(b) * 0.0011, w = 0.0029 + Math.cos(b) * 0.0011, h = Math.sin(b) * 0.0011; return [0, 1, 2].map(function (k) { return c0[k] + tx[k] * A * l + sd[k] * B * w + nn[k] * h; }); }); })((L + 0.5) / 34 * TAU, L % 2 ? 0.62 : -0.62);
         return HANDQ = { b: buffer(q), raw: q, n0: n0, n1: n1, n2: q.length / 16 };
       })();
@@ -2853,7 +2853,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
     function off() { gl3 = null; root.classList.add('no-gl'); document.body.classList.add('no-gl'); }
     function file(name, ok, no) {
       var F = window.SITE_FX || {}; if (F[name]) return ok(); if (files[name]) { files[name].push([ok, no]); return; } files[name] = [[ok, no]];
-      var e = document.createElement('script'); e.src = 'fx/' + name + '.js?v=3'; function done(i) { var l = files[name]; delete files[name]; l.forEach(function (f) { f[i](); }); }
+      var e = document.createElement('script'); e.src = 'fx/' + name + '.js?v=4'; function done(i) { var l = files[name]; delete files[name]; l.forEach(function (f) { f[i](); }); }
       e.onload = function () { done(0); }; e.onerror = function () { e.remove(); done(1); }; document.head.appendChild(e);
     }
     function make(n) {
