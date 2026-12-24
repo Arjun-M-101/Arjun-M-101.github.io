@@ -474,8 +474,11 @@ header.nav.solid { background: rgba(var(--ink-rgb),.72); backdrop-filter: blur(1
 
 /* ---------- contact ---------- */
 .contact { min-height: min(100svh, 920px); display: flex; align-items: center; text-align: center; }
+.wheel-stage { height: 105vh; height: 105svh; }
+.contact .links .btn, .contact .meta { background: rgba(var(--ink-rgb),.86); }
+.contact .meta { padding: 7px 16px; border-radius: 100px; }
 .contact .wrap { width: 100%; display: grid; justify-items: center; gap: 30px; }
-.contact h2 { max-width: 15ch; font-size: clamp(2.4rem, 7.6vw, 7rem); margin-inline: auto; }
+.contact h2 { max-width: 15ch; font-size: clamp(2.1rem, min(4.7vw, 8.2vh), 4.5rem); margin-inline: auto; }
 .contact h2 em { font-style: normal; background: linear-gradient(100deg, var(--bronze), var(--gold) 55%, var(--silver)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .mail { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 100px; padding: 6px 6px 6px 22px; background: rgba(var(--ink-rgb),.82);
   max-width: 100%; flex-wrap: wrap; justify-content: center; }
@@ -1637,6 +1640,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
   </section>
 
   <!-- CONTACT -->
+  <div class="wheel-stage" aria-hidden="true"></div>
   <section class="contact" id="contact" data-hud="gold/contact/" data-gl="1" data-x="0">
     <div class="wrap">
       <p class="eyebrow">Contact</p>
@@ -1833,7 +1837,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
   var stageBig = document.getElementById('stageBig'), hudPath = document.getElementById('hudPath'), hud = document.querySelector('.hud');
   var progressEl = document.getElementById('progress');
   var navLinks = document.querySelectorAll('#navlinks a');
-  var state = { mix: 0, pose: 0, alpha: 1, x: 1, active: null };
+  var state = { drain: 0, quiet: 0, mix: 0, pose: 0, alpha: 1, x: 1, active: null };
   function smooth01(a, b, v) { var t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); }
   var STAGES = ['Bronze', 'Silver', 'Gold'];
   var lastStep = -1;
@@ -1852,7 +1856,11 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
     state.pose = pz * pz * pz * (pz * (pz * 6 - 15) + 10);
     var mix = smooth01(0.18, 0.40, p) + smooth01(0.56, 0.80, p);
     var cr = contact.getBoundingClientRect();
-    mix += smooth01(vh * 1.1, vh * 0.15, cr.top);
+    // the towers melt away over the whole read, from the end of this scene to the last screen
+    state.drain = Math.min(1, Math.max(0, (vh * 0.75 - mr.bottom) / Math.max(1, cr.top - mr.bottom - vh * 1.35)));
+    // the wheel gets a screen to itself, then steps back when the headline arrives inside it
+    state.quiet = smooth01(vh * 0.95, vh * 0.5, cr.top);
+    mix += smooth01(vh * 2.05, vh * 1.08, cr.top);
     state.mix = mix;
 
     var idx = p < 0.31 ? 0 : (p < 0.69 ? 1 : 2);
@@ -1893,13 +1901,13 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
       '  float ph = sin(x*0.24 + a*1.4 + t*0.33)*1.2 + 0.32*sin(x*0.62 - t*0.5 + a); float w = 0.86 + 0.34*sin(x*0.17 + a);',
       '  float f = sin(v*4.4 + x*0.9 + t*0.8 + a)*0.13; return vec3(x, y + cos(ph)*v*w - sin(ph)*f, z + sin(ph)*v*w + cos(ph)*f); }'].join('\n');
     var BREATHE = ['const float BASE = -2.6; const float HB = 0.36; const float GS = 1.42; const vec3 GO = vec3(0.0, 0.35, 0.0);',
-      'float breathe(vec2 c, float t){ return 1.0 + 0.17*sin(t*0.75 + c.x*0.85 + c.y*0.55) + 0.08*sin(t*1.25 - c.y*1.1); }'].join('\n');
+      'float tall(vec2 c, float dr){ float w = min(1.0, length(c)/5.985); float d0 = (1.0 - w)*0.42 + fract(sin(dot(floor(c/1.05 + 0.5), vec2(12.9, 78.2)))*437.5)*0.13; float k = clamp((dr - d0)/0.45, 0.0, 1.0); return 1.0 - k*k*(3.0 - 2.0*k); }'].join('\n');
     var BARS = [];
     var VS = [
       'attribute vec3 aP0; attribute vec3 aP1; attribute vec3 aP2; attribute vec3 aP3; attribute float aR; attribute vec2 aS; attribute vec4 aK;',
       'uniform mat4 uModel; uniform mat4 uView; uniform mat4 uProj;',
       'uniform float uTime; uniform float uSolid; uniform mat4 uPose; uniform float uPz; uniform vec4 uRow; uniform vec2 uCut; uniform float uMix; uniform float uAlpha; uniform float uSize; uniform float uPixel; uniform vec2 uMouse;',
-      'varying vec3 vColor; varying float vA; varying float vS; varying float vW; uniform vec2 uMet; uniform float uMet2;', RIB, BREATHE,
+      'varying vec3 vColor; varying float vA; varying float vS; varying float vW; uniform vec3 uMet; uniform float uMet2; uniform float uDr; uniform float uCs;', RIB, BREATHE,
       'void main(){',
       '  float fx = mod(aP1.x + uTime*(0.9 + aR*1.1) + 25.0, 50.0) - 25.0;',
       '  vec3 p0 = aP0 + vec3(sin(uTime*0.55 + aR*40.0), cos(uTime*0.47 + aR*23.0), sin(uTime*0.41 + aR*11.0))*0.01;',
@@ -1913,7 +1921,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
       '  p0 = (uPose * vec4(p0, 1.0)).xyz;',
       '  if (aS.x > 0.5) vis *= 1.0 - smoothstep(8.5 + 5.0*uPz, 10.5 + 5.0*uPz, p0.z);',
       '  vec3 p1 = rib(fx, aP1.y, aP1.z, uTime);',
-      '  vec3 p2 = aP2; p2.y = BASE + (p2.y - BASE)*breathe(floor(aP2.xz/1.05 + 0.5)*1.05, uTime); p2 = p2*GS + GO;',
+      '  vec3 p2 = aP2; p2.y = BASE + (p2.y - BASE)*tall(floor(aP2.xz/1.05 + 0.5)*1.05, uDr); p2 = p2*GS + GO;',
       '  vec3 p3 = aP3 * (1.0 + sin(uTime*1.2 - length(aP3.xy)*1.4)*0.012);',
       '  vec3 cB = vec3(0.80,0.52,0.33); vec3 cS = vec3(0.70,0.77,0.82); vec3 cG = vec3(0.92,0.72,0.36); vec3 cM = vec3(1.0,0.79,0.43);',
       '  vec3 c0 = mix(cB, cM, aK.w);',   // status LEDs burn warm white-gold
@@ -1925,7 +1933,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
       '  float w;',   // how much this point matters in the current shape: frame edges > mesh and fill
       '  if (seg < 0.5) { pos = mix(p0, p1, t); col = mix(c0, cS, t); vf = mix(vis, 1.0, t); vS = t; w = mix(aK.x, 1.0, t); }',
       '  else if (seg < 1.5) { pos = mix(p1, p2, t); col = mix(cS, cG, t); vS = 1.0 - t; w = mix(1.0, aK.y, t); }',
-      '  else { pos = mix(p2, p3, t); col = mix(cG, cM, t); vS = 0.0; w = mix(aK.y, aK.z, t); }',
+      '  else { p3 *= uCs; p3.y -= 0.16; pos = mix(p2, p3, t); float sw = sin(t*3.1416)*1.5; pos.xy = mat2(cos(sw), sin(sw), -sin(sw), cos(sw))*pos.xy; pos.z += sin(t*3.1416)*(1.0 + aR*2.0); col = mix(cG, cM, t); vS = 0.0; w = mix(aK.y, aK.z, t); }',
       '  vW = w;',
       '  vec4 world = uModel * vec4(pos, 1.0);',
       '  vec2 dm = world.xy - uMouse; float dist = length(dm);',
@@ -1937,6 +1945,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
       '  vColor = col * (0.86 + fract(aR*7.31)*0.28);',
       '  float tw = 0.55 + 1.5*pow(0.5 + 0.5*sin(uTime*(1.5 + aR*4.0) + aR*97.0), 7.0); float sil = seg < 0.5 ? t : (seg < 1.5 ? 1.0 - t : 0.0), gol = seg < 0.5 ? 0.0 : (seg < 1.5 ? t : 1.0 - t);',
       '  vf *= mix(1.0, tw*mix(0.75, 0.16, uMet2), sil*uMet.x) * mix(1.0, tw*0.07, gol*uMet.y);',
+      '  if (seg > 1.5) vf *= mix(1.0, tw*0.10, t*uMet.z);',
       '  vf *= mix(1.0, mix(0.10, 1.0, smoothstep(uCut.x, uCut.y, gl_Position.x / gl_Position.w)), step(-1.5, uCut.x)*max(sil, gol));',
       '  vA = uAlpha * (0.72 + fract(aR*3.17)*0.42) * vf;',
       '}'
@@ -2087,7 +2096,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
     function bindPoints() { ATTR.forEach(function (a) { gl.bindBuffer(gl.ARRAY_BUFFER, a[1]); gl.enableVertexAttribArray(a[0]); gl.vertexAttribPointer(a[0], a[2], gl.FLOAT, false, 0, 0); }); }
     attr('aP0', P0, 3); attr('aP1', P1, 3); attr('aP2', P2, 3); attr('aP3', P3, 3); attr('aR', R, 1); attr('aS', S, 2); attr('aK', K, 4);
     var U = {};
-    ['uModel', 'uView', 'uProj', 'uTime', 'uMix', 'uAlpha', 'uSize', 'uPixel', 'uMouse', 'uLight', 'uSolid', 'uPose', 'uPz', 'uRow', 'uCut', 'uMet', 'uMet2', 'uInk', 'uHalo', 'uGlow'].forEach(function (k) { U[k] = gl.getUniformLocation(prog, k); });
+    ['uModel', 'uView', 'uProj', 'uTime', 'uMix', 'uAlpha', 'uSize', 'uPixel', 'uMouse', 'uLight', 'uSolid', 'uPose', 'uPz', 'uRow', 'uCut', 'uMet', 'uMet2', 'uDr', 'uCs', 'uInk', 'uHalo', 'uGlow'].forEach(function (k) { U[k] = gl.getUniformLocation(prog, k); });
 
     // column-major mat4 helpers
     function mul(a, b) { var o = new Float32Array(16);
@@ -2346,9 +2355,9 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
       var sBuf = buffer(q), sN = q.length / 3;
 
       // gold: a field of towers, each a stack of ingots with rounded edges
-      var gold = link(['precision highp float; attribute vec3 aP; attribute vec3 aN; attribute vec4 aB; uniform mat4 uModel; uniform mat4 uProj; uniform float uT; uniform float uGrow; uniform float uMir; varying vec3 vN; varying vec3 vV; varying vec3 vL; varying vec3 vF; varying vec4 vB; varying vec2 vC; varying vec3 vP;', VIEW, BREATHE,
-        'void main(){ float g = smoothstep(aB.w * 0.45, aB.w * 0.45 + 0.55, uGrow); g = g * (1.0 + 0.10 * sin(g * 3.1416)); float H = aB.z * breathe(aB.xy, uT) * g;',
-        '  vec3 p = vec3(aB.x + aP.x * HB, BASE + aP.y * H, aB.y + aP.z * HB); vP = p; vL = vec3(aP.x, aP.y * H, aP.z); vF = aN; vB = vec4(aB.xy, H, aB.w);',
+      var gold = link(['precision highp float; attribute vec3 aP; attribute vec3 aN; attribute vec4 aB; uniform mat4 uModel; uniform mat4 uProj; uniform float uT; uniform float uGrow; uniform float uDr; uniform float uMir; varying vec3 vN; varying vec3 vV; varying vec3 vL; varying vec3 vF; varying vec4 vB; varying vec2 vC; varying vec3 vP;', VIEW, BREATHE,
+        'void main(){ float g = smoothstep(aB.w * 0.45, aB.w * 0.45 + 0.55, uGrow); g = g * (1.0 + 0.10 * sin(g * 3.1416)); float left = tall(aB.xy, uDr); float H = aB.z * left * g;',
+        '  vec3 p = vec3(aB.x + aP.x * HB, BASE + aP.y * H, aB.y + aP.z * HB); vP = p; vL = vec3(aP.x, aP.y * H, aP.z); vF = aN; vB = vec4(aB.xy, H, 4.0 * left * (1.0 - left));',
         '  if (uMir > 0.5) p.y = 2.0 * BASE - p.y; vec3 nn = aN; if (uMir > 0.5) nn.y = -nn.y; mat3 m = mat3(uModel[0].xyz, uModel[1].xyz, uModel[2].xyz); vN = m * nn;',
         '  vec4 w = uModel * vec4(p * GS + GO, 1.0); w.z -= CZ; vV = w.xyz; gl_Position = uProj * w; vC = gl_Position.xy / gl_Position.w; }'].join('\n'),
         ['precision highp float; varying vec3 vN; varying vec3 vV; varying vec3 vL; varying vec3 vF; varying vec4 vB; varying vec2 vC; varying vec3 vP; uniform mat4 uModel; uniform float uDis; uniform float uMir;', ENV,
@@ -2364,23 +2373,71 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
         '  float dc = length(vB.xy), ring = mod(uT * 2.1, 13.0); float wv = bx(dc, ring, 0.75); float up = vL.y / max(vB.z, 0.01);',
         '  c += (mi * 0.62 + hi * 0.16) * wv * (0.20 + 0.80 * up * up);',                                                              // the pulse that runs out through the towers
         '  float sw = bx(fract((vP.x + vP.y * 0.9 - vP.z * 0.4) / 16.0 - uT * 0.075), 0.5, 0.022); c += hi * sw * 0.85;',
+        '  float melt = exp(-(vB.z - vL.y) * 5.5) * clamp(vB.w * 1.6, 0.0, 1.0); c += (hi * 0.9 + mi * 0.5) * melt * (0.75 + 0.25 * sin(uT * 5.0 + vB.x * 7.0));',   // the top glows where it is melting away
         '  float seam = smoothstep(0.93, 1.0, abs(fy)) * step(abs(vF.y), 0.5); c *= 1.0 - 0.55 * seam; c *= mix(0.42, 1.0, smoothstep(0.0, 1.9, vL.y));',
         '  c = mix(c, vec3(1.0) - exp(-c * vec3(1.45, 1.30, 1.05)), smoothstep(0.55, 1.15, c));',
         '  if (uLt > 0.5) { c = mix(c, vec3(0.96, 0.72, 0.30), 0.20) * 1.10; c += vec3(0.08, 0.06, 0.03); }',
         '  c += (uLt > 0.5 ? vec3(0.1, 0.0, -0.1) : hi) * smoothstep(0.09, 0.0, n - uDis) * step(0.001, uDis);',
         '  c = mix(c, uBg, smoothstep(-20.0, -29.0, vV.z) * 0.6); float a = uVis * mix(0.05, 1.0, smoothstep(uFade.x, uFade.y, vC.x)) * mix(1.0, mix(0.10, 1.0, smoothstep(0.04, 0.36, vC.y)), uFloorK); if (uMir > 0.5) a *= (uLt > 0.5 ? 0.26 : 0.42) * exp(-vL.y * 0.75);',
-        '  gl_FragColor = vec4(mix(uBg, c, a), 1.0); }'].join('\n'), ['uGrow', 'uDis', 'uMir'], [['aP', 3], ['aN', 3], ['aB', 4]]);
+        '  gl_FragColor = vec4(mix(uBg, c, a), 1.0); }'].join('\n'), ['uGrow', 'uDis', 'uMir', 'uDr'], [['aP', 3], ['aN', 3], ['aB', 4]]);
       q = [];
       var F = [[[-1, 0, 1], [1, 0, 1], [1, 1, 1], [-1, 1, 1], [0, 0, 1]], [[1, 0, -1], [-1, 0, -1], [-1, 1, -1], [1, 1, -1], [0, 0, -1]], [[1, 0, 1], [1, 0, -1], [1, 1, -1], [1, 1, 1], [1, 0, 0]], [[-1, 0, -1], [-1, 0, 1], [-1, 1, 1], [-1, 1, -1], [-1, 0, 0]], [[-1, 1, 1], [1, 1, 1], [1, 1, -1], [-1, 1, -1], [0, 1, 0]]];
       BARS.forEach(function (b) { F.forEach(function (f) { [0, 1, 2, 0, 2, 3].forEach(function (v) { q.push(f[v][0], f[v][1], f[v][2], f[4][0], f[4][1], f[4][2], b[0], b[1], b[2], b[3]); }); }); });
       var gBuf = buffer(q), BO = BARS.map(function (b, i) { return { x: b[0], y: b[1], i: i, z: 0 }; });
 
+      // the medallion: a wheel in three metals. Every part is a real curved surface; layers turn against each other.
+      var chak = link(['precision highp float; attribute vec3 aP; attribute vec3 aN; attribute vec4 aC; uniform mat4 uModel; uniform mat4 uProj; uniform float uT; uniform float uForm; uniform float uS; varying vec3 vN; varying vec3 vV; varying vec3 vP; varying vec3 vI; varying vec2 vC;', VIEW,
+        'void main(){ float f = smoothstep(aC.y * 0.55, aC.y * 0.55 + 0.45, uForm); float an = uT * aC.x + (1.0 - f) * (aC.x > 0.0 ? 1.9 : -1.9); float c = cos(an), s = sin(an); mat3 r = mat3(c, s, 0.0, -s, c, 0.0, 0.0, 0.0, 1.0);',
+        '  vec3 p = r * aP; p.xy *= 1.0 + (1.0 - f) * (0.35 + aC.y * 0.5); p.z += (1.0 - f) * (aC.y - 0.35) * 5.0; vP = aP; vI = vec3(aC.z, f, length(aP.xy));',
+        '  vN = mat3(uModel[0].xyz, uModel[1].xyz, uModel[2].xyz) * (r * aN); vec4 w = uModel * vec4(p * uS, 1.0); w.y -= 0.16; w.z -= CZ; vV = w.xyz; gl_Position = uProj * w; vC = gl_Position.xy / gl_Position.w; }'].join('\n'),
+        ['precision highp float; varying vec3 vN; varying vec3 vV; varying vec3 vP; varying vec3 vI; varying vec2 vC; uniform float uQuiet;', ENV,
+        'void main(){ float n = hs(floor(vP * 34.0)) * 0.92; float d = vI.y - n; if (d < 0.0) discard; vec3 V = normalize(vV), N = normalize(vN); if (dot(N, V) > 0.0) N = -N; vec3 R = reflect(V, N);',
+        '  float l = dot(studio(R), vec3(0.33)); if (vI.x > 2.5) l = 0.22 + 0.75 * pow(max(dot(N, normalize(vec3(-0.35, 0.5, 0.8))), 0.0), 7.0); float fr = pow(1.0 - max(dot(-V, N), 0.0), 3.0); vec3 lo, mi, hi;',
+        '  if (vI.x < 0.5) { lo = vec3(0.24, 0.12, 0.02); mi = vec3(0.97, 0.69, 0.24); hi = vec3(1.0, 0.95, 0.76); } else if (vI.x < 1.5) { lo = vec3(0.13, 0.16, 0.20); mi = vec3(0.70, 0.76, 0.84); hi = vec3(1.0); }',
+        '  else if (vI.x < 2.5) { lo = vec3(0.20, 0.07, 0.03); mi = vec3(0.86, 0.47, 0.26); hi = vec3(1.0, 0.84, 0.66); } else { lo = vec3(0.55, 0.20, 0.02); mi = vec3(1.0, 0.62, 0.16); hi = vec3(1.0, 0.97, 0.86); }',
+        '  vec3 c = mix(lo * 0.6, mi, smoothstep(0.03, 0.66, l + 0.05)); c = mix(c, hi, smoothstep(0.52, 1.25, l)); c += hi * smoothstep(1.15, 2.0, l) * 0.55 + mi * fr * 0.55;',
+        '  float a0 = atan(vP.y, vP.x) / 6.28318; float run = bx(fract(a0 - uT * 0.055), 0.5, 0.035) + bx(fract(a0 - uT * 0.055 + 0.5), 0.5, 0.035); c += (hi * 0.75 + mi * 0.35) * run * smoothstep(4.2, 5.0, vI.z);',   // two lights chasing round the rim
+        '  float rg = bx(vI.z, mod(uT * 1.25, 9.0), 0.45); c += mi * rg * 0.5; if (vI.x > 2.5) c += vec3(1.0, 0.55, 0.12) * (0.35 + 0.25 * sin(uT * 1.6));',
+        '  c = mix(c, vec3(1.0) - exp(-c * vec3(1.45, 1.32, 1.15)), smoothstep(0.55, 1.15, c)); if (uLt > 0.5) c = c * 1.06 + vec3(0.05, 0.04, 0.02);',
+        '  c += (uLt > 0.5 ? vec3(0.15, 0.05, -0.05) : hi * 1.2) * smoothstep(0.10, 0.0, d) * step(vI.y, 0.995);',
+        '  float quiet = mix(1.0, uLt > 0.5 ? 0.24 : 0.26, uQuiet * (1.0 - smoothstep(4.15, 5.0, vI.z))); gl_FragColor = vec4(mix(uBg, c, uVis * quiet), 1.0); }'].join('\n'), ['uForm', 'uS', 'uQuiet'], [['aP', 3], ['aN', 3], ['aC', 4]]);
+      q = [];
+      var LOD = isMobile ? 0.6 : 1;
+      function surf(fn, nu, nv, c) {   // any curved sheet: position from two parameters, normal from its slopes
+        function P(u, v) { return fn(u, v); }
+        function V(u, v) { var e = 0.004, p = P(u, v), a = P(u + e, v), a2 = P(u - e, v), b = P(u, v + e), b2 = P(u, v - e), x = [a[0] - a2[0], a[1] - a2[1], a[2] - a2[2]], y = [b[0] - b2[0], b[1] - b2[1], b[2] - b2[2]];
+          var n = [x[1] * y[2] - x[2] * y[1], x[2] * y[0] - x[0] * y[2], x[0] * y[1] - x[1] * y[0]], L = Math.hypot(n[0], n[1], n[2]) || 1; return [p[0], p[1], p[2], n[0] / L, n[1] / L, n[2] / L]; }
+        var g = [], i, j; for (i = 0; i <= nu; i++) { g.push([]); for (j = 0; j <= nv; j++) g[i].push(V(i / nu, j / nv)); }
+        for (i = 0; i < nu; i++) for (j = 0; j < nv; j++) [[i, j], [i + 1, j], [i + 1, j + 1], [i, j], [i + 1, j + 1], [i, j + 1]].forEach(function (w) { var v = g[w[0]][w[1]]; q.push(v[0], v[1], v[2], v[3], v[4], v[5], c[0], c[1], c[2], 0); });
+      }
+      var TAU = Math.PI * 2;
+      function torus(R0, r, z, wob, k, c, fl) { surf(function (u, v) { var a = u * TAU, b = v * TAU, rr = r * (1 + wob * Math.cos(k * a)); var R1 = R0 + Math.cos(b) * rr; return [Math.cos(a) * R1, Math.sin(a) * R1, z + Math.sin(b) * rr * (fl || 1)]; }, Math.round((k ? Math.max(k * 6, 160) : 170) * LOD), 12, c); }
+      function around(m, off, make) { for (var i = 0; i < m; i++) make((i + off) / m * TAU); }
+      function put(a, x, y, z) { var c = Math.cos(a), s = Math.sin(a); return [c * x - s * y, s * x + c * y, z]; }
+      function ball(a, R0, r, z, c, fz) { surf(function (u, v) { var th = u * TAU, ph = (v * 0.98 + 0.01) * Math.PI; return put(a, R0 + r * Math.sin(ph) * Math.cos(th), r * Math.sin(ph) * Math.sin(th), z + r * Math.cos(ph) * (fz || 1)); }, 9, 7, c); }
+      function petal(a, r0, r1, w, h, z, bend, c) { surf(function (u, v) { var s = v * 2 - 1, pr = Math.pow(Math.sin(Math.PI * Math.pow(u * 0.985 + 0.0075, 0.78)), 0.8); var x = r0 + (r1 - r0) * u, y = s * w * pr;
+        var dome = (1 - s * s) * h * pr - 0.45 * h * pr * Math.exp(-s * s * 30) ; return put(a, x, y, z + dome + bend * u * u); }, 12, 10, c); }
+      function spoke(a, r0, r1, w, z, c) { surf(function (u, v) { var x = r0 + (r1 - r0) * u, t = u * 2 - 1, pr = w * (0.34 + 0.66 * Math.pow(Math.cos(t * 1.45), 2)) * (1 + 0.55 * Math.exp(-Math.pow(t * 9, 2))); var b = v * TAU; return put(a, x, Math.cos(b) * pr, z + Math.sin(b) * pr * 0.8); }, 22, 8, c); }
+      // colours: 0 gold, 1 silver, 2 bronze, 3 glowing heart.  each entry: turn speed, order of arrival, metal
+      torus(5.52, 0.25, 0, 0, 0, [0.045, 0.55, 0]); torus(5.52, 0.10, 0.25, 0.42, 96, [0.045, 0.62, 0]); torus(4.98, 0.085, 0.10, 0, 0, [0.045, 0.5, 0]); torus(4.55, 0.13, 0.02, 0.22, 72, [0.045, 0.45, 2]);
+      around(60, 0, function (a) { ball(a, 5.215, 0.108, 0.10, [0.045, 0.7, 1]); });                                                    // pearls
+      around(24, 0, function (a) { petal(a, 5.72, 6.62, 0.36, 0.20, -0.10, 0.10, [-0.03, 0.85, 2]); });                                  // flames
+      around(24, 0.5, function (a) { petal(a, 5.70, 6.28, 0.24, 0.15, 0.02, 0.05, [-0.03, 0.95, 0]); ball(a, 6.42, 0.062, 0.02, [-0.03, 1.0, 1]); });
+      around(24, 0, function (a) { spoke(a, 2.62, 4.46, 0.10, 0, [-0.055, 0.35, 0]); ball(a, 3.54, 0.13, 0.03, [-0.055, 0.4, 1]); });     // spokes
+      around(24, 0.5, function (a) { petal(a, 3.72, 4.46, 0.28, 0.14, -0.06, 0.04, [-0.055, 0.42, 2]); });
+      torus(2.58, 0.11, 0.04, 0.25, 48, [0.07, 0.3, 0]);
+      around(16, 0, function (a) { petal(a, 1.45, 2.52, 0.34, 0.24, 0.02, 0.14, [0.07, 0.24, 0]); });                                     // lotus
+      around(16, 0.5, function (a) { petal(a, 1.62, 2.50, 0.27, 0.16, -0.10, 0.04, [0.07, 0.28, 2]); });
+      torus(1.40, 0.10, 0.12, 0, 0, [-0.09, 0.16, 1]); around(12, 0, function (a) { petal(a, 0.55, 1.36, 0.25, 0.22, 0.14, 0.12, [-0.09, 0.1, 0]); });
+      surf(function (u, v) { var a = u * TAU, r = v * 0.62 + 0.001; return [Math.cos(a) * r, Math.sin(a) * r, 0.16 + 0.42 * Math.sqrt(Math.max(0, 1 - Math.pow(r / 0.66, 2)))]; }, 28, 9, [0.1, 0.0, 3]);
+      var cBuf = buffer(q), cN = q.length / 10;
+
       // sparks: four-pointed glints that are born on the metal, drift, turn and flare
-      var spark = link(['precision highp float; attribute vec4 aS1; attribute vec4 aS2; uniform mat4 uModel; uniform mat4 uProj; uniform float uT; uniform vec3 uW; uniform float uPx; varying float vA; varying float vH; varying float vG; varying float vTw;', VIEW, RIB, BREATHE,
+      var spark = link(['precision highp float; attribute vec4 aS1; attribute vec4 aS2; uniform mat4 uModel; uniform mat4 uProj; uniform float uT; uniform vec3 uW; uniform float uDr; uniform float uPx; varying float vA; varying float vH; varying float vG; varying float vTw;', VIEW, RIB, BREATHE,
         'void main(){ float life = fract(uT * (0.05 + aS1.w * 0.07) + aS1.z); float cyc = floor(uT * (0.05 + aS1.w * 0.07) + aS1.z);',
         '  float fx = mod(aS1.x * 50.0 + uT * (0.8 + aS1.w * 1.3), 50.0) - 25.0; vec3 ps = rib(fx, floor(aS1.y * 5.0), aS2.x * 2.6 - 1.3, uT) + vec3(0.0, sin(life * 6.28 + aS1.w * 20.0) * 0.25, 0.15);',
-        '  vec3 pg = vec3(aS2.y, BASE + aS2.w * breathe(aS2.yz, uT) + life * (2.6 + aS1.w * 4.2) - 0.1, aS2.z); pg.x += sin(life * 5.0 + aS1.w * 30.0) * 0.55 * life; pg.z += cos(life * 4.0 + aS1.x * 30.0) * 0.55 * life; pg = pg * GS + GO;',
-        '  float an = aS1.x * 6.2832 + uT * 0.12; float rr = 0.6 + 5.6 * aS1.y + life * 0.9; vec3 pm = vec3(cos(an) * rr, sin(an) * rr, 0.35 + life * 1.4);',
+        '  vec3 pg = vec3(aS2.y, BASE + aS2.w * tall(floor(aS2.yz / 1.05 + 0.5) * 1.05, uDr) + life * (2.6 + aS1.w * 4.2) - 0.1, aS2.z); pg.x += sin(life * 5.0 + aS1.w * 30.0) * 0.55 * life; pg.z += cos(life * 4.0 + aS1.x * 30.0) * 0.55 * life; pg = pg * GS + GO;',
+        '  float an = aS1.x * 6.2832 + uT * 0.12; float rr = 0.6 + 5.6 * aS1.y + life * 0.9; vec3 pm = vec3(cos(an) * rr, sin(an) * rr, 0.35 + life * 1.4) * 1.15;',
         '  vec3 p = ps * uW.x + pg * uW.y + pm * uW.z; p /= max(uW.x + uW.y + uW.z, 0.001); vec4 w = uModel * vec4(p, 1.0); w.z -= CZ; gl_Position = uProj * w;',
         '  float tw = pow(0.5 + 0.5 * sin(uT * (1.4 + aS1.w * 3.2) + aS1.x * 90.0), 5.0); vTw = tw; float big = step(0.86, aS2.x);',
         '  vA = smoothstep(0.0, 0.12, life) * smoothstep(1.0, 0.45, life) * (0.16 + 0.84 * tw) * (gl_Position.x / gl_Position.w < 2.0 ? 1.0 : 0.0); vG = uW.x / max(uW.x + uW.y + uW.z, 0.001); vH = aS1.w;',
@@ -2390,42 +2447,46 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
         '  float star = (exp(-abs(d.x) * 26.0) * exp(-abs(d.y) * 2.6) + exp(-abs(d.y) * 26.0) * exp(-abs(d.x) * 2.6)) * (1.0 - r); float core = exp(-r * r * 60.0);',
         '  float a = (star * 1.1 + core * 1.3 + fall * 0.10) * vA * uVis; vec3 g = mix(vec3(1.0, 0.70, 0.24), vec3(1.0, 0.92, 0.68), core + vH * 0.4); vec3 s = mix(vec3(0.70, 0.82, 1.0), vec3(1.0), core + 0.3); vec3 c = mix(g, s, vG);',
         '  if (uLt > 0.5) { c = mix(mix(vec3(0.80, 0.45, 0.04), vec3(0.22, 0.36, 0.60), vG), vec3(1.0, 0.98, 0.92), smoothstep(0.55, 1.0, core) * 0.8); gl_FragColor = vec4(c, clamp(a * 1.25, 0.0, 1.0)); }',
-        '  else gl_FragColor = vec4(c * a, 1.0); }'].join('\n'), ['uW'], [['aS1', 4], ['aS2', 4]]);
+        '  else gl_FragColor = vec4(c * a, 1.0); }'].join('\n'), ['uW', 'uDr'], [['aS1', 4], ['aS2', 4]]);
       q = []; var NS = isMobile ? 420 : 1100;
       for (i = 0; i < NS; i++) { var b = BARS[(rnd() * BARS.length) | 0]; q.push(rnd(), rnd(), rnd(), rnd(), rnd(), b[0] + (rnd() - 0.5) * 0.5, b[1] + (rnd() - 0.5) * 0.5, b[2]); }
       var pBuf = buffer(q);
 
       // a soft halo of light over the whole piece
       var halo = link('attribute vec2 aP; varying vec2 vC; void main(){ vC = aP; gl_Position = vec4(aP, 0.0, 1.0); }',
-        'precision highp float; varying vec2 vC; uniform vec4 uC; uniform vec3 uH; uniform float uLt; uniform float uVis; void main(){ vec2 d = (vC - uC.xy) / uC.zw; float a = exp(-dot(d, d) * 1.6) * uVis; a = max(0.0, a + (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) * 0.012 * step(0.004, a)); gl_FragColor = uLt > 0.5 ? vec4(uH, a) : vec4(uH * a, 1.0); }', ['uC', 'uH'], [['aP', 2]]);
+        'precision highp float; varying vec2 vC; uniform vec4 uC; uniform vec3 uH; uniform float uLt; uniform float uVis; uniform float uT; uniform float uRay; void main(){ vec2 d = (vC - uC.xy) / uC.zw; float a = exp(-dot(d, d) * 1.6) * uVis; float an = atan(d.y, d.x); a *= 1.0 + uRay * (0.9 * pow(0.5 + 0.5 * sin(an * 12.0 + uT * 0.12), 4.0) + 0.6 * pow(0.5 + 0.5 * sin(an * 7.0 - uT * 0.17), 5.0)) * smoothstep(0.25, 0.9, length(d)); a = max(0.0, a + (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) * 0.012 * step(0.004, a)); gl_FragColor = uLt > 0.5 ? vec4(uH, a) : vec4(uH * a, 1.0); }', ['uC', 'uH', 'uRay'], [['aP', 2]]);
       var hBuf = buffer([-1, -1, 3, -1, -1, 3]);
       function s01(a, b, v) { v = Math.min(1, Math.max(0, (v - a) / (b - a))); return v * v * (3 - 2 * v); }
       function glow(c) { gl.enable(gl.BLEND); gl.blendEquation(gl.FUNC_ADD); if (lt) gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); else gl.blendFunc(gl.ONE, gl.ONE); gl.disable(gl.DEPTH_TEST); gl.depthMask(false); }
       return {
         theme: function (light) { lt = light; },
         solid: function (c) {
-          var m = c.mix, r = { s: 0, g: 0 }; gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.depthMask(true);
+          var m = c.mix, r = { s: 0, g: 0, m: 0 }; gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.depthMask(true);
           if (m > 0.52 && m < 1.62) {
             use(silver, sBuf, c); gl.uniform2f(silver.u.uEdge, -30 + 66 * s01(0.52, 1.0, m), -30 + 66 * s01(1.06, 1.6, m)); gl.uniform1f(silver.u.uVis, c.vis);
             gl.drawArrays(gl.TRIANGLES, 0, sN); r.s = s01(0.6, 0.95, m) * (1 - s01(1.1, 1.5, m));
           }
-          if (m > 1.3 && m < 2.5) {
-            use(gold, gBuf, c); gl.uniform1f(gold.u.uGrow, Math.min(1, Math.max(0, (m - 1.32) / 0.63))); gl.uniform1f(gold.u.uDis, Math.min(1, Math.max(0, (m - 2.03) / 0.42))); gl.uniform1f(gold.u.uVis, c.vis);
+          if (m > 1.3 && m < 2.5 && c.dr < 0.999) {
+            use(gold, gBuf, c); gl.uniform1f(gold.u.uDr, c.dr); gl.uniform1f(gold.u.uGrow, Math.min(1, Math.max(0, (m - 1.32) / 0.63))); gl.uniform1f(gold.u.uDis, Math.min(1, Math.max(0, (m - 2.03) / 0.42))); gl.uniform1f(gold.u.uVis, c.vis);
             var M = c.model; BO.forEach(function (o) { o.z = M[2] * o.x + M[10] * o.y; }); BO.sort(function (a, b) { return b.z - a.z; });
             if (m < 2.03) { gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK); }
             gl.uniform1f(gold.u.uMir, 0); gl.frontFace(gl.CCW); BO.forEach(function (o) { gl.drawArrays(gl.TRIANGLES, o.i * 30, 30); });
             gl.uniform1f(gold.u.uMir, 1); gl.frontFace(gl.CW); BO.forEach(function (o) { gl.drawArrays(gl.TRIANGLES, o.i * 30, 30); });
             gl.frontFace(gl.CCW); gl.disable(gl.CULL_FACE); r.g = s01(1.6, 1.95, m) * (1 - s01(2.03, 2.4, m));
           }
+          if (m > 2.3) {
+            use(chak, cBuf, c); gl.uniform1f(chak.u.uForm, s01(2.32, 2.985, m)); gl.uniform1f(chak.u.uS, CSC); gl.uniform1f(chak.u.uQuiet, c.qt); gl.uniform1f(chak.u.uVis, Math.max(c.sv, 1 - c.qt)); gl.uniform1f(chak.u.uFloorK, 0);
+            gl.drawArrays(gl.TRIANGLES, 0, cN); r.m = s01(2.6, 2.98, m);
+          }
           return r;
         },
         light: function (c) {   // drawn last, over everything
           var m = c.mix; if (m < 0.6) return;
           var ws = s01(0.6, 1.0, m) * (1 - s01(1.15, 1.75, m)), wm = s01(2.1, 2.9, m), wg = s01(1.3, 1.9, m) * (1 - wm); glow(c);
-          use(halo, hBuf, c); gl.uniform4f(halo.u.uC, c.x / (Math.tan(FOV / 2) * CAMZ * aspect), wg * -0.12, wg > ws ? 0.62 : 0.95, wg > ws ? 0.85 : 0.6);
+          use(halo, hBuf, c); gl.uniform4f(halo.u.uC, c.x / (Math.tan(FOV / 2) * CAMZ * aspect), wg * -0.12, wm > 0.5 ? 1.12 / aspect : (wg > ws ? 0.62 : 0.95), wm > 0.5 ? 1.12 : (wg > ws ? 0.85 : 0.6)); gl.uniform1f(halo.u.uRay, wm);
           var gk = wg + wm; if (lt) gl.uniform3f(halo.u.uH, 0.55 * ws + 0.98 * gk, 0.68 * ws + 0.74 * gk, 0.86 * ws + 0.30 * gk); else gl.uniform3f(halo.u.uH, 0.35 * ws + 1.0 * gk, 0.45 * ws + 0.58 * gk, 0.62 * ws + 0.16 * gk);
-          gl.uniform1f(halo.u.uVis, (lt ? 0.16 : 0.13) * c.sv * (1 + 0.18 * Math.sin(c.t * 0.9))); gl.drawArrays(gl.TRIANGLES, 0, 3);
-          use(spark, pBuf, c); gl.uniform3f(spark.u.uW, ws, wg, wm); gl.uniform1f(spark.u.uVis, Math.min(1, c.sv * 1.35 + 0.12) * Math.min(1, ws + wg + wm)); gl.drawArrays(gl.POINTS, 0, NS);
+          gl.uniform1f(halo.u.uVis, (lt ? 0.16 : 0.13) * (1 + wm * 0.7) * c.sv * (1 + 0.18 * Math.sin(c.t * 0.9))); gl.drawArrays(gl.TRIANGLES, 0, 3);
+          use(spark, pBuf, c); gl.uniform3f(spark.u.uW, ws, wg, wm); gl.uniform1f(spark.u.uDr, c.dr); gl.uniform1f(spark.u.uVis, Math.min(1, c.sv * 1.35 + 0.12) * Math.min(1, ws + wg + wm)); gl.drawArrays(gl.POINTS, 0, NS);
         }
       };
     }
@@ -2457,14 +2518,16 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
     }
     function resize() {
       isMobile = innerWidth < 860;
+      var cap = Math.sqrt(2.0e6 / (innerWidth * innerHeight)); if (dpr > cap) dpr = Math.max(0.6, cap); else if (bad <= 0 && !was && age < 6) dpr = Math.min(DPR0, cap);
       canvas.width = Math.round(innerWidth * dpr); canvas.height = Math.round(innerHeight * dpr);
       gl.viewport(0, 0, canvas.width, canvas.height);
       aspect = innerWidth / innerHeight;
       PROJ = persp(FOV, aspect, 0.5, 60); gl.useProgram(prog); gl.uniform1f(U.uPixel, dpr); gl.uniformMatrix4fv(U.uProj, false, PROJ);
+      CSC = innerWidth < 860 ? 0.93 : 0.98;
       scale = innerWidth < 600 ? 0.62 : (innerWidth < 1000 ? 0.8 : 1);
     }
     // keep the console clear of the headline: place the row from the headline's real right edge
-    var warm = 0, rowX = 4.2, PIV = [0, 0, 0]; rackPt(LAP.x, LAP.y + 0.6, (LAP.z0 + LAP.z1) / 2, 0, PIV);
+    var CSC = 1, warm = 0, rowX = 4.2, PIV = [0, 0, 0]; rackPt(LAP.x, LAP.y + 0.6, (LAP.z0 + LAP.z1) / 2, 0, PIV);
     function clearText() {
       var el = document.querySelector('.hero h1 .gold'); if (!el || innerWidth < 1000) return;
       var px = el.getBoundingClientRect().right + 44, q = [0, 0, 0]; rackPt(LAP.x - RW / 2, LAP.y, LAP.z1, 0, q);
@@ -2474,7 +2537,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
     window.addEventListener('resize', function () { resize(); clearText(); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(clearText); setTimeout(clearText, 2200);
 
-    var spin = 0, cs = { ph: 0, cut: 1, vis: 1, z: 0, zv: 0, mix: 0, alpha: 1, x: 0, y: innerWidth < 860 ? 2.95 : 0, rx: 0.12, mxw: 0, myw: 0 };
+    var spin = 0, cs = { dr: 0, qt: 0, ph: 0, cut: 1, vis: 1, z: 0, zv: 0, mix: 0, alpha: 1, x: 0, y: innerWidth < 860 ? 2.95 : 0, rx: 0.12, mxw: 0, myw: 0 };
     return {
       setTheme: setTheme,
       frame: function (t, dt) {
@@ -2489,7 +2552,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
         var wide = innerWidth >= 1000;
         var tx = state.x * (wide ? rowX : 0) * (1 - Math.min(1, Math.max(0, cs.mix - 0.2)));
         if (cs.mix > 0.2 && cs.mix < 2.4 && state.active && state.active.id === 'method') tx = wide ? 4.6 : 0;
-        cs.x += (tx - cs.x) * Math.min(1, dt * 2.2);
+        cs.x += (tx - cs.x) * (warm < 60 ? 1 : Math.min(1, dt * 2.2));   // start in place, glide later
         var wStream = Math.max(0, 1 - Math.abs(cs.mix - 1));
         var wGold = Math.max(0, 1 - Math.abs(cs.mix - 2));
         var wMed = Math.max(0, Math.min(1, cs.mix - 2));
@@ -2512,15 +2575,15 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
         gl.depthMask(true); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
         var solid = mesh && mesh.draw(model, PROJ, reduce ? 4.0 : t, cs.mix, cs.alpha, pose, cs.z);
         var inM = state.active && state.active.id === 'method'; cs.cut += ((wd && (inM || cs.mix < 1.2) ? 1 : 0) - cs.cut) * Math.min(1, dt * 2.5);
-        var mc = { model: model, t: reduce ? 4.0 : t, mix: cs.mix, x: cs.x, vis: (inM || cs.mix > 2.6 || cs.mix < 1.2 ? cs.alpha : Math.min(0.42, cs.alpha * 0.85)) * (wd ? 1 : (inM ? 0.92 : 0.8)), sv: cs.alpha, ph: (cs.ph += ((innerWidth < 860 && inM ? 1 : 0) - cs.ph) * Math.min(1, dt * 3)), cut: [-0.12 - 1.4 * (1 - cs.cut), 0.24 - 1.3 * (1 - cs.cut)] };
-        cs.vis += (mc.vis - cs.vis) * Math.min(1, dt * 3); mc.vis = cs.vis;
-        if (metal && ++warm === 24) {   // prepare the metal scenes once, early and unseen, so the first scroll is already smooth
+        var mc = { model: model, t: reduce ? 4.0 : t, mix: cs.mix, x: cs.x, vis: (inM || cs.mix > 2.6 || cs.mix < 1.2 ? cs.alpha : Math.min(0.42, cs.alpha * 0.85)) * (wd ? 1 : (inM ? 0.92 : 0.8)), sv: cs.alpha, dr: cs.dr, qt: cs.qt, ph: (cs.ph += ((innerWidth < 860 && inM ? 1 : 0) - cs.ph) * Math.min(1, dt * 3)), cut: [-0.12 - 1.4 * (1 - cs.cut), 0.24 - 1.3 * (1 - cs.cut)] };
+        cs.dr += (state.drain - cs.dr) * Math.min(1, dt * 3); cs.qt += (state.quiet - cs.qt) * Math.min(1, dt * 5); cs.vis += (mc.vis - cs.vis) * Math.min(1, dt * 3); mc.vis = cs.vis;
+        warm++; if (metal && warm === 24) {   // prepare the metal scenes once, early and unseen, so the first scroll is already smooth
           [1.0, 1.9, 2.2].forEach(function (q) { var w = {}; for (var kk in mc) w[kk] = mc[kk]; w.mix = q; metal.solid(w); metal.light(w); });
           gl.depthMask(true); gl.disable(gl.BLEND); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); if (mesh) solid = mesh.draw(model, PROJ, reduce ? 4.0 : t, cs.mix, cs.alpha, pose, cs.z);
         }
-        var met = metal ? metal.solid(mc) : { s: 0, g: 0 };
+        var met = metal ? metal.solid(mc) : { s: 0, g: 0, m: 0 };
         gl.useProgram(prog); bindPoints(); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.blendEquation(isLight ? gl.FUNC_REVERSE_SUBTRACT : gl.FUNC_ADD); gl.depthMask(false);
-        gl.uniform2f(U.uMet, met.s, met.g); gl.uniform1f(U.uMet2, isLight ? 1 : 0); solid = solid || met.g > 0;
+        gl.uniform3f(U.uMet, met.s, met.g, met.m); gl.uniform1f(U.uDr, cs.dr); gl.uniform1f(U.uCs, CSC); gl.uniform1f(U.uMet2, isLight ? 1 : 0); solid = solid || met.g > 0 || met.m > 0;
         if (solid) gl.enable(gl.DEPTH_TEST); else gl.disable(gl.DEPTH_TEST);
         gl.uniform1f(U.uSolid, solid && cs.mix < 0.6 ? 1 : 0);
         gl.uniformMatrix4fv(U.uPose, false, pose); gl.uniform1f(U.uPz, zz); gl.uniform4f(U.uRow, ROX, ROZ, RDX, RDZ); gl.uniform2f(U.uCut, wd ? mc.cut[0] : -3, wd ? mc.cut[1] : -2);
