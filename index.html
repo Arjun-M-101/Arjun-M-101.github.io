@@ -258,7 +258,7 @@ header.nav.solid { background: rgba(var(--ink-rgb),.72); backdrop-filter: blur(1
 .method .stage .wrap { width: 100%; display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 1fr); gap: 40px; }
 .steps { list-style: none; margin: 30px 0 0; padding: 0; display: grid; gap: 14px; }
 .step { border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; background: rgba(var(--ink-rgb),.55);
-  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); opacity: .42; transform: scale(.985); transform-origin: left center;
+  opacity: .42; transform: scale(.985); transform-origin: left center;
   transition: opacity .6s var(--ease), transform .6s var(--ease), border-color .6s, background .6s; }
 .step.on { opacity: 1; transform: none; background: rgba(var(--card-rgb),.8); }
 .step[data-metal="b"].on { border-color: var(--bronze); } .step[data-metal="s"].on { border-color: var(--silver); } .step[data-metal="g"].on { border-color: var(--gold); }
@@ -2447,11 +2447,13 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
     }
     setTheme(root.getAttribute('data-theme') === 'light');
 
-    var DPR0 = dpr, slow = 0, seen = 0;
-    function pace(dt) {   // if frames stay slow, draw fewer pixels instead of dropping frames
-      if (dt >= 0.05) return; slow += dt; if (++seen < 50) return;
-      if (slow / seen > 0.0215 && dpr > DPR0 * 0.6) { dpr = Math.max(DPR0 * 0.6, dpr * 0.86); resize(); }
-      slow = 0; seen = 0;
+    var DPR0 = dpr, slow = 0, seen = 0, age = 0, bad = 0, was = 0;
+    function pace(dt) {   // only for devices that stay slow: draw fewer pixels, and undo it if that did not help
+      age += dt; if (bad < 0 || age < 6 || dt >= 0.05) return; slow += dt; if (++seen < 50) return;
+      var av = slow / seen; slow = 0; seen = 0;
+      if (was) { if (av > was * 0.88) { dpr = DPR0; bad = -1; resize(); return; } was = 0; }
+      bad = av > 0.025 ? bad + 1 : 0;
+      if (bad >= 3 && dpr > DPR0 * 0.72) { was = av; bad = 0; dpr = Math.max(DPR0 * 0.7, dpr * 0.84); resize(); }
     }
     function resize() {
       isMobile = innerWidth < 860;
@@ -2462,7 +2464,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
       scale = innerWidth < 600 ? 0.62 : (innerWidth < 1000 ? 0.8 : 1);
     }
     // keep the console clear of the headline: place the row from the headline's real right edge
-    var rowX = 4.2, PIV = [0, 0, 0]; rackPt(LAP.x, LAP.y + 0.6, (LAP.z0 + LAP.z1) / 2, 0, PIV);
+    var warm = 0, rowX = 4.2, PIV = [0, 0, 0]; rackPt(LAP.x, LAP.y + 0.6, (LAP.z0 + LAP.z1) / 2, 0, PIV);
     function clearText() {
       var el = document.querySelector('.hero h1 .gold'); if (!el || innerWidth < 1000) return;
       var px = el.getBoundingClientRect().right + 44, q = [0, 0, 0]; rackPt(LAP.x - RW / 2, LAP.y, LAP.z1, 0, q);
@@ -2512,6 +2514,10 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
         var inM = state.active && state.active.id === 'method'; cs.cut += ((wd && (inM || cs.mix < 1.2) ? 1 : 0) - cs.cut) * Math.min(1, dt * 2.5);
         var mc = { model: model, t: reduce ? 4.0 : t, mix: cs.mix, x: cs.x, vis: (inM || cs.mix > 2.6 || cs.mix < 1.2 ? cs.alpha : Math.min(0.42, cs.alpha * 0.85)) * (wd ? 1 : (inM ? 0.92 : 0.8)), sv: cs.alpha, ph: (cs.ph += ((innerWidth < 860 && inM ? 1 : 0) - cs.ph) * Math.min(1, dt * 3)), cut: [-0.12 - 1.4 * (1 - cs.cut), 0.24 - 1.3 * (1 - cs.cut)] };
         cs.vis += (mc.vis - cs.vis) * Math.min(1, dt * 3); mc.vis = cs.vis;
+        if (metal && ++warm === 24) {   // prepare the metal scenes once, early and unseen, so the first scroll is already smooth
+          [1.0, 1.9, 2.2].forEach(function (q) { var w = {}; for (var kk in mc) w[kk] = mc[kk]; w.mix = q; metal.solid(w); metal.light(w); });
+          gl.depthMask(true); gl.disable(gl.BLEND); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); if (mesh) solid = mesh.draw(model, PROJ, reduce ? 4.0 : t, cs.mix, cs.alpha, pose, cs.z);
+        }
         var met = metal ? metal.solid(mc) : { s: 0, g: 0 };
         gl.useProgram(prog); bindPoints(); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.blendEquation(isLight ? gl.FUNC_REVERSE_SUBTRACT : gl.FUNC_ADD); gl.depthMask(false);
         gl.uniform2f(U.uMet, met.s, met.g); gl.uniform1f(U.uMet2, isLight ? 1 : 0); solid = solid || met.g > 0;
