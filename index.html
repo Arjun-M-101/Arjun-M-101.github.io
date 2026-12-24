@@ -943,7 +943,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
           <li><span class="yr">Oct 2026</span><span class="t">SpecFlow 1.1, tested in CI</span><span class="d">AI-assisted pipeline builder: DuckDB, Spark Structured Streaming on Kafka, OpenLineage, Gemini tool use, Terraform for AWS.</span></li>
           <li><span class="yr">Nov 2026</span><span class="t">Settle, live end to end</span><span class="d">Life-settlement planner on Google Cloud: BigQuery medallion, dbt, Pub/Sub streaming, Cloud Run, walk-forward ML (HMM, HAR, LSTM), Gemini, Firebase.</span></li>
           <li><span class="yr">Dec 2026</span><span class="t">Both AWS pipelines upgraded</span><span class="d">Title history as SCD Type 2 in Iceberg, dbt inside the VPC, replay of failed readings, deployment by GitHub Actions with approval. The batch run went from 9 min 56 s to 2 min 35 s.</span></li>
-          <li><span class="yr">Dec 2026</span><span class="t">SpecFlow 1.3, live on AWS</span><span class="d">One approved spec on Athena, Glue Spark and Kinesis with the same counts as the local engine. Deploy, live check and teardown run from GitHub Actions.</span></li>
+          <li><span class="yr">Dec 2026</span><span class="t">SpecFlow 1.3, live on AWS</span><span class="d">One approved spec on Athena, Glue Spark and Kinesis with the same counts as the local engine. Deploy, live check and teardown run from GitHub Actions, and the app is open to everyone as a live demo.</span></li>
           <li class="now"><span class="yr">Now</span><span class="t">Moving into data engineering</span><span class="d">Building on AWS, every week.</span></li>
         </ol>
       </div>
@@ -1272,7 +1272,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
       <div class="lab-head">
         <div>
           <p class="eyebrow">Latest builds · 01 SpecFlow</p>
-          <span class="status-pill">v1.3 · checked live on AWS · deploy and teardown from GitHub Actions</span>
+          <span class="status-pill">v1.3 · live demo open to everyone · checked on AWS</span>
           <h2 data-decode style="margin-top:22px">One spec. Batch, streaming or hybrid.</h2>
           <p class="lead" data-reveal><strong>SpecFlow</strong> is an AI-assisted, human-approved pipeline builder that I designed and built. You drop a file or connect a live feed. It profiles every field, proposes cleaning steps and business metrics, and asks you only where a wrong guess would be costly. You approve a plan, and a tested engine runs it into Silver, Gold and Quarantine tables and a dashboard: DuckDB on a laptop, Spark Structured Streaming on Kafka, Apache Iceberg on AWS. Every column it writes can be traced back to its source.</p>
           <div class="links" style="margin-top:26px" data-reveal>
@@ -1281,7 +1281,9 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
               <span class="lk-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                 <path class="shackle" d="M7.5 11V7.6a4.5 4.5 0 0 1 9 0V11"/><rect x="4.5" y="11" width="15" height="10.5" rx="2.4"/><circle cx="12" cy="16.2" r="1.35" fill="currentColor" stroke="none"/></svg></span>
             </button>
+            <a class="btn solid" href="https://specflow-live.onrender.com/" target="_blank" rel="noopener" aria-label="Try SpecFlow live (opens specflow-live.onrender.com)">Try it live <span class="arr">↗</span></a>
           </div>
+          <p style="margin-top:14px;padding:10px 14px;border-radius:12px;font-size:.86rem;background:rgba(var(--card-rgb),.86)">The real app on a small free server, so the first load can take about a minute. No sign-in needed; one AI review a day after a GitHub sign-in.</p>
         </div>
         <ul class="principles" data-reveal>
           <li><b>The AI plans. The engine executes.</b><span>The model writes a validated JSON spec, never code that runs.</span></li>
@@ -1389,7 +1391,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
         <li class="done"><span class="p">Phase 1 · done</span><b>Local engine</b><span>Profiler, validators and SQL compiler on DuckDB.</span></li>
         <li class="done"><span class="p">Phase 2 · done</span><b>AI planner</b><span>Tool-use JSON on Gemini, Bedrock or Claude, with a rules fallback.</span></li>
         <li class="done"><span class="p">Phase 3 · done</span><b>AWS batch</b><span>Athena and Glue Spark on a live account, built and deleted by Terraform from GitHub Actions.</span></li>
-        <li class="done"><span class="p">Phase 4 · done</span><b>Web app</b><span>Review screens, a run monitor and an auto-generated dashboard.</span></li>
+        <li class="done"><span class="p">Phase 4 · done</span><b>Web app</b><span>Review screens, a run monitor and an auto-generated dashboard, open to everyone as a live demo.</span></li>
         <li class="done"><span class="p">Phase 5 · done</span><b>Streaming</b><span>Spark Structured Streaming, checked on Kafka in CI and on Kinesis in AWS. MSK is built, not run yet.</span></li>
         <li class="done"><span class="p">Phase 6 · done</span><b>Hybrid and drift</b><span>Backfill then live on one table, with schema-drift detection.</span></li>
         <li class="done"><span class="p">Phase 7 · done</span><b>Lineage and cost</b><span>Column lineage, OpenLineage, Glue catalog notes, cost per run, a scale benchmark.</span></li>
@@ -1398,7 +1400,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
       <div class="collab" data-reveal>
         <div>
           <h3>The same spec, on a laptop and on AWS.</h3>
-          <p>Athena, Glue Spark and Kinesis are checked against the laptop run, row for row, after every deployment. The stack comes up from GitHub Actions in minutes and is deleted after the demo, so it costs nothing while idle. The code is private while SpecFlow is in development; I'm happy to walk you through it. If you care about data quality and developer tools, I'd like to build this with you.</p>
+          <p>Athena, Glue Spark and Kinesis are checked against the laptop run, row for row, after every deployment. The stack comes up from GitHub Actions in minutes and is deleted after the demo, so it costs nothing while idle. The public demo runs the same app on the local DuckDB engine. The code is private while SpecFlow is in development; I'm happy to walk you through it. If you care about data quality and developer tools, I'd like to build this with you.</p>
         </div>
         <a class="btn solid" href="#contact" data-link>Build it with me <span class="arr">→</span></a>
       </div>
@@ -1669,7 +1671,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
       <div class="board" data-reveal>
         <div class="tile"><span class="k">Writing</span><b>Implementation guides for both AWS projects</b><p>Preparing them for publication on Kyndryl's internal knowledge platform.</p></div>
         <div class="tile"><span class="k">Reading next</span><b>Serverless ETL and Analytics with AWS Glue</b><p>A deeper look at the engine behind my lakehouse.</p></div>
-        <div class="tile"><span class="k">Building</span><b>SpecFlow, open to everyone</b><p>It runs on AWS and passes every live check. Next is a free public demo of the real app.</p></div>
+        <div class="tile"><span class="k">Building</span><b>SpecFlow, open to everyone</b><p>The real app is <a href="https://specflow-live.onrender.com/" target="_blank" rel="noopener">live as a free demo</a>, and the same spec passes every check on AWS.</p></div>
         <div class="tile"><span class="k">Open to</span><b>Collaborators and conversations</b><p>Data engineering, data quality and AI tooling for data teams.</p></div>
       </div>
       <div class="horizon" data-reveal>
