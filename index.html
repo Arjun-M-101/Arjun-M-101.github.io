@@ -943,6 +943,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
           <li><span class="yr">Oct 2026</span><span class="t">SpecFlow 1.1, tested in CI</span><span class="d">AI-assisted pipeline builder: DuckDB, Spark Structured Streaming on Kafka, OpenLineage, Gemini tool use, Terraform for AWS.</span></li>
           <li><span class="yr">Nov 2026</span><span class="t">Settle, live end to end</span><span class="d">Life-settlement planner on Google Cloud: BigQuery medallion, dbt, Pub/Sub streaming, Cloud Run, walk-forward ML (HMM, HAR, LSTM), Gemini, Firebase.</span></li>
           <li><span class="yr">Dec 2026</span><span class="t">Both AWS pipelines upgraded</span><span class="d">Title history as SCD Type 2 in Iceberg, dbt inside the VPC, replay of failed readings, deployment by GitHub Actions with approval. The batch run went from 9 min 56 s to 2 min 35 s.</span></li>
+          <li><span class="yr">Dec 2026</span><span class="t">SpecFlow 1.3, live on AWS</span><span class="d">One approved spec on Athena, Glue Spark and Kinesis with the same counts as the local engine. Deploy, live check and teardown run from GitHub Actions.</span></li>
           <li class="now"><span class="yr">Now</span><span class="t">Moving into data engineering</span><span class="d">Building on AWS, every week.</span></li>
         </ol>
       </div>
@@ -1271,7 +1272,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
       <div class="lab-head">
         <div>
           <p class="eyebrow">Latest builds · 01 SpecFlow</p>
-          <span class="status-pill">v1.1 · green in CI on Spark + Kafka · AWS run next</span>
+          <span class="status-pill">v1.3 · checked live on AWS · deploy and teardown from GitHub Actions</span>
           <h2 data-decode style="margin-top:22px">One spec. Batch, streaming or hybrid.</h2>
           <p class="lead" data-reveal><strong>SpecFlow</strong> is an AI-assisted, human-approved pipeline builder that I designed and built. You drop a file or connect a live feed. It profiles every field, proposes cleaning steps and business metrics, and asks you only where a wrong guess would be costly. You approve a plan, and a tested engine runs it into Silver, Gold and Quarantine tables and a dashboard: DuckDB on a laptop, Spark Structured Streaming on Kafka, Apache Iceberg on AWS. Every column it writes can be traced back to its source.</p>
           <div class="links" style="margin-top:26px" data-reveal>
@@ -1330,9 +1331,9 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
 
       <div class="pstats" data-reveal>
         <div><div class="n">78,301</div><div class="l">real YouTube rows in = 73,357 clean + 4,944 quarantined</div></div>
-        <div><div class="n">105</div><div class="l">tests, 4 of them on real Spark, green in GitHub Actions</div></div>
+        <div><div class="n">124</div><div class="l">tests, 6 of them on real Spark, green in GitHub Actions</div></div>
         <div><div class="n">22</div><div class="l">operations, compiled to DuckDB, Athena and Spark SQL</div></div>
-        <div><div class="n">0</div><div class="l">new rows when Spark replays a crashed batch: 206 merged</div></div>
+        <div><div class="n">29/29</div><div class="l">live checks passed on AWS: Athena, Glue Spark and Kinesis give the same counts as the laptop</div></div>
       </div>
       <details class="fold big"><summary><b>Read more about SpecFlow</b><span>Features, proof from CI, roadmap</span><em class="ph" aria-hidden="true"><i class="d"></i><i class="d"></i><i class="d"></i><i class="n"></i><i class="d"></i><i class="n"></i><i class="d"></i><i class="n"></i></em><i class="pm" aria-hidden="true"></i></summary><div class="fold-in"><ul class="feat" data-reveal>
         <li><span><b>The AI never writes code.</b> Gemini, Bedrock or Claude returns a JSON plan through tool use and sees only a masked profile. The plan is checked for schema, column references and SQL safety, then dry-run. If it fails, the rules plan is used.</span></li>
@@ -1341,6 +1342,8 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
         <li><span><b>One spec, three modes.</b> Batch, micro-batch streaming with a watermark and dead letter, or a backfill followed by a live feed. Replays merge on the business key, so they never duplicate.</span></li>
         <li><span><b>Streaming at scale on Spark.</b> The same spec runs as Spark Structured Streaming on Kafka, Amazon MSK or Kinesis: an exact layer that merges into Iceberg and survives a crash, plus a live layer with an event-time watermark and RocksDB state.</span></li>
         <li><span><b>Lineage, catalog and cost.</b> Every column traced to its source in a Lineage tab and in OpenLineage events, notes written into the Glue Data Catalog, personal-data columns tagged for Lake Formation, and the cost of each AWS run measured.</span></li>
+        <li><span><b>The same spec runs on AWS.</b> Step Functions runs it on Athena or on Glue Spark, writes Iceberg tables, and stops before publishing when a quality check fails. The public Kaggle files give the same result there as on the laptop: 73,357 clean and 4,944 quarantined rows, in 53 seconds on Athena and 128 on Glue.</span></li>
+        <li><span><b>Deployed and deleted from GitHub Actions.</b> Plan with a read-only role, apply exactly that plan, check the live stack against the laptop run, then destroy it and prove that nothing is left. No AWS key is stored.</span></li>
       </ul>
       <div class="evidence">
         <div class="cap"><span>Evidence from local runs on my laptop</span><span>Click to enlarge</span></div>
@@ -1350,6 +1353,16 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
           <button class="shot pair" data-full="img/sf-run.webp" data-cap="Batch run on real Kaggle data: 78,301 rows in, 73,357 clean, 4,944 quarantined" data-full-light="img/sf-run-light.webp"><img class="dk" src="img/sf-run.webp" alt="SpecFlow run monitor" loading="lazy"><img class="lt" src="img/sf-run-light.webp" alt="" aria-hidden="true" loading="lazy"><figcaption>Run and reconciliation</figcaption></button>
           <button class="shot pair" data-full="img/sf-dashboard.webp" data-cap="Dashboard generated from the approved spec" data-full-light="img/sf-dashboard-light.webp"><img class="dk" src="img/sf-dashboard.webp" alt="SpecFlow auto-generated dashboard" loading="lazy"><img class="lt" src="img/sf-dashboard-light.webp" alt="" aria-hidden="true" loading="lazy"><figcaption>Auto dashboard</figcaption></button>
           <button class="shot pair" data-full="img/sf-stream.webp" data-cap="Stream replayed after a checkpoint reset: 378 merged, 0 new rows, Silver unchanged at 387" data-full-light="img/sf-stream-light.webp" data-cap-light="Stream replayed after a checkpoint reset: 373 merged, 0 new rows, Silver unchanged at 393"><img class="dk" src="img/sf-stream.webp" alt="SpecFlow live stream after replay" loading="lazy"><img class="lt" src="img/sf-stream-light.webp" alt="" aria-hidden="true" loading="lazy"><figcaption>Replay-safe stream</figcaption></button>
+        </div>
+      </div>
+      <div class="evidence">
+        <div class="cap"><span>Evidence from the AWS run, December 2026</span><span>Click to enlarge</span></div>
+        <div class="shots">
+          <button class="shot" data-full="img/sf-aws-workflow.webp" data-cap="Step Functions: the run of the real Kaggle files, 78,301 rows in, succeeded in 50 seconds"><img src="img/sf-aws-workflow.webp" alt="SpecFlow run in AWS Step Functions" loading="lazy"><figcaption>Step Functions run</figcaption></button>
+          <button class="shot" data-full="img/sf-aws-check.webp" data-cap="Live check in GitHub Actions: 29 of 29 checks passed, AWS against the local engine"><img src="img/sf-aws-check.webp" alt="SpecFlow live check result in GitHub Actions" loading="lazy"><figcaption>Live check</figcaption></button>
+          <button class="shot" data-full="img/sf-aws-athena.webp" data-cap="Athena: 73,357 clean rows, 4,944 quarantined with a reason, 5,233 Gold rows"><img src="img/sf-aws-athena.webp" alt="Athena query on the SpecFlow tables" loading="lazy"><figcaption>Athena counts</figcaption></button>
+          <button class="shot" data-full="img/sf-aws-stream.webp" data-cap="CloudWatch: events, clean rows, quarantined and malformed events per micro-batch on Kinesis"><img src="img/sf-aws-stream.webp" alt="CloudWatch dashboard of the SpecFlow stream" loading="lazy"><figcaption>Kinesis stream</figcaption></button>
+          <button class="shot" data-full="img/sf-aws-destroy.webp" data-cap="Teardown in GitHub Actions: Terraform destroy, then 18 resource types checked, nothing left"><img src="img/sf-aws-destroy.webp" alt="SpecFlow teardown in GitHub Actions" loading="lazy"><figcaption>Teardown verified</figcaption></button>
         </div>
       </div>
       <div class="evidence">
@@ -1365,7 +1378,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
 <span class="g">[specflow]</span> batch 1: 0 new, 206 merged · watermark unchanged
 <span class="o">✓</span> Silver, quarantine reasons and Gold windows = the DuckDB engine
 <span class="o">✓</span> stateful live layer = exact Gold
-<span class="o">4 passed</span> <span class="m">· full suite: 101 passed</span></pre>
+<span class="o">6 passed</span> <span class="m">· full suite: 118 passed</span></pre>
           </div>
           <button class="shot pair" data-full="img/sf-lineage.webp" data-cap="Lineage tab on the real Kaggle data: every column from source to Silver to Gold, and every step that sends rows to quarantine" data-full-light="img/sf-lineage-light.webp"><img class="dk" src="img/sf-lineage-frame.webp" alt="SpecFlow column lineage tab" loading="lazy" style="object-position:top center"><img class="lt" src="img/sf-lineage-light-frame.webp" alt="" aria-hidden="true" loading="lazy" style="object-position:top center"><figcaption>Column lineage</figcaption></button>
         </div>
@@ -1375,17 +1388,17 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
         <li class="done"><span class="p">Phase 0 · done</span><b>Spec and catalog</b><span>The JSON contract and a frozen set of 22 operations.</span></li>
         <li class="done"><span class="p">Phase 1 · done</span><b>Local engine</b><span>Profiler, validators and SQL compiler on DuckDB.</span></li>
         <li class="done"><span class="p">Phase 2 · done</span><b>AI planner</b><span>Tool-use JSON on Gemini, Bedrock or Claude, with a rules fallback.</span></li>
-        <li class="now"><span class="p">Phase 3 · next</span><b>AWS batch</b><span>Terraform for S3, Glue, Iceberg, Athena and Step Functions, validated in CI. Live run next.</span></li>
+        <li class="done"><span class="p">Phase 3 · done</span><b>AWS batch</b><span>Athena and Glue Spark on a live account, built and deleted by Terraform from GitHub Actions.</span></li>
         <li class="done"><span class="p">Phase 4 · done</span><b>Web app</b><span>Review screens, a run monitor and an auto-generated dashboard.</span></li>
-        <li class="part"><span class="p">Phase 5 · CI green</span><b>Streaming</b><span>Spark Structured Streaming on Kafka, checked in CI against the DuckDB engine. MSK and Kinesis run next.</span></li>
+        <li class="done"><span class="p">Phase 5 · done</span><b>Streaming</b><span>Spark Structured Streaming, checked on Kafka in CI and on Kinesis in AWS. MSK is built, not run yet.</span></li>
         <li class="done"><span class="p">Phase 6 · done</span><b>Hybrid and drift</b><span>Backfill then live on one table, with schema-drift detection.</span></li>
-        <li class="part"><span class="p">Phase 7 · built</span><b>Lineage and cost</b><span>Column lineage, OpenLineage, Glue catalog notes, cost per run, a scale benchmark.</span></li>
+        <li class="done"><span class="p">Phase 7 · done</span><b>Lineage and cost</b><span>Column lineage, OpenLineage, Glue catalog notes, cost per run, a scale benchmark.</span></li>
       </ol><button class="foldback" type="button">Fold it back <span aria-hidden="true">↑</span></button></div></details>
 
       <div class="collab" data-reveal>
         <div>
-          <h3>Next proof: the same spec on AWS.</h3>
-          <p>Batch on Athena and Glue, streaming on Amazon MSK, all through Terraform, and the output has to match my hand-built lakehouse row for row. The code is private while SpecFlow is in development; I'm happy to walk you through it. If you care about data quality and developer tools, I'd like to build this with you.</p>
+          <h3>The same spec, on a laptop and on AWS.</h3>
+          <p>Athena, Glue Spark and Kinesis are checked against the laptop run, row for row, after every deployment. The stack comes up from GitHub Actions in minutes and is deleted after the demo, so it costs nothing while idle. The code is private while SpecFlow is in development; I'm happy to walk you through it. If you care about data quality and developer tools, I'd like to build this with you.</p>
         </div>
         <a class="btn solid" href="#contact" data-link>Build it with me <span class="arr">→</span></a>
       </div>
@@ -1623,7 +1636,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
               <tr><td>ai_tooling</td><td>LLM tool use (Gemini, Bedrock), Pydantic, sqlglot, FastAPI</td><td>specflow, telemetry, settle</td></tr>
               <tr><td>gcp_platform</td><td>BigQuery, Pub/Sub, Cloud Run (jobs and services), Cloud Scheduler, Cloud Build, Artifact Registry, GCS, Firestore, Firebase Hosting</td><td>settle</td></tr>
               <tr><td>ml_forecasting</td><td>Walk-forward validation, GARCH, HAR, hidden Markov models, gradient boosting, conformal quantiles, PyTorch LSTM, Monte Carlo, Kalman filter</td><td>settle</td></tr>
-              <tr><td>orchestration</td><td>AWS Step Functions, EventBridge, Apache Airflow</td><td>lakehouse, local</td></tr>
+              <tr><td>orchestration</td><td>AWS Step Functions, EventBridge, Apache Airflow</td><td>lakehouse, specflow, local</td></tr>
               <tr><td>streaming_iot</td><td>Apache Kafka, Spark Structured Streaming, Amazon Kinesis Data Streams, AWS IoT Core (MQTT), Amazon Data Firehose</td><td>telemetry, specflow</td></tr>
               <tr><td>storage</td><td>Amazon S3, Apache Iceberg, Parquet, DynamoDB</td><td>both AWS builds</td></tr>
               <tr><td>warehouse_query</td><td>Redshift Serverless, Athena, BigQuery, Glue Data Catalog, dbt</td><td>lakehouse, telemetry, settle</td></tr>
@@ -1656,7 +1669,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
       <div class="board" data-reveal>
         <div class="tile"><span class="k">Writing</span><b>Implementation guides for both AWS projects</b><p>Preparing them for publication on Kyndryl's internal knowledge platform.</p></div>
         <div class="tile"><span class="k">Reading next</span><b>Serverless ETL and Analytics with AWS Glue</b><p>A deeper look at the engine behind my lakehouse.</p></div>
-        <div class="tile"><span class="k">Building</span><b>SpecFlow on AWS</b><p>The engine, AI planner, web app and Spark streaming pass in CI. Next is the first live AWS run.</p></div>
+        <div class="tile"><span class="k">Building</span><b>SpecFlow, open to everyone</b><p>It runs on AWS and passes every live check. Next is a free public demo of the real app.</p></div>
         <div class="tile"><span class="k">Open to</span><b>Collaborators and conversations</b><p>Data engineering, data quality and AI tooling for data teams.</p></div>
       </div>
       <div class="horizon" data-reveal>
