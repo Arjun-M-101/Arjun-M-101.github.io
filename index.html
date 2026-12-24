@@ -56,6 +56,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#090d11">
+<script src="visibility.js?v=1"></script>
 <title>Arjun M · From mainframe to medallion</title>
 <meta name="description" content="Arjun M builds batch and streaming data pipelines on AWS, coming from three years of enterprise Db2 on IBM mainframes.">
 <link rel="canonical" href="https://arjun-m-101.github.io/">
@@ -255,8 +256,9 @@ header.nav.solid { background: rgba(var(--ink-rgb),.72); backdrop-filter: blur(1
 .hero .lead { animation: fade 1.2s .55s var(--ease) both; }
 .hero .ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; animation: fade 1.2s .7s var(--ease) both; }
 @keyframes fade { from { opacity: 0; transform: translateY(14px); } }
+.site-wait main, .site-wait #navlinks, .site-wait footer { visibility: hidden; }
 .hero-stats { list-style: none; margin: clamp(30px, 5vh, 56px) 0 0; padding: 22px 0 0; border-top: 1px solid var(--line);
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; animation: fade 1.2s .85s var(--ease) both; }
+  display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 20px; animation: fade 1.2s .85s var(--ease) both; }
 .hero-stats .n { font-family: var(--display); font-weight: 800; font-size: clamp(1.9rem, 3.4vw, 3.1rem); line-height: 1; font-variation-settings: "wdth" 105;
   font-variant-numeric: tabular-nums; }
 .hero-stats .l { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; color: var(--muted); margin-top: 8px; text-transform: uppercase; }
@@ -673,7 +675,7 @@ footer a { color: var(--muted); text-decoration: none; } footer a:hover { color:
 @media (max-width: 760px) { .collab { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- right now board ---------- */
-.board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: clamp(40px, 6vh, 64px); }
+.board { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 14px; margin-top: clamp(40px, 6vh, 64px); }
 .tile { border: 1px solid var(--line); border-radius: 18px; padding: 20px; background: rgba(var(--card-rgb), var(--panel-a)); display: grid; gap: 10px; align-content: start; position: relative; overflow: hidden; }
 .tile::after { content: ""; position: absolute; inset: auto -40% -60% auto; width: 160px; height: 160px; border-radius: 50%; background: radial-gradient(circle, rgba(var(--gold-rgb),.14), transparent 70%); }
 .tile .k { font-family: var(--mono); font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); display: flex; align-items: center; gap: 8px; }
@@ -883,12 +885,12 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
   <div class="wrap">
     <a class="logo" href="#top" data-link><span class="mark">AM</span><span class="nm">Arjun M</span></a>
     <ul id="navlinks">
-      <li><a href="#about" data-link>About</a></li>
-      <li><a href="#work" data-link>Work</a></li>
-      <li><a href="#projects" data-link>Projects</a></li>
-      <li><a href="#lab" data-link>Lab</a></li>
-      <li><a href="#stack" data-link>Stack</a></li>
-      <li><a href="#vision" data-link>Vision</a></li>
+      <li data-if="about"><a href="#about" data-link>About</a></li>
+      <li data-if="work"><a href="#work" data-link>Work</a></li>
+      <li data-if="aws|local"><a href="#projects" data-link>Projects</a></li>
+      <li data-if="specflow|settle"><a href="#lab" data-link>Lab</a></li>
+      <li data-if="stack"><a href="#stack" data-link>Stack</a></li>
+      <li data-if="vision"><a href="#vision" data-link>Vision</a></li>
       <li><a href="#contact" data-link>Contact</a></li>
     </ul>
     <div class="nav-actions">
@@ -919,25 +921,25 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
       </h1>
       <div class="hero-grid">
         <div>
-          <p class="lead">I'm Arjun. I spent three years running enterprise Db2 databases on IBM mainframes at Kyndryl, and I'm now on a project moving that data to AWS. On my own time I build cloud data pipelines, batch and streaming, that check their own data before anyone relies on it.</p>
+          <p class="lead">I'm Arjun. I spent three years running enterprise Db2 databases on IBM mainframes at Kyndryl, and I'm now on a project moving that data to AWS. On my own time I build cloud data pipelines<x-if c="batch&stream">, batch and streaming,</x-if> that check their own data before anyone relies on it.</p>
           <div class="ctas">
-            <a class="btn solid" href="#projects" data-link>See the projects <span class="arr">→</span></a>
+            <a class="btn solid" id="ctaProjects" href="#projects" data-link>See the projects <span class="arr">→</span></a>
             <a class="btn" href="#contact" data-link>Get in touch</a>
           </div>
         </div>
         <div class="scroll-cue"><i></i>Scroll: raw data first</div>
       </div>
       <ul class="hero-stats">
-        <li><div class="n" data-count="640" data-suffix="+">640+</div><div class="l">Mainframe tables extracted for AWS</div></li>
-        <li><div class="n" data-count="2">2</div><div class="l">AWS pipelines run live</div></li>
-        <li><div class="n" data-count="456">456</div><div class="l">Automated tests</div></li>
-        <li><div class="n" data-count="33">33</div><div class="l">Real failures fixed and written up</div></li>
+        <li data-if="work"><div class="n" data-count="640" data-suffix="+">640+</div><div class="l">Mainframe tables extracted for AWS</div></li>
+        <li><div class="n" data-count="2" data-sum="aws">2</div><div class="l"><x-if c="!one">AWS pipelines run live</x-if><template data-if="one">AWS pipeline run live</template></div></li>
+        <li><div class="n" data-count="475" data-sum="tests">475</div><div class="l">Automated tests</div></li>
+        <li><div class="n" data-count="33" data-sum="failures">33</div><div class="l">Real failures fixed and written up</div></li>
       </ul>
     </div>
   </section>
 
   <!-- ABOUT -->
-  <section class="band" id="about" data-hud="bronze/" data-gl="0.55" data-x="1">
+  <section class="band" id="about" data-if="about" data-hud="bronze/" data-gl="0.55" data-x="1">
     <div class="wrap">
       <p class="eyebrow">About</p>
       <h2 data-decode>Legacy to cloud.</h2>
@@ -948,22 +950,22 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
         </div>
         <ol class="timeline" data-reveal>
           <li><span class="yr">Sep 2023</span><span class="t">Joined Kyndryl</span><span class="d">Db2 z/OS administration for a global enterprise client.</span></li>
-          <li><span class="yr">2026</span><span class="t">Two pipelines run live on AWS</span><span class="d">A batch lakehouse and connected-car telemetry.</span></li>
-          <li><span class="yr">Late 2026</span><span class="t">SpecFlow and Settle, open to everyone</span><span class="d">An AI-assisted pipeline builder and a life planner, both live.</span></li>
+          <li data-if="aws"><span class="yr">2026</span><span class="t"><x-if c="!one">Two pipelines run live on AWS</x-if><template data-if="one">A pipeline run live on AWS</template></span><span class="d"><x-if c="both">A batch lakehouse and connected-car telemetry.</x-if><template data-if="lakehouse&!telemetry">A batch lakehouse.</template><template data-if="telemetry&!lakehouse">Connected-car telemetry.</template></span></li>
+          <li data-if="specflow|settle"><span class="yr">Late 2026</span><span class="t"><x-if c="specflow&settle">SpecFlow and Settle</x-if><template data-if="specflow&!settle">SpecFlow</template><template data-if="settle&!specflow">Settle</template>, open to everyone</span><span class="d"><x-if c="specflow&settle">An AI-assisted pipeline builder and a life planner, both live.</x-if><template data-if="specflow&!settle">An AI-assisted pipeline builder, live.</template><template data-if="settle&!specflow">A life planner for India, live.</template></span></li>
           <li class="now"><span class="yr">Now</span><span class="t">Moving into data engineering</span><span class="d">Building on AWS, every week.</span></li>
         </ol>
       </div>
-      <details class="fold big"><summary><b>The full path</b><span>2019 to now, step by step</span><i class="pm" aria-hidden="true"></i></summary><div class="fold-in"><div class="fullpath"><p>I started locally with Airflow, Spark and Kafka. Then I rebuilt the work on AWS: deployed on a real account, tested, documented, and torn down when idle so it costs nothing.</p><ol class="timeline" data-reveal>
+      <details class="fold big"><summary><b>The full path</b><span>2019 to now, step by step</span><i class="pm" aria-hidden="true"></i></summary><div class="fold-in"><div class="fullpath"><p data-if="youtube|stock|aws"><x-if c="youtube|stock">I started locally with <x-list data-list="and"><span data-if="youtube">Airflow</span><span data-if="youtube|stock">Spark</span><span data-if="stock">Kafka</span></x-list>. </x-if><x-if c="aws"><x-if c="youtube|stock">Then I rebuilt the work on AWS</x-if><template data-if="!youtube&!stock">I built the work on AWS</template>: deployed on a real account, tested, documented, and torn down when idle so it costs nothing.</x-if></p><ol class="timeline" data-reveal>
           <li><span class="yr">2019 – 2023</span><span class="t">B.Tech, Information Technology</span><span class="d">Panimalar Engineering College · CGPA 9.06</span></li>
           <li><span class="yr">Sep 2023</span><span class="t">Joined Kyndryl</span><span class="d">Db2 z/OS administration for a global enterprise client. Later received the Kyndryl Eminence Award for data governance and system availability.</span></li>
           <li><span class="yr">2025</span><span class="t">AWS Certified Cloud Practitioner</span><span class="d">CLF-C02</span></li>
-          <li><span class="yr">Before AWS</span><span class="t">Local pipelines</span><span class="d">Airflow + Spark batch pipeline, Kafka + Spark streaming pipeline, SQL Server star-schema warehouse.</span></li>
-          <li><span class="yr">2026</span><span class="t">Batch lakehouse on AWS</span><span class="d">Terraform, Step Functions, Glue, Redshift Serverless, dbt, Iceberg.</span></li>
-          <li><span class="yr">Oct 2026</span><span class="t">Connected-car telemetry on AWS</span><span class="d">IoT Core, Kinesis Data Streams, Firehose, Lambda, Athena, DynamoDB, CloudFormation. Upgraded to a production-style design (v5.0), load- and resilience-tested on AWS.</span></li>
-          <li><span class="yr">Oct 2026</span><span class="t">SpecFlow 1.1, tested in CI</span><span class="d">AI-assisted pipeline builder: DuckDB, Spark Structured Streaming on Kafka, OpenLineage, Gemini tool use, Terraform for AWS.</span></li>
-          <li><span class="yr">Nov 2026</span><span class="t">Settle, live end to end</span><span class="d">Life-settlement planner on Google Cloud: BigQuery medallion, dbt, Pub/Sub streaming, Cloud Run, walk-forward ML (HMM, HAR, LSTM), Gemini, Firebase.</span></li>
-          <li><span class="yr">Dec 2026</span><span class="t">Both AWS pipelines upgraded</span><span class="d">Title history as SCD Type 2 in Iceberg, dbt inside the VPC, replay of failed readings, deployment by GitHub Actions with approval. The batch run went from 9 min 56 s to 2 min 35 s.</span></li>
-          <li><span class="yr">Dec 2026</span><span class="t">SpecFlow 1.3, open to everyone</span><span class="d">One approved spec on Athena, Glue Spark and Kinesis with the same counts as the local engine. Deploy, live check and teardown run from GitHub Actions, and the app is open to everyone as a live demo.</span></li>
+          <li data-if="local"><span class="yr"><x-if c="aws">Before AWS</x-if><template data-if="!aws">Earlier</template></span><span class="t">Local <x-if c="youtube|stock">pipelines</x-if><template data-if="!youtube&!stock">warehouse</template></span><span class="d"><x-list data-list=","><span data-if="youtube">Airflow + Spark batch pipeline</span><span data-if="stock">Kafka + Spark streaming pipeline</span><span data-if="retail">SQL Server star-schema warehouse</span></x-list>.</span></li>
+          <li data-if="lakehouse"><span class="yr">2026</span><span class="t">Batch lakehouse on AWS</span><span class="d">Terraform, Step Functions, Glue, Redshift Serverless, dbt, Iceberg.</span></li>
+          <li data-if="telemetry"><span class="yr">Oct 2026</span><span class="t">Connected-car telemetry on AWS</span><span class="d">IoT Core, Kinesis Data Streams, Firehose, Lambda, Athena, DynamoDB, CloudFormation. Upgraded to a production-style design (v5.0), load- and resilience-tested on AWS.</span></li>
+          <li data-if="specflow"><span class="yr">Oct 2026</span><span class="t">SpecFlow 1.1, tested in CI</span><span class="d">AI-assisted pipeline builder: DuckDB, Spark Structured Streaming on Kafka, OpenLineage, Gemini tool use, Terraform for AWS.</span></li>
+          <li data-if="settle"><span class="yr">Nov 2026</span><span class="t">Settle, live end to end</span><span class="d">Life-settlement planner on Google Cloud: BigQuery medallion, dbt, Pub/Sub streaming, Cloud Run, walk-forward ML (HMM, HAR, LSTM), Gemini, Firebase.</span></li>
+          <li data-if="aws"><span class="yr">Dec 2026</span><span class="t"><x-if c="both">Both AWS pipelines upgraded</x-if><template data-if="lakehouse&!telemetry">Batch lakehouse upgraded</template><template data-if="telemetry&!lakehouse">Connected-car telemetry upgraded</template></span><span class="d"><x-list data-list="," data-cap="1"><span data-if="lakehouse">title history as SCD Type 2 in Iceberg</span><span data-if="lakehouse">dbt inside the VPC</span><span data-if="telemetry">replay of failed readings</span><span>deployment by GitHub Actions with approval</span></x-list>.<x-if c="lakehouse"> The batch run went from 9 min 56 s to 2 min 35 s.</x-if></span></li>
+          <li data-if="specflow"><span class="yr">Dec 2026</span><span class="t">SpecFlow 1.3, open to everyone</span><span class="d">One approved spec on Athena, Glue Spark and Kinesis with the same counts as the local engine. Deploy, live check and teardown run from GitHub Actions, and the app is open to everyone as a live demo.</span></li>
           <li class="now"><span class="yr">Now</span><span class="t">Moving into data engineering</span><span class="d">Building on AWS, every week.</span></li>
         </ol></div><button class="foldback" type="button">Fold it back <span aria-hidden="true">↑</span></button></div></details>
     </div>
@@ -979,15 +981,15 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
           <ol class="steps" id="steps">
             <li class="step on" data-metal="b">
               <div class="hd"><span class="k metal-b">Bronze</span><h3>Keep the original.</h3></div>
-              <div class="bd"><div><p>Every file and every device message lands untouched before anything changes it. If a rule turns out to be wrong, the evidence is still there to replay.</p><code>s3://…/raw/dt=2026-10-14/</code></div></div>
+              <div class="bd"><div><p>Every file<x-if c="telemetry"> and every device message</x-if> lands untouched before anything changes it. If a rule turns out to be wrong, the evidence is still there to replay.</p><code>s3://…/raw/dt=2026-10-14/</code></div></div>
             </li>
             <li class="step" data-metal="s">
               <div class="hd"><span class="k metal-s">Silver</span><h3>Check everything. Drop nothing silently.</h3></div>
-              <div class="bd"><div><p>Rows that fail validation go to quarantine with a reason code. Unknown sensor fields go to an extras column. Bad values are flagged, not deleted.</p><code>quarantine/quarantine_reason=DUPLICATE_ROW/</code></div></div>
+              <div class="bd"><div><p>Rows that fail validation go to quarantine with a reason code.<x-if c="telemetry"> Unknown sensor fields go to an extras column.</x-if> Bad values are flagged, not deleted.</p><code>quarantine/quarantine_reason=DUPLICATE_ROW/</code></div></div>
             </li>
             <li class="step" data-metal="g">
               <div class="hd"><span class="k metal-g">Gold</span><h3>Serve tables people can trust.</h3></div>
-              <div class="bd"><div><p>Aggregates in Redshift and Iceberg, SQL reports in Athena, the latest state of each car in DynamoDB. Each one sits behind tests that run on every push.</p><code>gold.category_daily_summary · 29 dbt tests</code></div></div>
+              <div class="bd"><div><p><x-list data-list="," data-cap="1" data-empty="Clean tables and reports, ready to query"><span data-if="lakehouse">aggregates in Redshift and Iceberg</span><span data-if="aws">SQL reports in Athena</span><span data-if="telemetry">the latest state of each car in DynamoDB</span><template data-if="!aws&specflow"><span>Silver and Gold tables in DuckDB and Iceberg</span></template><template data-if="!aws&settle"><span>daily market and forecast tables in BigQuery</span></template></x-list>. Each one sits behind tests that run on every push.</p><code data-if="lakehouse">gold.category_daily_summary · 29 dbt tests</code></div></div>
             </li>
           </ol>
         </div>
@@ -997,7 +999,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
   </section>
 
   <!-- WORK -->
-  <section class="band" id="work" data-hud="silver/migration/" data-gl="0.3" data-x="1">
+  <section class="band" id="work" data-if="work" data-hud="silver/migration/" data-gl="0.3" data-x="1">
     <div class="wrap">
       <p class="eyebrow">Day job</p>
       <h2 data-decode>Moving a mainframe to the cloud.</h2>
@@ -1041,13 +1043,13 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
   </section>
 
   <!-- PROJECTS -->
-  <section class="band" id="projects" data-hud="gold/" data-gl="0.35" data-x="1">
+  <section class="band" id="projects" data-if="aws|local|specflow" data-hud="gold/" data-gl="0.35" data-x="1">
     <div class="wrap">
       <p class="eyebrow">Selected work</p>
-      <h2 data-decode>Things I built, broke and fixed.</h2>
+      <h2 data-decode>Things I built<x-if c="aws">, broke and fixed</x-if>.</h2>
 
       <!-- Telemetry -->
-      <article class="proj" id="telemetry">
+      <article class="proj" id="telemetry" data-if="telemetry" data-project="telemetry" data-tests="115" data-failures="11">
         <div class="proj-head">
           <div>
             <div class="tags"><span class="tag">IoT · streaming</span><span class="tag">Kinesis</span><span class="tag">CloudFormation</span><span class="tag">v5.1 · Dec 2026</span></div>
@@ -1116,7 +1118,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
       </article>
 
       <!-- Lakehouse -->
-      <article class="proj" id="lakehouse">
+      <article class="proj" id="lakehouse" data-if="lakehouse" data-project="lakehouse" data-tests="120" data-failures="22">
         <div class="proj-head">
           <div>
             <div class="tags"><span class="tag">Batch · lakehouse</span><span class="tag">Terraform</span><span class="tag">2026</span></div>
@@ -1167,11 +1169,11 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
       </article>
 
       <!-- Incidents -->
-      <div class="incidents">
+      <div class="incidents" data-if="log">
         <p class="eyebrow">Incident log</p>
         <h3 class="big" data-decode>What broke, and what I changed.</h3>
         <div class="inc-grid">
-          <article class="inc" data-reveal>
+          <article class="inc" data-if="lakehouse" data-reveal>
             <div class="top"><span>Lakehouse · data quality</span><span class="sev">Gate blocked</span></div>
             <h4>The quality gate failed a file that was perfectly valid.</h4>
             <details class="fold story"><summary><span>See how I fixed it</span><i class="pm" aria-hidden="true"></i></summary><div class="fold-in"><dl>
@@ -1180,7 +1182,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
               <dt>Fix</dt><dd>Changed the metric, not the threshold: <code>validity = (clean + duplicates) / total</code>. Duplicates are still quarantined.</dd>
             </dl></div></details>
           </article>
-          <article class="inc" data-reveal>
+          <article class="inc" data-if="telemetry" data-reveal>
             <div class="top"><span>Telemetry · scale</span><span class="sev">Design review</span></div>
             <h4>The first design would have stopped at about 1,000 cars.</h4>
             <details class="fold story"><summary><span>See how I fixed it</span><i class="pm" aria-hidden="true"></i></summary><div class="fold-in"><dl>
@@ -1190,7 +1192,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
             </dl></div></details>
           </article>
         </div>
-        <details class="fold big"><summary><b>8 more from the log</b><span>What I saw, the cause and the fix for each</span><i class="pm" aria-hidden="true"></i></summary><div class="fold-in"><div class="inc-grid">          <article class="inc" data-reveal>
+        <details class="fold big"><summary><b>8 more from the log</b><span>What I saw, the cause and the fix for each</span><i class="pm" aria-hidden="true"></i></summary><div class="fold-in"><div class="inc-grid">          <article class="inc" data-if="lakehouse" data-reveal>
             <div class="top"><span>Lakehouse · networking</span><span class="sev">Job timeout</span></div>
             <h4>Adding Iceberg made a Glue job time out.</h4>
             <details class="fold story"><summary><span>See how I fixed it</span><i class="pm" aria-hidden="true"></i></summary><div class="fold-in"><dl>
@@ -1199,7 +1201,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
               <dt>Fix</dt><dd>Added a Glue interface endpoint. Still no NAT gateway, and no code change.</dd>
             </dl></div></details>
           </article>
-          <article class="inc" data-reveal>
+          <article class="inc" data-if="telemetry" data-reveal>
             <div class="top"><span>Telemetry · security</span><span class="sev">Trust bug</span></div>
             <h4>An IoT rule trusted the message instead of the device.</h4>
             <details class="fold story"><summary><span>See how I fixed it</span><i class="pm" aria-hidden="true"></i></summary><div class="fold-in"><dl>
@@ -1208,7 +1210,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
               <dt>Fix</dt><dd>All three rules now take the ID from the certificate-bound topic. The payload ID is only compared and flagged.</dd>
             </dl></div></details>
           </article>
-          <article class="inc" data-reveal>
+          <article class="inc" data-if="telemetry" data-reveal>
             <div class="top"><span>Telemetry · operations</span><span class="sev">Stuck tear-down</span></div>
             <h4>The tear-down stopped half-way and left a bill running.</h4>
             <details class="fold story"><summary><span>See how I fixed it</span><i class="pm" aria-hidden="true"></i></summary><div class="fold-in"><dl>
@@ -1217,7 +1219,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
               <dt>Fix</dt><dd>One script that asks AWS what exists, deletes in the right order, retries known failures and checks 18 resource types until <code>ALL CLEAN</code>.</dd>
             </dl></div></details>
           </article>
-          <article class="inc" data-reveal>
+          <article class="inc" data-if="lakehouse" data-reveal>
             <div class="top"><span>Lakehouse · ordering</span><span class="sev">Connection timeout</span></div>
             <h4>dbt couldn't reach a warehouse that looked healthy.</h4>
             <details class="fold story"><summary><span>See how I fixed it</span><i class="pm" aria-hidden="true"></i></summary><div class="fold-in"><dl>
@@ -1226,7 +1228,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
               <dt>Fix</dt><dd>First a script that opened the workgroup to one IP for dbt. Since December, dbt runs inside the VPC and the warehouse stays private.</dd>
             </dl></div></details>
           </article>
-          <article class="inc" data-reveal>
+          <article class="inc" data-if="specflow" data-reveal>
             <div class="top"><span>SpecFlow · AI planner</span><span class="sev">Plan rejected</span></div>
             <h4>Every AI plan arrived with its parameters missing.</h4>
             <details class="fold story"><summary><span>See how I fixed it</span><i class="pm" aria-hidden="true"></i></summary><div class="fold-in"><dl>
@@ -1235,7 +1237,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
               <dt>Fix</dt><dd>Parameters now travel as a JSON string for OpenAI-compatible models. The validator caught it every time, so only the rules plan ever ran.</dd>
             </dl></div></details>
           </article>
-          <article class="inc" data-reveal>
+          <article class="inc" data-if="specflow" data-reveal>
             <div class="top"><span>SpecFlow · ingestion</span><span class="sev">Load failed</span></div>
             <h4>Real Kaggle files broke CSV auto-detection.</h4>
             <details class="fold story"><summary><span>See how I fixed it</span><i class="pm" aria-hidden="true"></i></summary><div class="fold-in"><dl>
@@ -1244,7 +1246,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
               <dt>Fix</dt><dd>A fallback ladder: auto-detect, then explicit quote rules, Latin-1, then tolerant parsing, with bad rows counted as malformed. All 78,301 rows loaded.</dd>
             </dl></div></details>
           </article>
-          <article class="inc" data-reveal>
+          <article class="inc" data-if="specflow" data-reveal>
             <div class="top"><span>SpecFlow · Spark</span><span class="sev">CI red</span></div>
             <h4>Spark lost the quotes around a T in a date format.</h4>
             <details class="fold story"><summary><span>See how I fixed it</span><i class="pm" aria-hidden="true"></i></summary><div class="fold-in"><dl>
@@ -1253,7 +1255,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
               <dt>Fix</dt><dd>Backslash escaping for Spark, a parser policy that sends bad dates to quarantine instead of throwing, and tests that fail on the old output.</dd>
             </dl></div></details>
           </article>
-          <article class="inc" data-reveal>
+          <article class="inc" data-if="specflow" data-reveal>
             <div class="top"><span>SpecFlow · streaming</span><span class="sev">Test failed</span></div>
             <h4>The crash test crashed. The pipeline didn't.</h4>
             <details class="fold story"><summary><span>See how I fixed it</span><i class="pm" aria-hidden="true"></i></summary><div class="fold-in"><dl>
@@ -1266,19 +1268,19 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
       </div>
 
       <!-- Earlier builds -->
-      <div class="earlier">
-        <details class="fold big"><summary><b>Earlier builds</b><span>Three local projects: batch, streaming and a SQL warehouse</span><i class="pm" aria-hidden="true"></i></summary><div class="fold-in">        <div class="mini-grid">
-          <a class="mini" href="https://github.com/Arjun-M-101/Youtube_DE_Project" target="_blank" rel="noopener" data-reveal>
+      <div class="earlier" data-if="local">
+        <details class="fold big"><summary><b>Earlier builds</b><span><x-if c="youtube&stock&retail">Three local projects: batch, streaming and a SQL warehouse</x-if><template data-if="youtube&stock&!retail">Two local projects: batch and streaming</template><template data-if="youtube&retail&!stock">Two local projects: a batch pipeline and a SQL warehouse</template><template data-if="stock&retail&!youtube">Two local projects: a streaming pipeline and a SQL warehouse</template><template data-if="youtube&!stock&!retail">A local batch pipeline</template><template data-if="stock&!youtube&!retail">A local streaming pipeline</template><template data-if="retail&!youtube&!stock">A local SQL warehouse</template></span><i class="pm" aria-hidden="true"></i></summary><div class="fold-in">        <div class="mini-grid">
+          <a class="mini" data-if="youtube" href="https://github.com/Arjun-M-101/Youtube_DE_Project" target="_blank" rel="noopener" data-reveal>
             <span class="k">Local batch</span><h4>YouTube data pipeline</h4>
-            <p>The local version of the lakehouse: Airflow 3 orchestration, Spark transforms, Postgres serving layer and a Streamlit dashboard.</p>
+            <p><x-if c="lakehouse">The local version of the lakehouse</x-if><template data-if="!lakehouse">A batch pipeline that runs on one machine</template>: Airflow 3 orchestration, Spark transforms, Postgres serving layer and a Streamlit dashboard.</p>
             <span class="go">View code ↗</span>
           </a>
-          <a class="mini" href="https://github.com/Arjun-M-101/Stock_Pulse" target="_blank" rel="noopener" data-reveal>
+          <a class="mini" data-if="stock" href="https://github.com/Arjun-M-101/Stock_Pulse" target="_blank" rel="noopener" data-reveal>
             <span class="k">Streaming</span><h4>StockPulse</h4>
             <p>Kafka producer into Spark Structured Streaming with schema enforcement and checkpointing, writing to Parquet and Postgres.</p>
             <span class="go">View code ↗</span>
           </a>
-          <a class="mini" href="https://github.com/Arjun-M-101/Retail-Sales-SQL-Data-Warehouse" target="_blank" rel="noopener" data-reveal>
+          <a class="mini" data-if="retail" href="https://github.com/Arjun-M-101/Retail-Sales-SQL-Data-Warehouse" target="_blank" rel="noopener" data-reveal>
             <span class="k">SQL warehouse</span><h4>Retail sales warehouse</h4>
             <p>CRM and ERP sources modelled into a star schema in pure SQL, with surrogate keys and data quality checks.</p>
             <span class="go">View code ↗</span>
@@ -1290,11 +1292,11 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
   </section>
 
   <!-- LAB: SpecFlow -->
-  <section class="band lab" id="lab" data-hud="gold/lab/specflow/" data-gl="0.35" data-x="1">
+  <section class="band lab" id="lab" data-if="specflow" data-project="specflow" data-tests="124" data-hud="gold/lab/specflow/" data-gl="0.35" data-x="1">
     <div class="wrap">
       <div class="lab-head">
         <div>
-          <p class="eyebrow">Latest builds · 01 SpecFlow</p>
+          <p class="eyebrow"><x-if c="settle">Latest builds · 01 SpecFlow</x-if><template data-if="!settle">Latest build · SpecFlow</template></p>
           <span class="status-pill">v1.3 · live demo open to everyone · checked on AWS</span>
           <h2 data-decode style="margin-top:22px">One spec. Batch, streaming or hybrid.</h2>
           <p class="lead" data-reveal><strong>SpecFlow</strong> is an AI-assisted, human-approved pipeline builder that I designed and built. Drop a file: it profiles every field, proposes the cleaning steps and asks where a wrong guess would be costly. You approve the plan, and a tested engine runs it.</p>
@@ -1321,7 +1323,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
         <div><div class="n">22</div><div class="l">operations, compiled to DuckDB, Athena and Spark SQL</div></div>
         <div><div class="n">29/29</div><div class="l">live checks passed on AWS: Athena, Glue Spark and Kinesis give the same counts as the laptop</div></div>
       </div>
-      <details class="fold big"><summary><b>Play with the mini demo</b><span>Toggle fields and steps, right here on the page</span><i class="pm" aria-hidden="true"></i></summary><div class="fold-in"><div class="app" data-reveal aria-label="SpecFlow interactive replica">
+      <details class="fold big" data-if="sfdemo"><summary><b>Play with the mini demo</b><span>Toggle fields and steps, right here on the page</span><i class="pm" aria-hidden="true"></i></summary><div class="fold-in"><div class="app" data-reveal aria-label="SpecFlow interactive replica">
         <div class="app-bar">
           <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
           <span class="name">SpecFlow <em>· in-browser replica</em></span>
@@ -1342,7 +1344,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
             <ul class="sugs" id="sfSugs"></ul>
             <div class="ask" id="sfAsk">
               <p><b>The AI asks</b>How should <span class="mono">engagement_ratio</span> be defined? It won't guess a business rule.</p>
-              <label><input type="radio" name="sfMetric" id="sfM1" value="lc" checked><span>(likes + comment_count) / views<small>The definition in my YouTube lakehouse</small></span></label>
+              <label><input type="radio" name="sfMetric" id="sfM1" value="lc" checked><span>(likes + comment_count) / views<small><x-if c="lakehouse">The definition in my YouTube lakehouse</x-if><template data-if="!lakehouse">The usual definition</template></small></span></label>
               <label><input type="radio" name="sfMetric" id="sfM2" value="l"><span>likes / views<small>Likes only</small></span></label>
               <label><input type="radio" name="sfMetric" id="sfM3" value="w"><span>(likes + 2 × comment_count) / views<small>Weights comments higher</small></span></label>
             </div>
@@ -1430,11 +1432,11 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
 
 
   <!-- LAB: Settle -->
-  <section class="band lab st-lab" id="settle" data-hud="gold/lab/settle/" data-gl="0.35" data-x="1">
+  <section class="band lab st-lab" id="settle" data-if="settle" data-project="settle" data-tests="116" data-hud="gold/lab/settle/" data-gl="0.35" data-x="1">
     <div class="wrap">
       <div class="lab-head">
         <div>
-          <p class="eyebrow">Latest builds · 02 Settle</p>
+          <p class="eyebrow"><x-if c="specflow">Latest builds · 02 Settle</x-if><template data-if="!specflow">Latest build · Settle</template></p>
           <span class="status-pill">v2.0 · live on Google Cloud + Firebase · Play Store next</span>
           <h2 data-decode style="margin-top:22px">A life plan that learns from live data.</h2>
           <p class="lead" data-reveal><strong>Settle</strong> is a life planner for India that I designed and built from scratch. It plays out 2,000 possible lifetimes with live market and inflation data, and explains what moved your plan.</p>
@@ -1460,7 +1462,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
         <div><div class="n">116</div><div class="l">automated tests: 85 for the app, 31 for the data platform</div></div>
         <div><div class="n">60s</div><div class="l">from an NSE price to the app, every minute the market is open</div></div>
       </div>
-      <details class="fold big"><summary><b>Play with the mini demo</b><span>Move a slider, switch the market, see what changes</span><i class="pm" aria-hidden="true"></i></summary><div class="fold-in"><div class="app st-app" data-reveal aria-label="Settle interactive replica">
+      <details class="fold big" data-if="stdemo"><summary><b>Play with the mini demo</b><span>Move a slider, switch the market, see what changes</span><i class="pm" aria-hidden="true"></i></summary><div class="fold-in"><div class="app st-app" data-reveal aria-label="Settle interactive replica">
         <div class="app-bar">
           <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
           <span class="name">Settle <em>· in-browser replica</em></span>
@@ -1499,7 +1501,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
         </div>
         <div class="app-foot"><span>A lightweight replica of the Forecast and Data &amp; AI screens: move a slider, switch the market regime, turn the models off, and watch both runs and the comparison react. Prices here are simulated.</span><span>The real app's screens are under &ldquo;Read more&rdquo;.</span></div>
       </div><button class="foldback" type="button">Fold it back <span aria-hidden="true">↑</span></button></div></details>
-      <details class="fold big"><summary><b>Read more about Settle</b><span>Features, tests, four incidents, 13 phases</span><em class="ph" aria-hidden="true"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="n"></i></em><i class="pm" aria-hidden="true"></i></summary><div class="fold-in"><p class="sub full" data-reveal><strong>Settle</strong> is a finished, end-to-end product that I designed and built from scratch: a life-settlement planner for India, live at <a href="https://settle-app.web.app/" target="_blank" rel="noopener">settle-app.web.app</a>. You enter your income, spending, savings, PF, NPS, property and goals. It simulates 2,000 possible lifetimes, with recessions, inflation, job loss, hospital bills and tax, and tells you in plain words how likely you are to get settled and exactly what to do next. Behind it runs a data platform I built on Google Cloud: nightly batch and minute-by-minute streaming into BigQuery, dbt tests, and forecasting models that must beat a simple baseline on data they never saw before the app is allowed to use them.</p><ul class="feat" data-reveal>
+      <details class="fold big"><summary><b>Read more about Settle</b><span>Features, tests, <x-if c="log">four incidents, </x-if>13 phases</span><em class="ph" aria-hidden="true"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="n"></i></em><i class="pm" aria-hidden="true"></i></summary><div class="fold-in"><p class="sub full" data-reveal><strong>Settle</strong> is a finished, end-to-end product that I designed and built from scratch: a life-settlement planner for India, live at <a href="https://settle-app.web.app/" target="_blank" rel="noopener">settle-app.web.app</a>. You enter your income, spending, savings, PF, NPS, property and goals. It simulates 2,000 possible lifetimes, with recessions, inflation, job loss, hospital bills and tax, and tells you in plain words how likely you are to get settled and exactly what to do next. Behind it runs a data platform I built on Google Cloud: nightly batch and minute-by-minute streaming into BigQuery, dbt tests, and forecasting models that must beat a simple baseline on data they never saw before the app is allowed to use them.</p><ul class="feat" data-reveal>
         <li><span><b>A forecast, not a formula.</b> A Monte Carlo engine plays out 2,000 lifetimes month by month: market crashes, inflation, job loss, hospital bills, the new and old tax regimes, EPF, PPF, NPS, property and loans. It shows odds and ranges, never one confident number.</span></li>
         <li><span><b>A medallion data platform on GCP.</b> A 13-task Cloud Run job runs every night at 02:30 IST: idempotent ingest of Nifty, gold, the rupee and official MoSPI inflation into BigQuery Bronze, data contracts that quarantine bad rows, then dbt into Silver and Gold with tests and freshness checks.</span></li>
         <li><span><b>Real streaming, not polling.</b> Every minute in market hours, Cloud Scheduler triggers a poll that publishes ticks to Pub/Sub. One subscription lands them in BigQuery; another pushes them to Cloud Run, which merges a rolling window into Firestore. The app listens and updates in seconds. Poison messages go to a dead-letter queue I can replay.</span></li>
@@ -1570,7 +1572,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
         </div>
       </div>
 
-      <div class="st-inc">
+      <div class="st-inc" data-if="log">
         <h3 class="st-inc-h" data-reveal>What broke on the way, and how I fixed it.</h3>
         <div class="inc-grid" data-reveal>
           <article class="inc">
@@ -1634,15 +1636,14 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
   </section>
 
   <!-- STACK -->
-  <section class="band" id="stack" data-hud="gold/skills/" data-gl="0.4" data-x="1">
+  <section class="band" id="stack" data-if="stack" data-hud="gold/skills/" data-gl="0.4" data-x="1">
     <div class="wrap">
       <p class="eyebrow">Stack</p>
       <h2 data-decode>The toolbox.</h2>
     </div>
     <div class="marquee" aria-hidden="true">
       <div class="track">
-        <span>PySpark</span><span>AWS Glue</span><span>Terraform</span><span>Kafka</span><span>Step Functions</span><span>Redshift</span><span>dbt</span><span>Iceberg</span><span>IoT Core</span><span>Athena</span><span>DuckDB</span><span>OpenLineage</span><span>Airflow</span><span>BigQuery</span><span>Pub/Sub</span><span>Cloud Run</span><span>Db2</span>
-        <span>PySpark</span><span>AWS Glue</span><span>Terraform</span><span>Kafka</span><span>Step Functions</span><span>Redshift</span><span>dbt</span><span>Iceberg</span><span>IoT Core</span><span>Athena</span><span>DuckDB</span><span>OpenLineage</span><span>Airflow</span><span>BigQuery</span><span>Pub/Sub</span><span>Cloud Run</span><span>Db2</span>
+        <span data-tool="lakehouse|specflow|youtube|stock">PySpark</span><span data-tool="telemetry|lakehouse|specflow">AWS Glue</span><span data-tool="lakehouse|specflow">Terraform</span><span data-tool="specflow|stock">Kafka</span><span data-tool="lakehouse|specflow">Step Functions</span><span data-tool="lakehouse">Redshift</span><span data-tool="lakehouse|settle">dbt</span><span data-tool="lakehouse|specflow">Iceberg</span><span data-tool="telemetry">IoT Core</span><span data-tool="telemetry|lakehouse|specflow">Athena</span><span data-tool="specflow">DuckDB</span><span data-tool="specflow">OpenLineage</span><span data-tool="youtube">Airflow</span><span data-tool="settle">BigQuery</span><span data-tool="settle">Pub/Sub</span><span data-tool="settle">Cloud Run</span><span>Db2</span>
       </div>
     </div>
     <div class="wrap">
@@ -1651,43 +1652,44 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
         <div class="tbl">
           <table class="core">
             <tbody>
-              <tr><td>languages</td><td>SQL, Python, PySpark</td></tr>
-              <tr><td>aws</td><td>S3, Glue, Athena, Lambda, Step Functions, Redshift Serverless, Kinesis, DynamoDB, IoT Core</td></tr>
-              <tr><td>lakehouse</td><td>Apache Iceberg, Parquet, dbt, DuckDB, data quality gates</td></tr>
-              <tr><td>streaming</td><td>Apache Kafka, Spark Structured Streaming, Kinesis</td></tr>
-              <tr><td>delivery</td><td>Terraform, CloudFormation, GitHub Actions, pytest</td></tr>
+              <tr><td>languages</td><td data-list=","><span>SQL</span><span>Python</span><span data-tool="lakehouse|specflow|youtube|stock">PySpark</span></td></tr>
+              <tr><td>aws</td><td data-list=","><span>S3</span><span data-tool="telemetry|lakehouse|specflow">Glue</span><span data-tool="telemetry|lakehouse|specflow">Athena</span><span data-tool="telemetry|lakehouse">Lambda</span><span data-tool="lakehouse|specflow">Step Functions</span><span data-tool="lakehouse">Redshift Serverless</span><span data-tool="telemetry|specflow">Kinesis</span><span data-tool="telemetry">DynamoDB</span><span data-tool="telemetry">IoT Core</span></td></tr>
+              <tr><td><x-if c="lakehouse">lakehouse</x-if><template data-if="!lakehouse">data_formats</template></td><td data-list=","><span data-tool="lakehouse|specflow">Apache Iceberg</span><span data-tool="telemetry|lakehouse|specflow|stock">Parquet</span><span data-tool="lakehouse|settle">dbt</span><span data-tool="specflow">DuckDB</span><span data-tool="lakehouse|specflow|settle">data quality gates</span></td></tr>
+              <tr><td>streaming</td><td data-list=","><span data-tool="specflow|stock">Apache Kafka</span><span data-tool="specflow|stock">Spark Structured Streaming</span><span data-tool="telemetry|specflow">Kinesis</span></td></tr>
+              <tr><td>delivery</td><td data-list=","><span data-tool="lakehouse|specflow">Terraform</span><span data-tool="telemetry">CloudFormation</span><span data-tool="telemetry|lakehouse|specflow">GitHub Actions</span><span data-tool="telemetry|lakehouse|specflow|settle">pytest</span></td></tr>
+              <template data-if="settle&!aws&!specflow"><tr><td>gcp</td><td>BigQuery, Pub/Sub, Cloud Run, Firestore, Firebase</td></tr></template>
               <tr><td>day_job</td><td>Db2 z/OS, JCL, mainframe-to-AWS migration</td></tr>
             </tbody>
           </table>
         </div>
       </div>
-      <details class="fold big"><summary><b>The full toolbox</b><span>15 groups, and where I used each</span><i class="pm" aria-hidden="true"></i></summary><div class="fold-in"><div class="describe" data-reveal>
+      <details class="fold big"><summary><b>The full toolbox</b><span id="stackGroups">15 groups, and where I used each</span><i class="pm" aria-hidden="true"></i></summary><div class="fold-in"><div class="describe" data-reveal>
         <div class="bar"><i></i><i></i><i></i><span class="q"><b>DESCRIBE</b> arjun_m.skills;</span></div>
-        <div class="tbl">
+        <div class="tbl" id="stackFull">
           <table>
             <thead><tr><th>column_name</th><th>tools</th><th>used_in</th></tr></thead>
             <tbody>
               <tr><td>languages</td><td>SQL (CTEs, window functions), Python</td><td>everywhere</td></tr>
-              <tr><td>processing</td><td>PySpark, Spark SQL, Structured Streaming, DuckDB, Pandas</td><td>lakehouse, specflow, settle</td></tr>
-              <tr><td>ai_tooling</td><td>LLM tool use (Gemini, Bedrock), Pydantic, sqlglot, FastAPI</td><td>specflow, telemetry, settle</td></tr>
-              <tr><td>gcp_platform</td><td>BigQuery, Pub/Sub, Cloud Run (jobs and services), Cloud Scheduler, Cloud Build, Artifact Registry, GCS, Firestore, Firebase Hosting</td><td>settle</td></tr>
-              <tr><td>ml_forecasting</td><td>Walk-forward validation, GARCH, HAR, hidden Markov models, gradient boosting, conformal quantiles, PyTorch LSTM, Monte Carlo, Kalman filter</td><td>settle</td></tr>
-              <tr><td>orchestration</td><td>AWS Step Functions, EventBridge, Apache Airflow</td><td>lakehouse, specflow, local</td></tr>
-              <tr><td>streaming_iot</td><td>Apache Kafka, Spark Structured Streaming, Amazon Kinesis Data Streams, AWS IoT Core (MQTT), Amazon Data Firehose</td><td>telemetry, specflow</td></tr>
-              <tr><td>storage</td><td>Amazon S3, Apache Iceberg, Parquet, DynamoDB</td><td>both AWS builds</td></tr>
-              <tr><td>warehouse_query</td><td>Redshift Serverless, Athena, BigQuery, Glue Data Catalog, dbt</td><td>lakehouse, telemetry, settle</td></tr>
-              <tr><td>iac_ci</td><td>Terraform, CloudFormation, GitHub Actions, pytest, cfn-lint</td><td>both AWS builds</td></tr>
-              <tr><td>observability</td><td>CloudWatch dashboards, alarms and custom metrics, SNS, SQS and Pub/Sub dead-letter queues, Cloud Logging alerts, load and resilience tests</td><td>telemetry, lakehouse, settle</td></tr>
-              <tr><td>governance</td><td>Column lineage, OpenLineage, Glue Data Catalog, Lake Formation LF-tags, data contracts and quarantine</td><td>specflow, settle</td></tr>
-              <tr><td>databases</td><td>Db2 z/OS, Db2 LUW, PostgreSQL</td><td>kyndryl, projects</td></tr>
+              <tr><td>processing</td><td data-list=","><span data-tool="lakehouse|specflow|youtube|stock">PySpark</span><span data-tool="lakehouse|specflow|youtube">Spark SQL</span><span data-tool="specflow|stock">Structured Streaming</span><span data-tool="specflow">DuckDB</span><span data-tool="lakehouse|specflow|settle|youtube">Pandas</span></td><td data-list="," data-empty="own projects"><span data-if="lakehouse">lakehouse</span><span data-if="specflow">specflow</span><span data-if="settle">settle</span><template data-if="!lakehouse&!specflow&youtube|!lakehouse&!specflow&stock"><span>local</span></template></td></tr>
+              <tr><td>ai_tooling</td><td data-list=","><span data-tool="specflow">LLM tool use (Gemini, Bedrock)</span><span data-tool="!specflow&telemetry|!specflow&settle">Gemini</span><span data-tool="specflow">Pydantic</span><span data-tool="specflow">sqlglot</span><span data-tool="specflow">FastAPI</span></td><td data-list="," data-empty="own projects"><span data-if="specflow">specflow</span><span data-if="telemetry">telemetry</span><span data-if="settle">settle</span></td></tr>
+              <tr data-tool="settle"><td>gcp_platform</td><td>BigQuery, Pub/Sub, Cloud Run (jobs and services), Cloud Scheduler, Cloud Build, Artifact Registry, GCS, Firestore, Firebase Hosting</td><td data-list="," data-empty="own projects"><span data-if="settle">settle</span></td></tr>
+              <tr data-tool="settle"><td>ml_forecasting</td><td>Walk-forward validation, GARCH, HAR, hidden Markov models, gradient boosting, conformal quantiles, PyTorch LSTM, Monte Carlo, Kalman filter</td><td data-list="," data-empty="own projects"><span data-if="settle">settle</span></td></tr>
+              <tr><td>orchestration</td><td data-list=","><span data-tool="lakehouse|specflow">AWS Step Functions</span><span data-tool="lakehouse">EventBridge</span><span data-tool="youtube">Apache Airflow</span></td><td data-list="," data-empty="own projects"><span data-if="lakehouse">lakehouse</span><span data-if="specflow">specflow</span><span data-if="youtube">local</span></td></tr>
+              <tr><td><x-if c="telemetry">streaming_iot</x-if><template data-if="!telemetry">streaming</template></td><td data-list=","><span data-tool="specflow|stock">Apache Kafka</span><span data-tool="specflow|stock">Spark Structured Streaming</span><span data-tool="telemetry|specflow">Amazon Kinesis Data Streams</span><span data-tool="telemetry">AWS IoT Core (MQTT)</span><span data-tool="telemetry">Amazon Data Firehose</span></td><td data-list="," data-empty="own projects"><span data-if="telemetry">telemetry</span><span data-if="specflow">specflow</span><template data-if="stock&!specflow"><span>local</span></template></td></tr>
+              <tr><td>storage</td><td data-list=","><span data-tool="telemetry|lakehouse|specflow">Amazon S3</span><span data-tool="lakehouse|specflow">Apache Iceberg</span><span data-tool="telemetry|lakehouse|specflow|stock">Parquet</span><span data-tool="telemetry">DynamoDB</span></td><td data-list="," data-empty="own projects"><span data-if="both">both AWS builds</span><template data-if="telemetry&!lakehouse"><span>telemetry</span></template><template data-if="lakehouse&!telemetry"><span>lakehouse</span></template><template data-if="specflow&!both"><span>specflow</span></template><template data-if="stock&!aws&!specflow"><span>local</span></template></td></tr>
+              <tr><td>warehouse_query</td><td data-list=","><span data-tool="lakehouse">Redshift Serverless</span><span data-tool="telemetry|lakehouse|specflow">Athena</span><span data-tool="settle">BigQuery</span><span data-tool="telemetry|lakehouse|specflow">Glue Data Catalog</span><span data-tool="lakehouse|settle">dbt</span></td><td data-list="," data-empty="own projects"><span data-if="lakehouse">lakehouse</span><span data-if="telemetry">telemetry</span><span data-if="settle">settle</span><template data-if="specflow&!both"><span>specflow</span></template></td></tr>
+              <tr><td>iac_ci</td><td data-list=","><span data-tool="lakehouse|specflow">Terraform</span><span data-tool="telemetry">CloudFormation</span><span data-tool="telemetry|lakehouse|specflow">GitHub Actions</span><span data-tool="telemetry|lakehouse|specflow|settle">pytest</span><span data-tool="telemetry">cfn-lint</span></td><td data-list="," data-empty="own projects"><span data-if="both">both AWS builds</span><template data-if="telemetry&!lakehouse"><span>telemetry</span></template><template data-if="lakehouse&!telemetry"><span>lakehouse</span></template><template data-if="specflow&!both"><span>specflow</span></template><template data-if="settle&!both"><span>settle</span></template></td></tr>
+              <tr><td>observability</td><td data-list=","><span data-tool="telemetry|lakehouse|specflow">CloudWatch dashboards, alarms and custom metrics</span><span data-tool="telemetry">SNS</span><span data-tool="telemetry&settle">SQS and Pub/Sub dead-letter queues</span><span data-tool="telemetry&!settle">SQS dead-letter queues</span><span data-tool="settle&!telemetry">Pub/Sub dead-letter queues</span><span data-tool="settle">Cloud Logging alerts</span><span data-tool="telemetry">load and resilience tests</span></td><td data-list="," data-empty="own projects"><span data-if="telemetry">telemetry</span><span data-if="lakehouse">lakehouse</span><span data-if="settle">settle</span><template data-if="specflow&!both"><span>specflow</span></template></td></tr>
+              <tr><td>governance</td><td data-list=","><span data-tool="specflow">Column lineage</span><span data-tool="specflow">OpenLineage</span><span data-tool="specflow">Glue Data Catalog</span><span data-tool="specflow">Lake Formation LF-tags</span><span data-tool="specflow|settle|lakehouse">data contracts and quarantine</span></td><td data-list="," data-empty="own projects"><span data-if="specflow">specflow</span><span data-if="settle">settle</span><template data-if="lakehouse&!specflow"><span>lakehouse</span></template></td></tr>
+              <tr><td>databases</td><td data-list=","><span>Db2 z/OS</span><span>Db2 LUW</span><span data-tool="youtube|stock">PostgreSQL</span></td><td data-list="," data-empty="own projects"><span>kyndryl</span><span data-if="youtube|stock">projects</span></td></tr>
               <tr><td>mainframe</td><td>JCL, Db2 UNLOAD, BPXBATCH, z/OS Unix to S3</td><td>kyndryl</td></tr>
               <tr><td>ways_of_working</td><td>Git, Linux, Jira, ITIL, ITGC and SOX audit evidence</td><td>kyndryl</td></tr>
             </tbody>
           </table>
         </div>
-        <div class="foot">15 rows returned</div>
+        <div class="foot" id="stackRows">15 rows returned</div>
       </div><button class="foldback" type="button">Fold it back <span aria-hidden="true">↑</span></button></div></details>
-      <div class="creds" data-reveal>
+      <div class="creds" data-if="creds" data-reveal>
         <div class="cred"><span class="k">Certification</span><b>AWS Certified Cloud Practitioner</b><span>CLF-C02 · 2025</span></div>
         <div class="cred"><span class="k">Award</span><b>Kyndryl Eminence Award</b><span>Data governance and system availability</span></div>
         <div class="cred"><span class="k">Course</span><b>Python for Everybody</b><span>Specialization · 2020</span></div>
@@ -1697,26 +1699,26 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
   </section>
 
   <!-- VISION -->
-  <section class="band" id="vision" data-hud="gold/next/" data-gl="0.8" data-x="0">
+  <section class="band" id="vision" data-if="vision" data-hud="gold/next/" data-gl="0.8" data-x="0">
     <div class="wrap">
       <p class="eyebrow">Vision</p>
       <h2 data-decode>Where this is going.</h2>
-      <p class="lead" style="margin-top:30px" data-reveal>I want to spend my working days building data systems: batch and streaming pipelines on AWS that are tested, documented, cheap to run and easy to rebuild. The migration work taught me the source side. The projects taught me the target side. The next step is doing both full time.</p>
+      <p class="lead" style="margin-top:30px" data-reveal>I want to spend my working days building data systems: batch and streaming pipelines on AWS that are tested, documented, cheap to run and easy to rebuild. The migration work taught me the source side. <x-if c="any">The projects taught me the target side. The next step is doing both full time.</x-if><template data-if="!any">The next step is the target side, full time.</template></p>
       <div class="horizon" data-reveal>
         <div><span class="k metal-b">Now</span><h3>A full-time data engineering role</h3><p>Building and running production pipelines on AWS with a team that cares how its data is checked.</p></div>
         <div><span class="k metal-s">Next</span><h3>AWS Certified Data Engineer – Associate</h3><p>And deeper work on streaming, open table formats and data quality at scale.</p></div>
-        <div><span class="k metal-g">Later</span><h3>Data platforms, end to end</h3><p>Designing platforms from ingestion to dashboards, growing SpecFlow with real feedback, and writing in public about data engineering and how AI is changing the work.</p></div>
+        <div><span class="k metal-g">Later</span><h3>Data platforms, end to end</h3><p>Designing platforms from ingestion to dashboards<x-if c="specflow">,</x-if> <x-if c="specflow">growing SpecFlow with real feedback, </x-if>and writing in public about data engineering and how AI is changing the work.</p></div>
       </div>
-      <details class="fold big"><summary><b>On my desk now</b><span>What I am working on, and four rules I build by</span><i class="pm" aria-hidden="true"></i></summary><div class="fold-in"><div class="board" data-reveal>
-        <div class="tile"><span class="k">Writing</span><b>Implementation guides for both AWS projects</b><p>Preparing them for publication on Kyndryl's internal knowledge platform.</p></div>
-        <div class="tile"><span class="k">Reading next</span><b>Serverless ETL and Analytics with AWS Glue</b><p>A deeper look at the engine behind my lakehouse.</p></div>
-        <div class="tile"><span class="k">Just shipped</span><b>SpecFlow, open to everyone</b><p>The real app is <a href="https://specflow-live.onrender.com/" target="_blank" rel="noopener">live as a free demo</a>, and the same spec passes every check on AWS.</p></div>
+      <details class="fold big" id="desk" data-if="desk"><summary><b>On my desk now</b><span>What I am working on, and <x-n id="ruleCount">four</x-n> rules I build by</span><i class="pm" aria-hidden="true"></i></summary><div class="fold-in"><div class="board" data-reveal>
+        <div class="tile" data-if="aws"><span class="k">Writing</span><b><x-if c="both">Implementation guides for both AWS projects</x-if><template data-if="telemetry&!lakehouse">Implementation guide for the connected-car project</template><template data-if="lakehouse&!telemetry">Implementation guide for the batch lakehouse</template></b><p>Preparing <x-if c="both">them</x-if><template data-if="one">it</template> for publication on Kyndryl's internal knowledge platform.</p></div>
+        <div class="tile"><span class="k">Reading next</span><b>Serverless ETL and Analytics with AWS Glue</b><p><x-if c="lakehouse">A deeper look at the engine behind my lakehouse.</x-if><template data-if="!lakehouse">A deeper look at how Glue jobs work.</template></p></div>
+        <div class="tile" data-if="specflow"><span class="k">Just shipped</span><b>SpecFlow, open to everyone</b><p>The real app is <a href="https://specflow-live.onrender.com/" target="_blank" rel="noopener">live as a free demo</a>, and the same spec passes every check on AWS.</p></div>
         <div class="tile"><span class="k">Open to</span><b>Collaborators and conversations</b><p>Data engineering, data quality and AI tooling for data teams.</p></div>
       </div><ol class="rules" data-reveal>
         <li><span class="r">Land the raw data before you change it.</span><span class="w">raw/ and Bronze are never edited</span></li>
         <li><span class="r">Quarantine with a reason. Never drop silently.</span><span class="w">every rejected row has a reason code</span></li>
-        <li><span class="r">Let the model choose. Never let it write the SQL.</span><span class="w">7 fixed, read-only queries</span></li>
-        <li><span class="r">If it isn't torn down, it's costing money.</span><span class="w">one command to create, one to delete</span></li>
+        <li data-if="telemetry|specflow"><span class="r">Let the model choose. Never let it write the SQL.</span><span class="w"><x-if c="telemetry">7 fixed, read-only queries</x-if><template data-if="!telemetry">it returns a plan that is checked before it runs</template></span></li>
+        <li data-if="aws|specflow"><span class="r">If it isn't torn down, it's costing money.</span><span class="w">one command to create, one to delete</span></li>
       </ol><button class="foldback" type="button">Fold it back <span aria-hidden="true">↑</span></button></div></details>
     </div>
   </section>
@@ -1754,7 +1756,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
 </div>
 
 <script>
-(function () {
+(window.SITE ? SITE.start : function (f) { f(); })(function () {
   'use strict';
   var root = document.documentElement;
   root.classList.add('js');
@@ -1767,7 +1769,9 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
     if (reduce || seen || !el) { root.classList.add('ready'); return; }
     el.hidden = false;
     var log = document.getElementById('bootLog'), bar = document.getElementById('bootBar');
-    var L = ['<b>&gt;</b> ingest    <i>arjun_m/portfolio</i>', '<b>&gt;</b> profile   9 sections · 4 projects · 410 tests',
+    var st = (window.SITE && SITE.stats) || { sections: 9, projects: 4, tests: 475 };
+    var facts = [st.sections + ' sections', st.projects && st.projects + (st.projects > 1 ? ' projects' : ' project'), st.tests && st.tests + ' tests'].filter(Boolean).join(' · ');
+    var L = ['<b>&gt;</b> ingest    <i>arjun_m/portfolio</i>', '<b>&gt;</b> profile   ' + facts,
              '<b>&gt;</b> validate  gate passed · validity <i>1.00</i>', '<b>&gt;</b> publish   <i>gold/</i>'];
     var i = 0;
     requestAnimationFrame(function () { bar.style.width = '100%'; });
@@ -2346,7 +2350,16 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
         kg.fillStyle = light ? '#b5b4b0' : '#2e343a'; kg.fillRect(166, 176, 180, 70);
       }
       // the terminal: real commands and results from the two AWS projects
-      var LINES = [['$', 'terraform apply'], ['g', 'Apply complete!'], ['$', 'aws s3 cp IN.csv s3://bronze/'], ['t', '37,352 rows received'], ['$', 'make status'], ['t', 'glue      SUCCEEDED'], ['t', 'redshift  SUCCEEDED'], ['t', 'dbt       29 tests PASS'], ['g', 'done in 2 min 35 s'], ['$', 'python load_test.py'], ['t', 'sent 6,000 of 6,000'], ['g', '0 errors, p95 4.1 s'], ['$', 'python resilience_test.py'], ['g', '11 of 11 checks passed']];
+      // only from projects that are switched on
+      var on = (window.SITE && SITE.on) || function () { return true; };
+      var LAKE = [['$', 'terraform apply'], ['g', 'Apply complete!'], ['$', 'aws s3 cp IN.csv s3://bronze/'], ['t', '37,352 rows received'], ['$', 'make status'], ['t', 'glue      SUCCEEDED'], ['t', 'redshift  SUCCEEDED'], ['t', 'dbt       29 tests PASS'], ['g', 'done in 2 min 35 s']],
+        CARS = [['$', 'python load_test.py'], ['t', 'sent 6,000 of 6,000'], ['g', '0 errors, p95 4.1 s'], ['$', 'python resilience_test.py'], ['g', '11 of 11 checks passed']],
+        SPEC = [['$', 'specflow run youtube_trending'], ['t', '78,301 rows in'], ['t', '4,944 quarantined'], ['g', '73,357 clean'], ['$', 'pytest -m spark'], ['g', '6 passed']],
+        PLAN = [['$', 'pytest platform/tests'], ['g', '31 passed'], ['$', 'npm test'], ['g', '85 passed'], ['$', 'dbt build'], ['t', 'bronze    silver    gold']],
+        IDLE = [['$', 'ls lake/'], ['t', 'bronze    silver    gold'], ['$', 'make status'], ['g', 'all checks passed']];
+      var LINES = [].concat(on('lakehouse') ? LAKE : [], on('telemetry') ? CARS : []), HOST = on('lakehouse') ? 'lakehouse' : on('telemetry') ? 'telemetry' : on('specflow') ? 'specflow' : on('settle') ? 'settle' : 'data';
+      if (!LINES.length) LINES = [].concat(on('specflow') ? SPEC : [], on('settle') ? PLAN : []);
+      if (!LINES.length) LINES = IDLE;
       var total = 0; LINES.forEach(function (l) { l[2] = total; total += l[0] === '$' ? l[1].length + 16 : 9; }); total += 90;
       var lastTick = -1;
       function term(t, still) {
@@ -2354,7 +2367,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
         var g = T.getContext('2d'), out = [];
         g.fillStyle = '#0a1014'; g.fillRect(0, 0, 768, 480); g.fillStyle = '#18222a'; g.fillRect(0, 0, 768, 44);
         ['#c97f4e', '#b9c4cc', '#e8b65f'].forEach(function (c, i) { g.fillStyle = c; g.beginPath(); g.arc(26 + i * 26, 22, 7.5, 0, 7); g.fill(); });
-        g.font = '500 21px "IBM Plex Mono", monospace'; g.fillStyle = '#93a2ad'; g.fillText('arjun@lakehouse: ~', 118, 29);
+        g.font = '500 21px "IBM Plex Mono", monospace'; g.fillStyle = '#93a2ad'; g.fillText('arjun@' + HOST + ': ~', 118, 29);
         LINES.forEach(function (l) { var d = tick - l[2]; if (d < 0) return; out.push([l[0], l[0] === '$' ? l[1].slice(0, d) : l[1], l[0] === '$' && d < l[1].length + 10]); });
         out = out.slice(-7); g.font = '600 36px "IBM Plex Mono", monospace';
         out.forEach(function (l, i) { var y = 98 + i * 56, x = 26; if (l[0] === '$') { g.fillStyle = '#ffc66b'; g.fillText('$', x, y); x += 42; g.fillStyle = '#f3efe6'; } else { g.fillStyle = l[0] === 'g' ? '#ffd289' : '#9fb0bc'; if (l[0] === 'g') { g.fillText('\u2713', x, y); x += 42; } }
@@ -3273,11 +3286,11 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
   }
   readScroll();
   requestAnimationFrame(loop);
-})();
+});
 </script>
 
 <script>
-(function () {
+(window.SITE ? SITE.start : function (f) { f(); })(function () {
   'use strict';
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, can = 'animate' in Element.prototype, OUT = 'cubic-bezier(.16,1,.3,1)', SOFT = 'cubic-bezier(.65,0,.2,1)';
   function tell(ms) { var s = performance.now(); (function f(t) { window.dispatchEvent(new Event('scroll')); if (t - s < ms) requestAnimationFrame(f); })(s); }   // keeps the 3D scene in step while the page grows or shrinks
@@ -3322,7 +3335,8 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
     var b = d.querySelector('.foldback'); if (b) b.addEventListener('click', function () { close(d, true); });
     var card = d.closest('.inc'); if (card) card.addEventListener('click', function (e) { if (e.target.closest('a,button,summary') || String(getSelection())) return; d.classList.contains('is-open') ? close(d) : open(d); });
   });
-})();
+});
+if (window.SITE) SITE.run();
 </script>
 </body>
 </html>
