@@ -12,7 +12,7 @@
 window.SITE_AUTHOR = true; window.SITE_PREVIEW = [];
 try { if (localStorage.getItem('am_theme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {}
 </script>
-<script src="../visibility.js?v=16"></script>
+<script src="../visibility.js?v=17"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -90,6 +90,8 @@ button, input { font: inherit; color: inherit; } :focus-visible { outline: 2px s
       <div id="pane-fx" role="tabpanel" aria-labelledby="tab-fx"><section class="fx" aria-labelledby="fxH"><h2 id="fxH">Background effects</h2><p class="muted small" style="min-height:0">Move the slider and watch the preview. Works in dark and light, on computer and phone.</p>
         <div class="fx-now"><b id="fxName">High</b><span class="chg" id="fxChg" hidden>not published</span></div><p class="muted small" id="fxText"></p>
         <input type="range" id="fx" min="0" max="6" step="1" value="3" aria-labelledby="fxH"><div class="fx-ends" id="fxEnds"></div>
+        <details class="style" id="hear"><summary><b>Sound</b> <span class="muted small" id="hearSum"></span></summary>
+          <p class="muted small" style="min-height:0">Visitors hear nothing until they press the speaker button. Press it in the preview to listen while you move these.</p><div id="hears"></div><div class="mix"><button class="btn" type="button" id="hearStd">Reset these</button></div></details>
         <details class="style" id="desk"><summary><b>Light and camera</b> <span class="muted small" id="deskSum"></span></summary>
           <p class="muted small" style="min-height:0" id="deskNote"></p><div id="desks"></div><div class="mix"><button class="btn" type="button" id="deskStd">Reset these</button></div></details>
         <details class="style" id="page"><summary><b>Text tiles and page</b> <span class="muted small" id="pageSum"></span></summary>
@@ -199,16 +201,19 @@ button, input { font: inherit; color: inherit; } :focus-visible { outline: 2px s
     ['sparks', 'Sparkles', [['none', 'None'], ['', 'Standard'], ['rich', 'Many']]],
     ['speed', 'Movement', [['calm', 'Calm'], ['', 'Standard'], ['lively', 'Lively']]]];
   var DESK = [['room', 'Room light', 100], ['warm', 'Light colour: cool to warm', 0], ['night', 'Night light', 100, 1], ['leds', 'Server lights', 100, 1], ['signals', 'Data signals and tables: brightness', 100, 1], ['pulse', 'Data signals: speed', 100, 1], ['screen', 'Laptop screen', 100, 1], ['glow', 'Glow', 100, 1], ['bright', 'Brightness', 100], ['contrast', 'Contrast', 100], ['colour', 'Colour strength', 100], ['blur', 'Background blur', 100], ['camera', 'Camera movement', 100, 1], ['glide', 'Camera speed while scrolling', 100, 1], ['grain', 'Film grain', 100, 1], ['veil', 'Shade behind the headline', 100, 1], ['pace', 'Extra scroll after each section, visuals only', 45, 1], ['people', 'Human movement', 100, 1], ['skinl', 'Skin tone, left hand: light to deep', 0, 1], ['skinr', 'Skin tone, right hand: light to deep', 0, 1], ['skino', 'Skin tone, office people: light to deep', 0, 1]];
+  var HEAR = [['vol', 'Volume of everything', 100], ['vroom', 'Server room', 100], ['vtype', 'Office and typing', 100], ['vtalk', 'Voices in the background', 100], ['vcar', 'Car', 100], ['vsig', 'Data signals and tones', 100], ['vhand', 'Cloth when the hands meet', 100], ['vlamp', 'Light switch', 100]], ALL = DESK.concat(HEAR);
   function rawTune(list) { var o = {}; var t = SITE.tuneOf(list); Object.keys(t).forEach(function (k) { o[k] = Math.round(t[k] * 100); }); return o; }
   function setTune(k, v) {
-    if (busy) return; var o = rawTune(draft); DESK.forEach(function (d) { if (k === null) delete o[d[0]]; else if (d[0] === k) { if (v === d[2]) delete o[k]; else o[k] = v; } }); draft = draft.filter(function (x) { return !/^tune:/.test(x); }); var ks = Object.keys(o); if (ks.length) draft.push('tune:' + ks.sort().map(function (q) { return q + '=' + o[q]; }).join(','));
+    if (busy) return; var o = rawTune(draft); ALL.forEach(function (d) { if (k === null ? DESK.indexOf(d) >= 0 : k === false && HEAR.indexOf(d) >= 0) delete o[d[0]]; else if (d[0] === k) { if (v === d[2]) delete o[k]; else o[k] = v; } }); draft = draft.filter(function (x) { return !/^tune:/.test(x); }); var ks = Object.keys(o); if (ks.length) draft.push('tune:' + ks.sort().map(function (q) { return q + '=' + o[q]; }).join(','));
     window.SITE_PREVIEW = draft.slice(); drawFx(); status(); try { $('pv').contentWindow.SITE.setFx(fxOf(draft), undefined, SITE.mixOf(draft)); } catch (e) { preview(); }
   }
   function drawDesk() {
-    var o = rawTune(draft), n = Object.keys(o).length, real = fxOf(draft) === 6, live2 = JSON.stringify(rawTune(live)); $('deskSum').textContent = (n ? n + ' moved' : 'Standard') + (JSON.stringify(o) !== live2 ? ', not published' : ''); $('deskNote').textContent = real ? 'Switch the preview between dark and light with its own button: the room light goes off and on.' : 'The faded ones belong to Realistic, where they are real lamps. The others work on every level.';
-    DESK.forEach(function (d) { var i = $('t-' + d[0]), v = o[d[0]] === undefined ? d[2] : o[d[0]], a = +i.min, b = +i.max; i.value = v; i.style.setProperty('--at', ((v - a) / (b - a) * 100) + '%'); $('o-' + d[0]).textContent = d[0] === 'warm' || /^skin/.test(d[0]) ? (v > 0 ? '+' : '') + v : v + '%'; i.parentNode.classList.toggle('na', !!d[3] && !real); });
+    var o = rawTune(draft), l2 = rawTune(live), real = fxOf(draft) === 6; $('deskNote').textContent = real ? 'Switch the preview between dark and light with its own button: the room light goes off and on.' : 'The faded ones belong to Realistic, where they are real lamps. The others work on every level.';
+    [[DESK, 'deskSum'], [HEAR, 'hearSum']].forEach(function (g) { var n = 0, ch = false; g[0].forEach(function (d) { if (o[d[0]] !== undefined) n++; if (o[d[0]] !== l2[d[0]]) ch = true; }); $(g[1]).textContent = (n ? n + ' moved' : 'Standard') + (ch ? ', not published' : ''); });
+    ALL.forEach(function (d) { var i = $('t-' + d[0]), v = o[d[0]] === undefined ? d[2] : o[d[0]], a = +i.min, b = +i.max; i.value = v; i.style.setProperty('--at', ((v - a) / (b - a) * 100) + '%'); $('o-' + d[0]).textContent = d[0] === 'warm' || /^skin/.test(d[0]) ? (v > 0 ? '+' : '') + v : v + '%'; i.parentNode.classList.toggle('na', !!d[3] && !real); });
   }
-  DESK.forEach(function (d) { var r = SITE.tunes[d[0]], l = document.createElement('label'), t = document.createElement('span'), u = document.createElement('output'), i = document.createElement('input'); l.className = 'tune'; t.textContent = d[1]; u.id = 'o-' + d[0]; i.type = 'range'; i.id = 't-' + d[0]; i.min = r[0]; i.max = r[1]; i.step = 5; i.addEventListener('input', function () { setTune(d[0], +this.value); }); i.addEventListener('dblclick', function () { setTune(d[0], d[2]); }); l.appendChild(t); l.appendChild(u); l.appendChild(i); $('desks').appendChild(l); });
+  ALL.forEach(function (d) { var r = SITE.tunes[d[0]], l = document.createElement('label'), t = document.createElement('span'), u = document.createElement('output'), i = document.createElement('input'); l.className = 'tune'; t.textContent = d[1]; u.id = 'o-' + d[0]; i.type = 'range'; i.id = 't-' + d[0]; i.min = r[0]; i.max = r[1]; i.step = 5; i.addEventListener('input', function () { setTune(d[0], +this.value); }); i.addEventListener('dblclick', function () { setTune(d[0], d[2]); }); l.appendChild(t); l.appendChild(u); l.appendChild(i); $(HEAR.indexOf(d) >= 0 ? 'hears' : 'desks').appendChild(l); });
+  $('hearStd').addEventListener('click', function () { setTune(false); });
   $('deskStd').addEventListener('click', function () { setTune(null); });
   // the page itself
   var LOOKP = [['tiles', 'Text tiles: see-through to solid', 62, '%'], ['frost', 'Frosted glass behind the text', 10, 'px'], ['corner', 'Round corners', 100, '%'], ['edge', 'Tile borders', 100, '%'], ['head', 'Headline size', 100, '%'], ['text', 'Text size', 100, '%'], ['outline', 'Edge around headings', 100, '%']];
