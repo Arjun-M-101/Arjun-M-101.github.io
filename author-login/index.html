@@ -12,7 +12,7 @@
 window.SITE_AUTHOR = true; window.SITE_PREVIEW = [];
 try { if (localStorage.getItem('am_theme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {}
 </script>
-<script src="../visibility.js?v=12"></script>
+<script src="../visibility.js?v=13"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -174,7 +174,7 @@ button, input { font: inherit; color: inherit; } :focus-visible { outline: 2px s
 
   var LEVELS = [['Basic', 'The first design: dotted cabinets, thin bronze and silver lines, gold outlines, a thin wheel at the end.'], ['Low', 'Solid server racks, silver and gold in a calm, plain light. The lightest one with all choices.'], ['Medium', 'Engraved bars, liquid silver, data turning to gold, the hand clasp, sparkles.'], ['High', 'Medium with real glow, finer metal, more particles and floating lights.'], ['Highest', 'Studio light on every metal, beads of liquid silver and gold, light shafts, drifting haze.'], ['Extreme', 'Polished metal, contact shadows, a wet floor, lens blur and film tone.'], ['Realistic', 'A photoreal film that follows the scroll: the server room, the cables, glass tables in bronze, silver and gold, the board inside a server, and a scene for each project: a car, a data office, a control hall, a market. Slower devices step down by themselves.']];
   function fxOf(list) { return SITE.level(list); }
-  function drawFx() {
+  function drawFx() { ready();
     drawStyle(); drawDesk(); drawPage();
     var n = fxOf(draft), r = $('fx'); r.value = n; r.style.setProperty('--at', (n / 6 * 100) + '%'); r.setAttribute('aria-valuetext', LEVELS[n][0]); $('fxName').textContent = LEVELS[n][0]; $('fxText').textContent = LEVELS[n][1]; show('fxChg', n !== fxOf(live));
     [].forEach.call($('fxEnds').children, function (b, i) { b.setAttribute('aria-current', i === n ? 'true' : 'false'); });
@@ -225,6 +225,12 @@ button, input { font: inherit; color: inherit; } :focus-visible { outline: 2px s
     g[2].forEach(function (c) { var b = document.createElement('label'), i = document.createElement('input'), t = document.createElement('span'); i.type = 'radio'; i.name = 's-' + g[0]; i.value = c[0]; t.textContent = c[1]; i.addEventListener('change', function () { on(c[0]); }); b.appendChild(i); b.appendChild(t); d.appendChild(b); }); $(box).appendChild(f);
   }
   function pick(list, g) { var o = SITE.styleOf(list) || {}; return o[g] || ''; }
+  // on Realistic every choice is a set of pictures: one whose pictures are not finished yet says so and cannot be picked
+  var READY = null; fetch('../film/film.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (m) {
+    function whole(N) { return !!N && N.every(function (n) { return m.pk[n + '.1'] || m.pk[n]; }); } var n = m.names, p = n.people || {}, e = n.end || {}, b = n.bars || {};
+    READY = { end: { shake: whole(p.shake), fist: whole(p.fist), wheel: whole(e.wheel), globe: whole(e.globe), logo: whole(e.logo) }, hands: { gold: whole(p['clasp-gold']) }, story: { metal: whole(b.bars) }, gold: { biscuits: whole(b.biscuits), cubes: whole(b.cubes), coins: whole(b.coins) }, stamp: { off: whole(b['bars-off']) } }; ready();
+  }).catch(function () { /* the choices simply stay open */ });
+  function ready() { if (!READY) return; var real = fxOf(draft) === 6; Object.keys(READY).forEach(function (g) { Object.keys(READY[g]).forEach(function (c) { var i = document.querySelector('input[name="s-' + g + '"][value="' + c + '"]'); if (!i) return; var no = real && !READY[g][c], t = i.nextElementSibling; i.disabled = no; if (!t.dataset.t) t.dataset.t = t.textContent; t.textContent = t.dataset.t + (no ? ' (pictures being made)' : ''); t.style.opacity = no ? '.45' : ''; }); }); }
   function look(g) {   // take the preview to the place where the choice shows
     try { var w = $('pv').contentWindow, d = w.document, m = d.getElementById('method').getBoundingClientRect(), at = { gold: 0.95, stamp: 0.95, tone: 0.95, sparks: 0.95, story: 0.95, silver: 0.5, data: 0.21 }[g], y = g === 'leds' ? 0 : g === 'end' || g === 'hands' ? d.documentElement.scrollHeight - (g === 'hands' ? w.innerHeight * 1.65 : 0) : at ? m.top + w.scrollY + (m.height - w.innerHeight) * at : -1; if (y >= 0) w.scrollTo({ top: y, behavior: 'instant' }); } catch (e) { /* the preview is still loading */ }
   }
