@@ -182,7 +182,7 @@
   S.start = function (fn) { queue.push(fn); };
   S.run = function () { ready = true; go(); };
   function early(n) {   // fetch the files of the chosen background while the page is still being read
-    (n === 6 ? ['film'] : n > 2 ? ['pro'] : n === 0 ? ['basic'] : []).concat(n === 1 || S.look && n > 0 && n < 6 ? ['look'] : []).concat(n === 6 ? ['tables', 'scenes'] : []).forEach(function (f) { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'script'; l.href = 'fx/' + f + '.js?v=11'; document.head.appendChild(l); });
+    (n === 6 ? ['film'] : n > 2 ? ['pro'] : n === 0 ? ['basic'] : []).concat(n === 1 || S.look && n > 0 && n < 6 ? ['look'] : []).concat(n === 6 ? ['tables', 'scenes'] : []).forEach(function (f) { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'script'; l.href = 'fx/' + f + '.js?v=12'; document.head.appendChild(l); });
   }
   function use(list) { if (hidden === null) { hidden = clean(list); S.fx = S.level(hidden); S.look = S.styleOf(hidden); S.tune = S.mixOf(hidden); S.dress(hidden); early(S.fx); go(); } }
   function last() { try { return JSON.parse(localStorage.getItem('am_hidden') || '[]'); } catch (e) { return []; } }
