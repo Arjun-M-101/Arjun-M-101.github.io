@@ -7,7 +7,8 @@
   var TAU = Math.PI * 2;
   SITE_FX.look = function (o) {
     var L = { speed: { calm: 0.5, normal: 1, lively: 1.7 }[o.speed] || 1, sparks: { none: 0, normal: 1, rich: 2.4 }[o.sparks], nx: 1, nv: 10, ks: [0, 1, 2, 3, 4] };
-    if (L.sparks === undefined) L.sparks = 1;
+    if (L.sparks === undefined) L.sparks = 1; if (o.lite) { L.sparks = 0; L.speed *= 0.8; }
+    L.hold = o.end === 'shake' || o.end === 'fist' ? o.end : '';
 
     /* ---------- gold: what the stacks are made of ---------- */
     var SH = {   // sides, layer height, radius or half size, cell, stacks per row and column, layers
@@ -116,6 +117,7 @@
         if (TONE) f = main(f).replace(/gl_FragColor = vec4\(mix\(uBg, c, a\), 1\.0\)/, 'gl_FragColor = vec4(mix(uBg, tn(c), a), 1.0)');
       } else if (f.indexOf('uniform float uGrip') > 0) {   // hands
         if (MK) f = put(put(f, 'float z0 = abs(length(q2 / vec2(1.55, 2.45)) - 1.0) * 1.7;', 'vec2 p = q2 * 1.35; float z0 = ' + MK[0] + ';'), 'smoothstep(0.72, 0.26, mix(z0, z1, bit))', 'smoothstep(0.72, 0.26, mix(z0, ' + '(' + MK[1] + ')' + ', bit))');
+        if (o.hands === 'skin') f = put(f, "if (k < 1.5) { lo = vec3(0.24, 0.12, 0.02); mi = vec3(0.97, 0.69, 0.24); hi = vec3(1.0, 0.95, 0.76); }", "if (k < 1.5) { vec3 tn = uSide > 0.5 ? vec3(0.80, 0.54, 0.40) : vec3(0.62, 0.39, 0.27); l = 0.30 + 0.62 * smoothstep(-0.55, 0.95, dot(N, normalize(vec3(-0.35, 0.70, 0.62)))) + (l - 0.3) * 0.07; fr *= 0.35; lo = tn * vec3(0.34, 0.24, 0.20); mi = tn * vec3(0.98, 0.94, 0.90); hi = min(tn * vec3(1.24, 1.22, 1.20) + 0.05, vec3(1.0)); }");
         if (TONE) f = main(f).replace('if (far > 0.0) c +=', 'if (k < 1.5) c = tn(c); if (far > 0.0) c +=').replace('vec3(1.0, 0.72, 0.28));', toned([1, 0.72, 0.28]) + ');').replace('code += vec3(1.0, 0.76, 0.32)', 'code += ' + toned([1, 0.76, 0.32]));
       } else if (f.indexOf('uniform sampler2D uTerm') > 0) {   // racks
         if (LED) { f = put(f, 'float r = h(vec3(cell, 1.0));', 'float r = h(vec3(cell, 1.0)), r2 = h(vec3(floor(vU * vec2(4.0, 21.0)), 5.0)); vec3 led = ' + LED + '; em = led;');
