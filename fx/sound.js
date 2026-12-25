@@ -19,8 +19,10 @@
     desk: { office: [1.0, 0.75], talk: [0.16, 0.05], typing: [0, 0.55], cut: [5000, 8500] }, desk2: { office: [0.70, 0.50], typing: [0.65, 1.10], cut: [8500, 12000] }, room: { office: [0.30, 0.22], talk: [0.45, 0.80], cut: [2200, 3200] }, hall: { office: [0.8, 0.9], talk: [0.60, 0.42], typing: [0, 0.10], cut: [4500, 8500] },
     market: { room: [0.14, 0.10], cut: [1500, 1900] }, tool: { room: [0.18, 0.18], cut: [1800, 2400] }, people: { room: [0.14, 0.07], cut: [1300, 900] }
   };
-  var SEC = { about: 'walk', method: 'tables', work: 'cloud', projects: 'gate', telemetry: 'car', lakehouse: 'desk', lab: 'hall', settle: 'market', stack: 'tool', vision: 'home', contact: 'people' };
-  function where() { var a = window.SITE_AT; if (a && performance.now() - a.t < 900) return a; var id = window.SITE_SECTION && window.SITE_SECTION() || ''; return { w: SEC[id] || 'walk', k: 0.6 }; }
+  // the drawn levels show racks, streams, metal and hands, no offices and no cars: they get their own quiet
+  var DRAWN = { '': 'walk', about: 'walk2', method: 'calm', contact: 'people' };
+  SC.walk2 = { room: [0.45, 0.45], cut: [4200, 4200] }; SC.calm = { room: [0.16, 0.16], cut: [1100, 1100] };
+  function where() { var a = window.SITE_AT; if (a && performance.now() - a.t < 900) return a; var id = window.SITE_SECTION && window.SITE_SECTION() || ''; return { w: DRAWN[id] || 'calm', k: 0.6 }; }
   function step() {
     if (!on) return; var a = where(), w = /^d\d$/.test(a.w) ? 'dive' : a.w, s = SC[w] || SC.walk, k = clamp(a.k), now = ctx.currentTime, slow = w === last.w ? 0.35 : 0.9;
     Object.keys(LEN).forEach(function (n) { if (n === 'rub') return; var v = (s[n] ? mix(s[n][0], s[n][1], k) : 0) * vol(KEY[n]); if (v > 0) start(n); if (CH[n]) { CH[n].g.gain.setTargetAtTime(v, now, slow); if (CH[n].p) CH[n].p.pan.setTargetAtTime(a.p || 0, now, 0.4); } });
