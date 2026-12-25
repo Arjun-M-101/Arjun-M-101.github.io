@@ -589,7 +589,7 @@
       var hMat = new Float32Array(300), HS = 47;
       function level(q) { var B = BEATS, n = B.length - 1, i = 0; if (q >= B[n][0]) return B[n][1] + (HK === 'fist' ? 0 : 0.0022 * Math.sin((q - B[n][0]) * 1.5)); while (i < n - 1 && q > B[i + 1][0]) i++; var f = Math.max(0, Math.min(1, (q - B[i][0]) / (B[i + 1][0] - B[i][0]))); return B[i][1] + (B[i + 1][1] - B[i][1]) * (0.5 - 0.5 * Math.cos(Math.PI * f)); }
       function handAt(u, t) {   // u: 0 apart, 1 locked. fills hMat
-        var k = HIT * Math.min(1, u / 0.93), i, a, b, f, on = u >= 0.93; if (on && !reduce) { if (since < 0 || t < since) since = t; var g = level(t - since), j = 0, up = LV[1] > LV[0] ? 1 : -1; while (j < LV.length - 2 && (g - LV[j + 1]) * up > 0) j++; k = HIT + Math.max(0, Math.min(LV.length - 1, j + (g - LV[j]) / (LV[j + 1] - LV[j]))); } else if (!on) since = -1;
+        var k = HIT * Math.min(1, u / 0.93), i, a, b, f, on = u >= 0.93; if (on && !reduce) { if (since < 0 || t < since) since = t; var g = level(t - since), j = 0, up = LV[1] > LV[0] ? 1 : -1; while (j < LV.length - 2 && (g - LV[j + 1]) * up > 0) j++; k = HIT + Math.max(0, Math.min(LV.length - 1, j + (g - LV[j]) / (LV[j + 1] - LV[j]))); } else if (!on) since = -1; window.SITE_HOLD = on ? 1 : 0; if (window.SITE_SOUND) window.SITE_HOLD = on ? 1 : 0;
         k = Math.max(0, Math.min(HN - 1.001, k)); a = Math.floor(k); f = k - a; b = a * 204; for (i = 0; i < 204; i++) hMat[i] = HF[b + i] * (1 - f) + HF[b + 204 + i] * f;
         return { grip: s01(0.80, 0.95, u), mir: HK === 'fist' ? 1 : 0 };
       }
