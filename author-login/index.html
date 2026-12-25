@@ -12,7 +12,7 @@
 window.SITE_AUTHOR = true; window.SITE_PREVIEW = [];
 try { if (localStorage.getItem('am_theme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {}
 </script>
-<script src="../visibility.js?v=7"></script>
+<script src="../visibility.js?v=8"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -162,7 +162,7 @@ button, input { font: inherit; color: inherit; } :focus-visible { outline: 2px s
   function enter() { return check().then(load).then(function () { show('gate', false); show('dash', true); show('bar', true); show('out', true); draw(); preview(); }); }
   var NOTE = 'Use the Google account that owns Settle.';
 
-  var LEVELS = [['Basic', 'The first design: dotted cabinets, thin bronze and silver lines, gold outlines, a thin wheel at the end.'], ['Low', 'Solid server racks, silver and gold in a calm, plain light. The lightest one with all choices.'], ['Medium', 'Engraved bars, liquid silver, data turning to gold, the hand clasp, sparkles.'], ['High', 'Medium with real glow, finer metal, more particles and floating lights.'], ['Highest', 'Studio light on every metal, beads of liquid silver and gold, light shafts, drifting haze.'], ['Extreme', 'Polished metal, contact shadows, a wet floor, lens blur and film tone.'], ['Realistic', 'The photoreal version is still being made. Until it is ready, this shows Extreme.']];
+  var LEVELS = [['Basic', 'The first design: dotted cabinets, thin bronze and silver lines, gold outlines, a thin wheel at the end.'], ['Low', 'Solid server racks, silver and gold in a calm, plain light. The lightest one with all choices.'], ['Medium', 'Engraved bars, liquid silver, data turning to gold, the hand clasp, sparkles.'], ['High', 'Medium with real glow, finer metal, more particles and floating lights.'], ['Highest', 'Studio light on every metal, beads of liquid silver and gold, light shafts, drifting haze.'], ['Extreme', 'Polished metal, contact shadows, a wet floor, lens blur and film tone.'], ['Realistic', 'A photoreal film that follows the scroll: the server room, the cables, glass tables in bronze, silver and gold, the board inside a server, and a scene for each project: a car, a data office, a control hall, a market. Slower devices step down by themselves.']];
   function fxOf(list) { return SITE.level(list); }
   function drawFx() {
     drawStyle(); drawDesk(); drawPage();
@@ -185,7 +185,7 @@ button, input { font: inherit; color: inherit; } :focus-visible { outline: 2px s
     ['leds', 'Server lights', [['', 'Made for the level'], ['amber', 'Amber'], ['ice', 'Ice blue'], ['green', 'Green'], ['mixed', 'Mixed']]],
     ['sparks', 'Sparkles', [['none', 'None'], ['', 'Standard'], ['rich', 'Many']]],
     ['speed', 'Movement', [['calm', 'Calm'], ['', 'Standard'], ['lively', 'Lively']]]];
-  var DESK = [['room', 'Room light', 100], ['warm', 'Light colour: cool to warm', 0], ['night', 'Night light', 100, 1], ['leds', 'Server lights', 100, 1], ['signals', 'Data signals and tables', 100, 1], ['screen', 'Laptop screen', 100, 1], ['glow', 'Glow', 100, 1], ['bright', 'Brightness', 100], ['contrast', 'Contrast', 100], ['colour', 'Colour strength', 100], ['blur', 'Background blur', 100], ['camera', 'Camera movement', 100, 1], ['grain', 'Film grain', 100, 1], ['veil', 'Shade behind the headline', 100, 1]];
+  var DESK = [['room', 'Room light', 100], ['warm', 'Light colour: cool to warm', 0], ['night', 'Night light', 100, 1], ['leds', 'Server lights', 100, 1], ['signals', 'Data signals and tables', 100, 1], ['screen', 'Laptop screen', 100, 1], ['glow', 'Glow', 100, 1], ['bright', 'Brightness', 100], ['contrast', 'Contrast', 100], ['colour', 'Colour strength', 100], ['blur', 'Background blur', 100], ['camera', 'Camera movement', 100, 1], ['grain', 'Film grain', 100, 1], ['veil', 'Shade behind the headline', 100, 1], ['pace', 'Length of the project scenes', 100, 1]];
   function rawTune(list) { var o = {}; var t = SITE.tuneOf(list); Object.keys(t).forEach(function (k) { o[k] = Math.round(t[k] * 100); }); return o; }
   function setTune(k, v) {
     if (busy) return; var o = rawTune(draft); DESK.forEach(function (d) { if (k === null) delete o[d[0]]; else if (d[0] === k) { if (v === d[2]) delete o[k]; else o[k] = v; } }); draft = draft.filter(function (x) { return !/^tune:/.test(x); }); var ks = Object.keys(o); if (ks.length) draft.push('tune:' + ks.sort().map(function (q) { return q + '=' + o[q]; }).join(','));
@@ -223,7 +223,7 @@ button, input { font: inherit; color: inherit; } :focus-visible { outline: 2px s
   function drawStyle() {
     var n = 0, moved = false; STYLE.forEach(function (g) { var v = pick(draft, g[0]); if (v) n++; if (v !== pick(live, g[0])) moved = true; var i = document.querySelector('input[name="s-' + g[0] + '"][value="' + v + '"]'); if (i) i.checked = true; });
     $('styleSum').textContent = (n ? n + (n > 1 ? ' choices' : ' choice') + ' of your own' : 'Standard look') + (moved ? ', not published' : '');
-    $('styleNote').textContent = fxOf(draft) < 1 ? 'Basic keeps the first design as it was. Choosing something here moves the level to High.' : fxOf(draft) === 6 ? 'On Realistic: gold shapes and engraving show with the metal scene; the silver choice belongs to the drawn levels.' : 'Works on every level from Low to Extreme.';
+    $('styleNote').textContent = fxOf(draft) < 1 ? 'Basic keeps the first design as it was. Choosing something here moves the level to High.' : fxOf(draft) === 6 ? 'On Realistic: gold shapes show with the metal scene. The silver, gold colour of the hands and engraving choices belong to the drawn levels.' : 'Works on every level from Low to Extreme.';
   }
   STYLE.forEach(function (g) {
     var f = document.createElement('fieldset'), l = document.createElement('legend'), d = document.createElement('div'); f.className = 'opt'; l.textContent = g[1]; f.appendChild(l); f.appendChild(d);
