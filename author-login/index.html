@@ -12,7 +12,7 @@
 window.SITE_AUTHOR = true; window.SITE_PREVIEW = [];
 try { if (localStorage.getItem('am_theme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {}
 </script>
-<script src="../visibility.js?v=8"></script>
+<script src="../visibility.js?v=10"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -60,7 +60,14 @@ button, input { font: inherit; color: inherit; } :focus-visible { outline: 2px s
 .frame { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--card); height: min(66vh, 720px); } .frame iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; background: var(--ink); }
 .bar { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px clamp(16px, 3vw, 36px) calc(14px + env(safe-area-inset-bottom, 0px)); background: var(--card); border-top: 1px solid var(--line); }
 .bar .acts { display: flex; gap: 8px; }
-@media (max-width: 980px) { .dash { grid-template-columns: minmax(0, 1fr); } .side { order: -1; position: sticky; top: 0; z-index: 4; gap: 10px; margin: 0 -16px; padding: 10px 16px 12px; background: var(--ink); border-bottom: 1px solid var(--line); } .frame { height: 42vh; } }
+.tabs { display: grid; grid-template-columns: repeat(4, auto); border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; } .tab { border: 0; background: none; padding: 0 6px; min-height: 48px; cursor: pointer; color: var(--muted); font-weight: 500; font-size: .95rem; white-space: nowrap; border-bottom: 3px solid transparent; } .tab[aria-selected="true"] { color: var(--text); border-color: var(--fill); font-weight: 600; } .tab:focus-visible { outline-offset: -3px; }
+#pane-time, #pane-edit { display: grid; gap: 14px; min-width: 0; } #pane-time h2, #pane-edit h2 { font-size: 1.1rem; font-weight: 700; } #pane-edit .sub { margin-top: 12px; }
+.chips, .path { display: flex; flex-wrap: wrap; gap: 8px; } .btn.chip { min-height: 40px; padding: 6px 14px; font-size: .88rem; background: var(--card-2); } .btn.chip[aria-pressed="true"] { background: var(--fill); border-color: var(--fill); color: var(--on); font-weight: 600; } .btn.chip.moved::after { content: ""; width: 7px; height: 7px; margin-left: 8px; border-radius: 50%; background: var(--gold); } .btn.chip.moved[aria-pressed="true"]::after { background: var(--on); }
+.mix.tight { margin: 0; } .mix .btn { min-height: 42px; padding: 8px 16px; font-size: .92rem; } .note:empty { display: none; } .note { color: var(--gold); }
+.field { display: grid; gap: 6px; margin-top: 10px; font-size: .92rem; } .field > span { font-weight: 600; } .field input[type=text], .field textarea { width: 100%; min-width: 0; padding: 11px 13px; border: 1px solid var(--line); border-radius: 10px; background: var(--card-2); font-size: 16px; line-height: 1.5; } .field textarea { resize: vertical; } .field input[type=file] { font-size: .88rem; max-width: 100%; }
+.pick { display: inline-flex; align-items: center; gap: 8px; font-size: .88rem; } .pick input { width: 44px; height: 40px; padding: 2px; border: 1px solid var(--line); border-radius: 8px; background: var(--card-2); cursor: pointer; }
+.sec { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; gap: 6px; align-items: center; border-top: 1px solid var(--line); padding: 6px 0; } .sec .name { justify-content: flex-start; padding-inline: 0; text-align: left; font-size: .92rem; border-radius: 6px; } .sec .ico { min-height: 42px; min-width: 44px; padding: 6px 10px; font-size: .88rem; border-radius: 10px; } .sec.gone .name { color: var(--muted); text-decoration: line-through; }
+@media (max-width: 980px) { .dash { grid-template-columns: minmax(0, 1fr); } .side { order: -1; position: sticky; top: 0; z-index: 4; gap: 10px; margin: 0 -16px; padding: 10px 16px 12px; background: var(--ink); border-bottom: 1px solid var(--line); } .frame { height: 33vh; } html { scroll-padding: calc(33vh + 150px) 0 150px; } .side .tabs { margin: 0 -16px -12px; padding: 0 8px; } .dash[data-tab="edit"] .nums, .dash[data-tab="time"] .nums { display: none; } .dash { padding-bottom: 170px; } }
 @media (max-width: 560px) { .nums div { padding: 7px 8px; } .nums b { font-size: 1.1rem; } .nums span { font-size: .68rem; line-height: 1.2; display: block; } .bar { flex-wrap: wrap; } .bar p { flex: 1 1 100%; } .bar .acts { width: 100%; } .bar .acts .btn { flex: 1; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
@@ -77,7 +84,10 @@ button, input { font: inherit; color: inherit; } :focus-visible { outline: 2px s
   <section class="dash" id="dash" hidden>
     <div class="panel">
       <div><h1>What visitors see</h1><p class="muted" id="when"></p></div>
-      <section class="fx" aria-labelledby="fxH"><h2 id="fxH">Background effects</h2><p class="muted small" style="min-height:0">Move the slider and watch the preview. Works in dark and light, on computer and phone.</p>
+      <div class="tabs" id="tabs" role="tablist" aria-label="What to change"></div>
+      <div id="pane-time" role="tabpanel" aria-labelledby="tab-time" hidden></div>
+      <div id="pane-edit" role="tabpanel" aria-labelledby="tab-edit" hidden></div>
+      <div id="pane-fx" role="tabpanel" aria-labelledby="tab-fx"><section class="fx" aria-labelledby="fxH"><h2 id="fxH">Background effects</h2><p class="muted small" style="min-height:0">Move the slider and watch the preview. Works in dark and light, on computer and phone.</p>
         <div class="fx-now"><b id="fxName">High</b><span class="chg" id="fxChg" hidden>not published</span></div><p class="muted small" id="fxText"></p>
         <input type="range" id="fx" min="0" max="6" step="1" value="3" aria-labelledby="fxH"><div class="fx-ends" id="fxEnds"></div>
         <details class="style" id="desk"><summary><b>Light and camera</b> <span class="muted small" id="deskSum"></span></summary>
@@ -86,8 +96,8 @@ button, input { font: inherit; color: inherit; } :focus-visible { outline: 2px s
           <div id="pages"></div><div class="mix"><button class="btn" type="button" id="pageStd">Reset these</button></div></details>
         <details class="style" id="style"><summary><b>Style options</b> <span class="muted small" id="styleSum"></span></summary>
           <p class="muted small" style="min-height:0" id="styleNote"></p><div id="styles"></div>
-          <div class="mix"><button class="btn" type="button" id="mix">Surprise me</button><button class="btn" type="button" id="std">Standard look</button></div></details></section>
-      <div id="groups" class="panel"></div>
+          <div class="mix"><button class="btn" type="button" id="mix">Surprise me</button><button class="btn" type="button" id="std">Standard look</button></div></details></section></div>
+      <div id="pane-show" role="tabpanel" aria-labelledby="tab-show" hidden><div id="groups" class="panel"></div></div>
     </div>
     <div class="side">
       <div class="nums" aria-live="polite" id="nums"></div>
@@ -178,32 +188,35 @@ button, input { font: inherit; color: inherit; } :focus-visible { outline: 2px s
     ['stamp', 'Engraving on the gold', [['', 'On'], ['off', 'Off']]],
     ['tone', 'Gold colour', [['', 'Yellow gold'], ['rose', 'Rose gold'], ['copper', 'Copper'], ['platinum', 'White gold']]],
     ['silver', 'Silver', [['', 'Ribbons'], ['cables', 'Cables'], ['pearls', 'Pearls'], ['sea', 'Liquid sea']]],
-    ['data', 'What the data is made of', [['', 'Made for the level'], ['01', '0s and 1s'], ['dots', 'Particles'], ['pixels', 'Pixels'], ['stars', 'Stars'], ['code', 'Code < >']]],
+    ['data', 'What the data is made of', [['', 'Made for the level (light pulses on Realistic)'], ['01', '0s and 1s'], ['dots', 'Soft particles'], ['pixels', 'Pixels'], ['stars', 'Stars'], ['code', 'Code < >']]],
     ['story', 'Bronze, silver, gold scene', [['', 'Made for the level'], ['tables', 'Glass data tables'], ['metal', 'Metal: gold stack']]],
     ['hands', 'Hands', [['', 'Made for the level'], ['skin', 'Real skin'], ['gold', 'Gold']]],
     ['end', 'Ending', [['', 'Hand clasp'], ['shake', 'Handshake'], ['fist', 'Fist bump'], ['wheel', 'Chakra'], ['globe', 'Globe'], ['logo', 'AM logo']]],
+    ['work', 'Scene behind Work', [['', 'Mainframe to the cloud'], ['board', 'Server board']]],
+    ['tools', 'Scene behind the toolbox', [['', 'Real toolbox'], ['board', 'Server board']]],
+    ['dive', 'Hardware shot before each project', [['', 'On'], ['off', 'Off']]],
     ['leds', 'Server lights', [['', 'Made for the level'], ['amber', 'Amber'], ['ice', 'Ice blue'], ['green', 'Green'], ['mixed', 'Mixed']]],
     ['sparks', 'Sparkles', [['none', 'None'], ['', 'Standard'], ['rich', 'Many']]],
     ['speed', 'Movement', [['calm', 'Calm'], ['', 'Standard'], ['lively', 'Lively']]]];
-  var DESK = [['room', 'Room light', 100], ['warm', 'Light colour: cool to warm', 0], ['night', 'Night light', 100, 1], ['leds', 'Server lights', 100, 1], ['signals', 'Data signals and tables', 100, 1], ['screen', 'Laptop screen', 100, 1], ['glow', 'Glow', 100, 1], ['bright', 'Brightness', 100], ['contrast', 'Contrast', 100], ['colour', 'Colour strength', 100], ['blur', 'Background blur', 100], ['camera', 'Camera movement', 100, 1], ['grain', 'Film grain', 100, 1], ['veil', 'Shade behind the headline', 100, 1], ['pace', 'Length of the project scenes', 100, 1]];
+  var DESK = [['room', 'Room light', 100], ['warm', 'Light colour: cool to warm', 0], ['night', 'Night light', 100, 1], ['leds', 'Server lights', 100, 1], ['signals', 'Data signals and tables', 100, 1], ['screen', 'Laptop screen', 100, 1], ['glow', 'Glow', 100, 1], ['bright', 'Brightness', 100], ['contrast', 'Contrast', 100], ['colour', 'Colour strength', 100], ['blur', 'Background blur', 100], ['camera', 'Camera movement', 100, 1], ['grain', 'Film grain', 100, 1], ['veil', 'Shade behind the headline', 100, 1], ['pace', 'Extra scroll after each project', 0, 1], ['people', 'Human movement', 100, 1], ['skinl', 'Skin tone, left hand: light to deep', 0, 1], ['skinr', 'Skin tone, right hand: light to deep', 0, 1], ['skino', 'Skin tone, office people: light to deep', 0, 1]];
   function rawTune(list) { var o = {}; var t = SITE.tuneOf(list); Object.keys(t).forEach(function (k) { o[k] = Math.round(t[k] * 100); }); return o; }
   function setTune(k, v) {
     if (busy) return; var o = rawTune(draft); DESK.forEach(function (d) { if (k === null) delete o[d[0]]; else if (d[0] === k) { if (v === d[2]) delete o[k]; else o[k] = v; } }); draft = draft.filter(function (x) { return !/^tune:/.test(x); }); var ks = Object.keys(o); if (ks.length) draft.push('tune:' + ks.sort().map(function (q) { return q + '=' + o[q]; }).join(','));
-    window.SITE_PREVIEW = draft.slice(); drawFx(); status(); try { $('pv').contentWindow.SITE.setFx(fxOf(draft), undefined, SITE.tuneOf(draft)); } catch (e) { preview(); }
+    window.SITE_PREVIEW = draft.slice(); drawFx(); status(); try { $('pv').contentWindow.SITE.setFx(fxOf(draft), undefined, SITE.mixOf(draft)); } catch (e) { preview(); }
   }
   function drawDesk() {
     var o = rawTune(draft), n = Object.keys(o).length, real = fxOf(draft) === 6, live2 = JSON.stringify(rawTune(live)); $('deskSum').textContent = (n ? n + ' moved' : 'Standard') + (JSON.stringify(o) !== live2 ? ', not published' : ''); $('deskNote').textContent = real ? 'Switch the preview between dark and light with its own button: the room light goes off and on.' : 'The faded ones belong to Realistic, where they are real lamps. The others work on every level.';
-    DESK.forEach(function (d) { var i = $('t-' + d[0]), v = o[d[0]] === undefined ? d[2] : o[d[0]], a = +i.min, b = +i.max; i.value = v; i.style.setProperty('--at', ((v - a) / (b - a) * 100) + '%'); $('o-' + d[0]).textContent = d[0] === 'warm' ? (v > 0 ? '+' : '') + v : v + '%'; i.parentNode.classList.toggle('na', !!d[3] && !real); });
+    DESK.forEach(function (d) { var i = $('t-' + d[0]), v = o[d[0]] === undefined ? d[2] : o[d[0]], a = +i.min, b = +i.max; i.value = v; i.style.setProperty('--at', ((v - a) / (b - a) * 100) + '%'); $('o-' + d[0]).textContent = d[0] === 'warm' || /^skin/.test(d[0]) ? (v > 0 ? '+' : '') + v : v + '%'; i.parentNode.classList.toggle('na', !!d[3] && !real); });
   }
   DESK.forEach(function (d) { var r = SITE.tunes[d[0]], l = document.createElement('label'), t = document.createElement('span'), u = document.createElement('output'), i = document.createElement('input'); l.className = 'tune'; t.textContent = d[1]; u.id = 'o-' + d[0]; i.type = 'range'; i.id = 't-' + d[0]; i.min = r[0]; i.max = r[1]; i.step = 5; i.addEventListener('input', function () { setTune(d[0], +this.value); }); i.addEventListener('dblclick', function () { setTune(d[0], d[2]); }); l.appendChild(t); l.appendChild(u); l.appendChild(i); $('desks').appendChild(l); });
   $('deskStd').addEventListener('click', function () { setTune(null); });
   // the page itself
-  var LOOKP = [['tiles', 'Text tiles: see-through to solid', 62, '%'], ['frost', 'Frosted glass behind the text', 10, 'px'], ['corner', 'Round corners', 100, '%'], ['edge', 'Tile borders', 100, '%'], ['head', 'Headline size', 100, '%'], ['text', 'Text size', 100, '%']];
-  var PSTYLE = [['accent', 'Accent colour', [['', 'Gold'], ['ice', 'Ice'], ['emerald', 'Emerald'], ['violet', 'Violet'], ['coral', 'Coral'], ['silver', 'Silver']]], ['font', 'Headline letters', [['', 'Wide'], ['sans', 'Plain'], ['mono', 'Code']]], ['ring', 'Ring around the mouse', [['', 'On'], ['off', 'Off']]], ['reveal', 'Sections slide in', [['', 'On'], ['off', 'Off']]], ['hud', 'Path label and progress line', [['', 'On'], ['off', 'Off']]]];
-  function setPage(k, v, d) { if (busy) return; var o = SITE.pageOf(draft); if (k === null) o = {}; else if (v === null) delete o[k]; else o[k] = v; draft = draft.filter(function (x) { return !/^page:/.test(x); }); var ks = Object.keys(o); if (ks.length) draft.push('page:' + ks.sort().map(function (q) { return q + '=' + o[q]; }).join(',')); if (k === null) draft = draft.filter(function (x) { return !/^(accent|font|ring|reveal|hud):/.test(x); }); dressUp(); }
+  var LOOKP = [['tiles', 'Text tiles: see-through to solid', 62, '%'], ['frost', 'Frosted glass behind the text', 10, 'px'], ['corner', 'Round corners', 100, '%'], ['edge', 'Tile borders', 100, '%'], ['head', 'Headline size', 100, '%'], ['text', 'Text size', 100, '%'], ['outline', 'Edge around headings', 100, '%']];
+  var PSTYLE = [['accent', 'Accent colour', [['', 'Gold'], ['ice', 'Ice'], ['emerald', 'Emerald'], ['violet', 'Violet'], ['coral', 'Coral'], ['silver', 'Silver']]], ['font', 'Headline letters', [['', 'Wide'], ['sans', 'Plain'], ['mono', 'Code']]], ['ring', 'Ring around the mouse', [['', 'On'], ['off', 'Off']]], ['reveal', 'Sections slide in', [['', 'On'], ['off', 'Off']]], ['hud', 'Path label and progress line', [['', 'On'], ['off', 'Off']]], ['buttons', 'Visitor buttons: visuals on or off, watch only', [['', 'On'], ['off', 'Off']]]];
+  function setPage(k, v, d) { if (busy) return; var o = SITE.pageOf(draft); if (k === null) o = {}; else if (v === null) delete o[k]; else o[k] = v; draft = draft.filter(function (x) { return !/^page:/.test(x); }); var ks = Object.keys(o); if (ks.length) draft.push('page:' + ks.sort().map(function (q) { return q + '=' + o[q]; }).join(',')); if (k === null) draft = draft.filter(function (x) { return !/^(accent|font|ring|reveal|hud|buttons):/.test(x); }); dressUp(); }
   function dressUp() { window.SITE_PREVIEW = draft.slice(); drawFx(); status(); try { $('pv').contentWindow.SITE.dress(draft); } catch (e) { preview(); } }
   function drawPage() { var o = SITE.pageOf(draft), n = Object.keys(o).length + PSTYLE.filter(function (g) { return pick(draft, g[0]); }).length; $('pageSum').textContent = (n ? n + ' changed' : 'Standard') + (pageKey(draft) !== pageKey(live) ? ', not published' : ''); LOOKP.forEach(function (d) { var i = $('p-' + d[0]), v = o[d[0]] === undefined ? (d[0] === 'tiles' && fxOf(draft) === 6 ? 40 : d[2]) : o[d[0]], a = +i.min, b = +i.max; i.value = v; i.style.setProperty('--at', ((v - a) / (b - a) * 100) + '%'); $('q-' + d[0]).textContent = v + d[3]; }); PSTYLE.forEach(function (g) { var i = document.querySelector('input[name="s-' + g[0] + '"][value="' + pick(draft, g[0]) + '"]'); if (i) i.checked = true; }); }
-  function pageKey(l) { return l.filter(function (x) { return /^(page|accent|font|ring|reveal|hud):/.test(x); }).sort().join('|'); }
+  function pageKey(l) { return l.filter(function (x) { return /^(page|accent|font|ring|reveal|hud|buttons):/.test(x); }).sort().join('|'); }
   LOOKP.forEach(function (d) { var r = SITE.pages[d[0]], l = document.createElement('label'), t = document.createElement('span'), u = document.createElement('output'), i = document.createElement('input'); l.className = 'tune'; t.textContent = d[1]; u.id = 'q-' + d[0]; i.type = 'range'; i.id = 'p-' + d[0]; i.min = r[0]; i.max = r[1]; i.step = d[3] === 'px' ? 1 : d[0] === 'text' || d[0] === 'head' ? 1 : 2; i.addEventListener('input', function () { setPage(d[0], +this.value); }); l.appendChild(t); l.appendChild(u); l.appendChild(i); $('pages').appendChild(l); });
   PSTYLE.forEach(function (g) { group(g, 'pages', function (v) { if (busy) return; draft = draft.filter(function (x) { return x.split(':')[0] !== g[0]; }); if (v) draft.push(g[0] + ':' + v); dressUp(); }); });
   $('pageStd').addEventListener('click', function () { setPage(null); });
@@ -234,8 +247,15 @@ button, input { font: inherit; color: inherit; } :focus-visible { outline: 2px s
   $('std').addEventListener('click', function () { var w = {}; STYLE.forEach(function (g) { w[g[0]] = ''; }); setStyle(w); });
   LEVELS.forEach(function (l, i) { var b = document.createElement('button'); b.type = 'button'; b.textContent = l[0]; b.addEventListener('click', function () { setFx(i); }); $('fxEnds').appendChild(b); });
   $('fx').addEventListener('input', function () { setFx(+this.value); });
+  var editing = false;
+  window.AUTHOR = {   // what the editor needs from this page
+    draft: function () { return draft; }, preview: function () { preview(); }, editing: function (v) { editing = v; if (v) focus = ''; },
+    put: function (pre, v) { if (busy) return; draft = draft.filter(function (x) { return x.indexOf(pre) !== 0; }); if (v) draft.push(pre + v); window.SITE_PREVIEW = draft.slice(); status(); },
+    mix: function () { try { $('pv').contentWindow.SITE.setFx(fxOf(draft), undefined, SITE.mixOf(draft)); } catch (e) { preview(); } },
+    replace: function (l) { if (busy) return; draft = l; draw(); preview(); }
+  };
   function draw() {
-    drawFx();
+    drawFx(); if (window.AUTHOR.redraw) window.AUTHOR.redraw();
     $('when').textContent = when ? 'Last published ' + new Date(when).toLocaleString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' }) : 'Nothing published yet, so visitors see everything.';
     var box = $('groups'); box.textContent = '';
     GROUPS.forEach(function (g) {
@@ -256,7 +276,7 @@ button, input { font: inherit; color: inherit; } :focus-visible { outline: 2px s
   }
   function status(t) {
     var n = SITE.items.filter(function (x) { return (draft.indexOf(x) < 0) !== (live.indexOf(x) < 0); }).length + (fxOf(draft) !== fxOf(live) ? 1 : 0) + (JSON.stringify(rawTune(draft)) !== JSON.stringify(rawTune(live)) ? 1 : 0) + (pageKey(draft) !== pageKey(live) ? 1 : 0) + STYLE.filter(function (g) { return pick(draft, g[0]) !== pick(live, g[0]); }).length;
-    $('state').textContent = t || (n ? n + (n > 1 ? ' changes' : ' change') + ' not published' : 'Visitors see exactly this');
+    ['when:', 'edit:'].forEach(function (q) { var f = function (l) { return l.filter(function (x) { return x.indexOf(q) === 0; }).join(); }; if (f(draft) !== f(live)) n++; }); $('state').textContent = t || (n ? n + (n > 1 ? ' changes' : ' change') + ' not published' : 'Visitors see exactly this');
     $('pub').disabled = busy || !n; $('undo').disabled = busy || !n; $('pub').textContent = busy ? 'Publishing…' : 'Publish';
   }
   function flip(it) {
@@ -264,7 +284,7 @@ button, input { font: inherit; color: inherit; } :focus-visible { outline: 2px s
     focus = it[3]; var y = window.scrollY; draw(); window.scrollTo(0, y); $('s-' + it[0]).focus({ preventScroll: true }); preview();
   }
   var tPv = null, before = null;
-  function preview() { window.SITE_PREVIEW = draft.slice(); clearTimeout(tPv); tPv = setTimeout(function () { try { sessionStorage.setItem('am_boot', '1'); } catch (e) { /* fine */ } size(); $('pv').contentWindow.location.replace('../?preview=' + Date.now() + (focus ? '#' + focus : '')); }, 250); }
+  function preview() { window.SITE_PREVIEW = draft.slice(); clearTimeout(tPv); tPv = setTimeout(function () { try { sessionStorage.setItem('am_boot', '1'); } catch (e) { /* fine */ } size(); $('pv').contentWindow.location.replace('../?preview=' + Date.now() + (editing ? '&edit=1' : '') + (focus ? '#' + focus : '')); }, 250); }
   function size() { var f = $('frame'), w = view === 'desk' ? 1360 : 390, k = Math.min(1, f.clientWidth / w, view === 'desk' ? 1 : f.clientHeight / 740), p = $('pv'); p.style.width = w + 'px'; p.style.height = f.clientHeight / k + 'px'; p.style.transform = 'scale(' + k + ')'; p.style.left = Math.max(0, (f.clientWidth - w * k) / 2) + 'px'; }
   $('pv').addEventListener('load', function () {
     var st; try { st = $('pv').contentWindow.SITE.stats; } catch (e) { return; } if (!st) return; if (!before || same(draft, live)) before = st;
@@ -278,7 +298,7 @@ button, input { font: inherit; color: inherit; } :focus-visible { outline: 2px s
   $('pub').addEventListener('click', function () {
     if (busy) return; busy = true; status(); var at = Date.now(), next = draft.slice();
     token().then(function (t) {
-      return fetch(SITE.url, { method: 'PATCH', headers: { Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' }, body: JSON.stringify({ fields: { hidden: { arrayValue: { values: next.map(function (x) { return { stringValue: x }; }) } }, updatedAt: { integerValue: String(at) } } }) });
+      return fetch(SITE.url, { method: 'PATCH', headers: { Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' }, body: JSON.stringify({ fields: { hidden: { arrayValue: { values: SITE.pack(next).map(function (x) { return { stringValue: x }; }) } }, updatedAt: { integerValue: String(at) } } }) });
     }).then(function (r) { if (r.status === 403) throw fail('RULES'); if (r.status === 401) throw fail('EXPIRED'); if (!r.ok) throw fail('HTTP ' + r.status); busy = false; live = next; when = at; before = null; draw(); preview(); status('Published. Visitors see it on their next page load.'); })
       .catch(function (e) { busy = false; status(); status(say(e)); });
   });
@@ -303,5 +323,6 @@ button, input { font: inherit; color: inherit; } :focus-visible { outline: 2px s
   if (saved()) enter().catch(function (e) { if (/EXPIRED|INVALID|DISABLED|USER_NOT|NOT_AUTHOR/.test(e.code || '')) store(null); gate(NOTE, say(e)); }); else gate(NOTE);
 })();
 </script>
+<script src="editor.js?v=1"></script>
 </body>
 </html>
