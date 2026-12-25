@@ -25,7 +25,7 @@
   function styled(x) { var p = String(x).split(':'); return p.length === 2 && STYLES.hasOwnProperty(p[0]) && STYLES[p[0]].indexOf(p[1]) >= 0; }
   S.styleOf = function (list) { var o = null; list.forEach(function (x) { if (styled(x)) { x = x.split(':'); (o = o || {})[x[0]] = x[1]; } }); return o; };
   // the light desk: one entry, "tune:room=120,warm=-20", in percent; what is not listed stands at its usual place
-  var TUNE = S.tunes = { room: [0, 200], warm: [-100, 100], night: [0, 250], leds: [0, 300], signals: [0, 300], screen: [0, 250], glow: [0, 400], bright: [40, 200], contrast: [60, 160], colour: [0, 200], blur: [0, 250], camera: [0, 300], grain: [0, 300], veil: [0, 130], pace: [0, 160], skinl: [-100, 100], skinr: [-100, 100], skino: [-100, 100], people: [0, 170], pulse: [10, 300], glide: [30, 400] };
+  var TUNE = S.tunes = { room: [0, 200], warm: [-100, 100], night: [0, 250], leds: [0, 300], signals: [0, 300], screen: [0, 250], glow: [0, 400], bright: [40, 200], contrast: [60, 160], colour: [0, 200], blur: [0, 250], camera: [0, 300], grain: [0, 300], veil: [0, 130], pace: [0, 160], skinl: [-100, 100], skinr: [-100, 100], skino: [-100, 100], people: [0, 170], pulse: [10, 300], glide: [30, 400], vol: [0, 200], vroom: [0, 200], vtype: [0, 200], vtalk: [0, 200], vcar: [0, 200], vsig: [0, 200], vhand: [0, 200], vlamp: [0, 200] };
   var PAGE = S.pages = { tiles: [0, 100], frost: [0, 40], corner: [0, 200], edge: [0, 100], head: [60, 130], text: [85, 125], outline: [0, 200] };
   function tuned(x) { return /^tune:([a-z]+=-?\d{1,3})(,[a-z]+=-?\d{1,3})*$/.test(x) && x.slice(5).split(',').every(function (q) { q = q.split('='); return TUNE.hasOwnProperty(q[0]) && +q[1] >= TUNE[q[0]][0] && +q[1] <= TUNE[q[0]][1]; }); }
   function paged(x) { return /^page:([a-z]+=\d{1,3})(,[a-z]+=\d{1,3})*$/.test(x) && x.slice(5).split(',').every(function (q) { q = q.split('='); return PAGE.hasOwnProperty(q[0]) && +q[1] >= PAGE[q[0]][0] && +q[1] <= PAGE[q[0]][1]; }); }
@@ -182,7 +182,7 @@
   S.start = function (fn) { queue.push(fn); };
   S.run = function () { ready = true; go(); };
   function early(n) {   // fetch the files of the chosen background while the page is still being read
-    (n === 6 ? ['film'] : n > 2 ? ['pro'] : n === 0 ? ['basic'] : []).concat(n === 1 || S.look && n > 0 && n < 6 ? ['look'] : []).concat(n === 6 ? ['tables', 'scenes'] : []).forEach(function (f) { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'script'; l.href = 'fx/' + f + '.js?v=15'; document.head.appendChild(l); });
+    (n === 6 ? ['film'] : n > 2 ? ['pro'] : n === 0 ? ['basic'] : []).concat(n === 1 || S.look && n > 0 && n < 6 ? ['look'] : []).concat(n === 6 ? ['tables', 'scenes'] : []).forEach(function (f) { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'script'; l.href = 'fx/' + f + '.js?v=16'; document.head.appendChild(l); });
   }
   function use(list) { if (hidden === null) { hidden = clean(list); S.fx = S.level(hidden); S.look = S.styleOf(hidden); S.tune = S.mixOf(hidden); S.dress(hidden); early(S.fx); go(); } }
   function last() { try { return JSON.parse(localStorage.getItem('am_hidden') || '[]'); } catch (e) { return []; } }
