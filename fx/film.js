@@ -139,7 +139,8 @@
   function m0(o) { return o.p <= 0 && o.b <= 0 && o.c <= 0; }
 
   function isBoard(w) { return w === 'home' || /^d\d$/.test(w); }
-  function names(w) { var k = E.look || {}; if (w === 'people') { var e = k.end === 'shake' || k.end === 'fist' ? k.end : 'clasp', P = META.names.people; return k.hands === 'gold' && P[e + '-gold'] || P[e] || P.clasp; } if (w === 'end') return META.names.end[k.end] || []; if (w === 'bars') return META.names.bars[(k.gold || 'bars') + (k.stamp === 'off' ? '-off' : '')] || META.names.bars[k.gold || 'bars']; return META.names[w]; }
+  function whole(N) { return !!N && N.every(function (n) { return META.pk[n + '.1'] || META.pk[n]; }); }
+  function names(w) { var k = E.look || {}; if (w === 'people') { var e = k.end === 'shake' || k.end === 'fist' ? k.end : 'clasp', P = META.names.people; return k.hands === 'gold' && whole(P[e + '-gold']) ? P[e + '-gold'] : whole(P[e]) ? P[e] : P.clasp; } if (w === 'end') return META.names.end[k.end] || []; if (w === 'bars') return META.names.bars[(k.gold || 'bars') + (k.stamp === 'off' ? '-off' : '')] || META.names.bars[k.gold || 'bars']; return META.names[w]; }
   function cam(w, u) { // the camera between two stored ones, on one smooth curve
     var K = META.cams[w], n = K.length, i = clamp(Math.floor(u), 0, n - 2), t = clamp(u - i, 0, 1), k = [K[Math.max(0, i - 1)], K[i], K[i + 1], K[Math.min(n - 1, i + 2)]], p = [], q = [], j, l;
     for (j = 0; j < 3; j++) p.push(cat(k[0].p[j], k[1].p[j], k[2].p[j], k[3].p[j], t)); for (j = 0; j < 4; j++) q.push(cat(k[0].q[j], k[1].q[j], k[2].q[j], k[3].q[j], t)); l = Math.hypot(q[0], q[1], q[2], q[3]); q = q.map(function (x) { return x / l; });
@@ -200,7 +201,7 @@
   }
   // room light, night light, lamps, screens: how strong each is in a scene, by night and by day
   var sigT = 0, sigL = 0;
-  var MOOD = { cloud: [0.95, 1.7, 0.20, 1.8], fib: [0.85, 1.5, 0.30, 1], ver: [1.0, 1.6, 0.16, 1.9], okay: [1.0, 1.6, 0.16, 1.9], tool: [0.95, 1.5, 0.22, 1], gate: [1.0, 0.85, 0.14, 1.6], car: [0.82, 1.5, 0.12, 1.5], desk: [0.98, 1.25, 0.16, 1.9], desk2: [0.98, 1.25, 0.16, 1.9], room: [0.95, 1.3, 0.16, 1.9], hall: [1.05, 1.5, 0.16, 1.9], market: [0.95, 1.15, 0.20, 1.5] };
+  var MOOD = { cloud: [0.95, 1.7, 0.20, 1.8], fib: [0.85, 1.5, 0.30, 1], ver: [1.0, 1.6, 0.16, 1.9], okay: [1.0, 1.6, 0.16, 1.9], tool: [0.95, 1.5, 0.22, 1], gate: [1.0, 0.85, 0.14, 1.6], car: [0.82, 1.5, 0.12, 1.5], desk: [0.98, 1.25, 0.012, 1.9], desk2: [0.98, 1.25, 0.012, 1.9], room: [0.95, 1.3, 0.03, 1.9], hall: [1.05, 1.5, 0.16, 1.9], market: [0.95, 1.15, 0.20, 1.5] };
   // from light to deep: 0 is the tone as filmed
   function tone(k, lo, hi) { var v = clamp(tune(k, 0), -1, 1), a = v < 0 ? lo : hi, m = Math.abs(v); return a.map(function (x) { return Math.pow(x, m); }); }
   function lights(P, own, t, soft, w0) {
