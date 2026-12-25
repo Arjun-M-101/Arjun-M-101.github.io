@@ -12,7 +12,7 @@
 window.SITE_AUTHOR = true; window.SITE_PREVIEW = [];
 try { if (localStorage.getItem('am_theme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {}
 </script>
-<script src="../visibility.js?v=11"></script>
+<script src="../visibility.js?v=12"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -198,7 +198,7 @@ button, input { font: inherit; color: inherit; } :focus-visible { outline: 2px s
     ['leds', 'Server lights', [['', 'Made for the level'], ['amber', 'Amber'], ['ice', 'Ice blue'], ['green', 'Green'], ['mixed', 'Mixed']]],
     ['sparks', 'Sparkles', [['none', 'None'], ['', 'Standard'], ['rich', 'Many']]],
     ['speed', 'Movement', [['calm', 'Calm'], ['', 'Standard'], ['lively', 'Lively']]]];
-  var DESK = [['room', 'Room light', 100], ['warm', 'Light colour: cool to warm', 0], ['night', 'Night light', 100, 1], ['leds', 'Server lights', 100, 1], ['signals', 'Data signals and tables: brightness', 100, 1], ['pulse', 'Data signals: speed', 100, 1], ['screen', 'Laptop screen', 100, 1], ['glow', 'Glow', 100, 1], ['bright', 'Brightness', 100], ['contrast', 'Contrast', 100], ['colour', 'Colour strength', 100], ['blur', 'Background blur', 100], ['camera', 'Camera movement', 100, 1], ['glide', 'Camera speed while scrolling', 100, 1], ['grain', 'Film grain', 100, 1], ['veil', 'Shade behind the headline', 100, 1], ['pace', 'Extra scroll after each project', 0, 1], ['people', 'Human movement', 100, 1], ['skinl', 'Skin tone, left hand: light to deep', 0, 1], ['skinr', 'Skin tone, right hand: light to deep', 0, 1], ['skino', 'Skin tone, office people: light to deep', 0, 1]];
+  var DESK = [['room', 'Room light', 100], ['warm', 'Light colour: cool to warm', 0], ['night', 'Night light', 100, 1], ['leds', 'Server lights', 100, 1], ['signals', 'Data signals and tables: brightness', 100, 1], ['pulse', 'Data signals: speed', 100, 1], ['screen', 'Laptop screen', 100, 1], ['glow', 'Glow', 100, 1], ['bright', 'Brightness', 100], ['contrast', 'Contrast', 100], ['colour', 'Colour strength', 100], ['blur', 'Background blur', 100], ['camera', 'Camera movement', 100, 1], ['glide', 'Camera speed while scrolling', 100, 1], ['grain', 'Film grain', 100, 1], ['veil', 'Shade behind the headline', 100, 1], ['pace', 'Extra scroll after each section, visuals only', 45, 1], ['people', 'Human movement', 100, 1], ['skinl', 'Skin tone, left hand: light to deep', 0, 1], ['skinr', 'Skin tone, right hand: light to deep', 0, 1], ['skino', 'Skin tone, office people: light to deep', 0, 1]];
   function rawTune(list) { var o = {}; var t = SITE.tuneOf(list); Object.keys(t).forEach(function (k) { o[k] = Math.round(t[k] * 100); }); return o; }
   function setTune(k, v) {
     if (busy) return; var o = rawTune(draft); DESK.forEach(function (d) { if (k === null) delete o[d[0]]; else if (d[0] === k) { if (v === d[2]) delete o[k]; else o[k] = v; } }); draft = draft.filter(function (x) { return !/^tune:/.test(x); }); var ks = Object.keys(o); if (ks.length) draft.push('tune:' + ks.sort().map(function (q) { return q + '=' + o[q]; }).join(','));
