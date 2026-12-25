@@ -500,13 +500,12 @@
       var gBuf = buffer(q), BO = BARS.map(function (b, i) { return { x: b[0], y: b[1], i: i, z: 0 }; });
 
       // the ending: two golden hands reach in from both sides, close and lock. One rigged hand, drawn twice, half a turn apart.
-      // hand mesh: WebXR Input Profiles generic hand, MIT licence, (c) 2019 Amazon
+      // hand mesh: MakeHuman base mesh, CC0
       var HD = E.hand();
       function makeRig(HD, subdiv) {
-        var bin = Uint8Array.from(atob(HD.d), function (c) { return c.charCodeAt(0); }), V = HD.v, T = HD.t, o = 0, i, k, a;
-        var qp = new Uint16Array(bin.buffer.slice(0, V * 6)); o = V * 6; var tri = Array.from(new Uint16Array(bin.buffer.slice(o, o + T * 6))); o += T * 6;
-        var ji = bin.subarray(o, o + V * 3); o += V * 3; var jw = bin.subarray(o, o + V * 3); o += V * 3; var nn = new Int8Array(bin.buffer.slice(o, o + V * 3));
-        var vs = []; for (i = 0; i < V; i++) { var v = { p: [], n: [], w: {} }; for (k = 0; k < 3; k++) { v.p[k] = HD.lo[k] + qp[i * 3 + k] / 65535 * (HD.hi[k] - HD.lo[k]); v.n[k] = nn[i * 3 + k] / 127; if (jw[i * 3 + k]) v.w[ji[i * 3 + k]] = jw[i * 3 + k] / 255; } vs.push(v); }
+        var raw = function (x) { return Uint8Array.from(atob(x), function (c) { return c.charCodeAt(0); }); }, V = HD.v, i, k, qp = new Uint16Array(raw(typeof LOOKS !== "undefined" && LOOKS && LOOKS.hold === 'fist' ? HD.pf : HD.p).buffer), tri = Array.from(new Uint16Array(raw(HD.i).buffer)), wt = HD.w[typeof LOOKS !== "undefined" && LOOKS && (LOOKS.hold === 'shake' || LOOKS.hold === 'fist') ? 'other' : 'clasp'], ji = raw(wt[0]), jw = raw(wt[1]), vs = [];
+        for (i = 0; i < V; i++) { var v = { p: [], n: [0, 0, 0], w: {} }; for (k = 0; k < 3; k++) { v.p[k] = HD.lo[k] + qp[i * 3 + k] / 65535 * (HD.hi[k] - HD.lo[k]); if (jw[i * 3 + k]) v.w[ji[i * 3 + k]] = jw[i * 3 + k] / 255; } vs.push(v); }
+        for (i = 0; i < tri.length; i += 3) { var A0 = vs[tri[i]], B0 = vs[tri[i + 1]], C0 = vs[tri[i + 2]], nn = crs(sub(B0.p, A0.p), sub(C0.p, A0.p)); [A0, B0, C0].forEach(function (q) { for (var z = 0; z < 3; z++) q.n[z] += nn[z]; }); } var sg = 0; vs.forEach(function (q) { var L = Math.hypot(q.n[0], q.n[1], q.n[2]) || 1; for (var z = 0; z < 3; z++) q.n[z] /= L; sg += (q.p[0] - 0.0384) * q.n[0] + (q.p[2] - 0.0102) * q.n[2]; }); if (sg < 0) vs.forEach(function (q) { q.n = q.n.map(function (x) { return -x; }); });
         function mid(a, b) { var m = { p: [], n: [], w: {} }, k, da = 0, db = 0; for (k = 0; k < 3; k++) { m.p[k] = (a.p[k] + b.p[k]) / 2; m.n[k] = a.n[k] + b.n[k]; }
           for (k = 0; k < 3; k++) { da += (m.p[k] - a.p[k]) * a.n[k]; db += (m.p[k] - b.p[k]) * b.n[k]; } var L = Math.hypot(m.n[0], m.n[1], m.n[2]) || 1;
           for (k = 0; k < 3; k++) { m.p[k] -= (da * a.n[k] + db * b.n[k]) * 0.36; m.n[k] /= L; } [a, b].forEach(function (s) { for (var q in s.w) m.w[q] = (m.w[q] || 0) + s.w[q] / 2; }); return m; }
@@ -536,7 +535,7 @@
         'vec4 row(int r, vec3 w){ return uB[int(aJ.x) * 3 + r] * w.x + uB[int(aJ.y) * 3 + r] * w.y + uB[int(aJ.z) * 3 + r] * w.z; }',
         'vec3 place(vec3 v){ float f = -v.y, p = -v.x, t = -v.z; return vec3(uAt.x * f - uAt.y * t, uAt.y * f + uAt.x * t, -p); }',
         'void main(){ vec4 a = row(0, aW), b = row(1, aW), c = row(2, aW), h = vec4(aP + aN * (aX.w < 0.5 ? 0.0014 : 0.0), 1.0); vec3 p = vec3(dot(a, h), dot(b, h), dot(c, h)), n = vec3(dot(a.xyz, aN), dot(b.xyz, aN), dot(c.xyz, aN));',
-        '  p = place(p - vec3(0.012, -0.006, -0.004)); p.z += uAt.z; n = normalize(place(n)); p += uOff; vIn = -n.z; if (uSide > 0.5) { p.xz = -p.xz; n.xz = -n.xz; }',
+        '  n = normalize(n); p += uOff; vIn = -n.z; if (uSide > 0.5) { if (uAt.y > 0.5) { p.x = -p.x; n.x = -n.x; } else { p.xz = -p.xz; n.xz = -n.xz; } }',
         '  p = p * uAt.w; p.y -= 0.2; vP = p; p = p * uPut.x + vec3(0.0, uPut.y, 0.0); vN = mat3(uModel[0].xyz, uModel[1].xyz, uModel[2].xyz) * n; vec4 w = uModel * vec4(p, 1.0); w.z -= CZ; vV = w.xyz; gl_Position = uProj * w; vC = vec4(gl_Position.xy, gl_Position.w, aP.y); vX = aX; }'].join('\n'),
         ['precision highp float; varying vec3 vN; varying vec3 vV; varying vec3 vP; varying vec4 vX; varying vec4 vC; varying float vIn; uniform float uQuiet; uniform float uGrip; uniform float uFlash; uniform float uLine; uniform vec3 uClk;', ENV,
         'float hand(vec2 p, float a, float len, float w){ vec2 d = vec2(sin(a), cos(a)); float al = dot(p, d), ac = abs(dot(p, vec2(d.y, -d.x))); return smoothstep(w + 0.025, w - 0.005, ac) * step(-0.14, al) * smoothstep(len + 0.02, len - 0.02, al); }',
@@ -557,9 +556,9 @@
         '  if (far > 0.0) c += (uLt > 0.5 ? vec3(0.15, 0.05, -0.05) : hi) * smoothstep(0.08, 0.0, d);',
         '  float y = vC.y / vC.z; float quiet = mix(1.0, uLt > 0.5 ? 0.22 : 0.26, uQuiet * smoothstep(uLine + 0.10, uLine - 0.16, y)); gl_FragColor = vec4(mix(uBg, c, uVis * quiet), 1.0); }'].join('\n'), ['uB', 'uSide', 'uAt', 'uOff', 'uPut', 'uQuiet', 'uGrip', 'uFlash', 'uLine', 'uClk'], [['aP', 3], ['aN', 3], ['aJ', 3], ['aW', 3], ['aX', 4]]);
       var hBufs = (function () {
-        var rig = makeRig(HD, 1), J = HD.j, q = [], TAU = Math.PI * 2;
-        var nails = [3, 8, 13, 18, 23].map(function (b, i) { var d = sub(J[b + 1], J[b]), L = Math.hypot(d[0], d[1], d[2]); d = d.map(function (x) { return x / L; }); var up = i ? [1, 0, 0] : [0.35, 0.94, 0.0], k = up[0] * d[0] + up[1] * d[1] + up[2] * d[2]; up = [up[0] - k * d[0], up[1] - k * d[1], up[2] - k * d[2]]; k = Math.hypot(up[0], up[1], up[2]); up = up.map(function (x) { return x / k; });
-          return { b: b, c: [0, 1, 2].map(function (a) { return J[b][a] + d[a] * L * 1.12; }), d: d, up: up, sd: crs(d, up), l: (i ? 0.0062 : 0.0076), w: [0.0062, 0.0054, 0.0056, 0.0053, 0.0045][i] }; });
+        var rig = makeRig(HD, 1), q = [], TAU = Math.PI * 2;
+        var nails = [4, 7, 10, 13, 16].map(function (b, i) { var tp = HD.tip[typeof LOOKS !== "undefined" && LOOKS && (LOOKS.hold === 'shake' || LOOKS.hold === 'fist') ? 'other' : 'clasp'][i], d = sub(tp[1], tp[0]), L = Math.hypot(d[0], d[1], d[2]); d = d.map(function (x) { return x / L; }); var up = i ? [1, 0, 0] : [0.74, 0.25, -0.62], k = up[0] * d[0] + up[1] * d[1] + up[2] * d[2]; up = [up[0] - k * d[0], up[1] - k * d[1], up[2] - k * d[2]]; k = Math.hypot(up[0], up[1], up[2]); up = up.map(function (x) { return x / k; });
+          return { b: b, c: [0, 1, 2].map(function (a) { return tp[0][a] + d[a] * L * 0.70; }), d: d, up: up, sd: crs(d, up), l: (i ? 0.0060 : 0.0076), w: [0.0066, 0.0053, 0.0056, 0.0052, 0.0044][i] }; });
         function dt(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
         rig.vs.forEach(function (v) { var ks = Object.keys(v.w).sort(function (a, b) { return v.w[b] - v.w[a]; }).slice(0, 3), s = 0; ks.forEach(function (k) { s += v.w[k]; }); while (ks.length < 3) ks.push(-1);
           v.j = ks.map(function (k) { return Math.max(0, +k); }); v.g = ks.map(function (k) { return k === -1 ? 0 : v.w[k] / s; }); v.x = [9, 9, -1, 0];
@@ -568,8 +567,8 @@
         // forearm and cuff: sheets wrapped round the wrist; u runs round, v runs along
         function wrap(kind, nu, nv, fn, ex) { function at(u, v) { return fn(u * TAU, v); } function V(u, v) { var e = 0.003, p = at(u, v), a = sub(at(u + e, v), at(u - e, v)), b = sub(at(u, v + e), at(u, v - e)), n = crs(b, a), L = Math.hypot(n[0], n[1], n[2]) || 1; return p.concat(n.map(function (x) { return x / L; }), [0, 0, 0, 1, 0, 0], ex ? ex(p) : [9, 9, -1, kind]); }
           for (var i = 0; i < nu; i++) for (var j = 0; j < nv; j++) { var A = V(i / nu, j / nv), B = V((i + 1) / nu, j / nv), C = V((i + 1) / nu, (j + 1) / nv), D = V(i / nu, (j + 1) / nv); q.push.apply(q, A.concat(B, C, A, C, D)); } }
-        var CX = 0.0384, CZ0 = 0.0102, RX = 0.0192, RZ = 0.0268;
-        wrap(0, 48, 34, function (a, v) { var g = v * v * (3 - 2 * v), k = 1 + 0.62 * Math.min(1, v * 1.5) * (1 - 0.18 * Math.max(0, v - 0.6)) - 0.05 * Math.exp(-v * 30); var sq = 1 + 0.03 * Math.cos(2 * a); return [CX + 0.004 * g + Math.cos(a) * RX * (k + 0.25 * g) * sq, 0.056 + v * 0.30, CZ0 + 0.004 * g + Math.sin(a) * RZ * k * sq]; });
+        var CX = 0.0384, CZ0 = 0.0102, RX = 0.0206, RZ = 0.0272;
+        if (0) wrap(0, 48, 34, function (a, v) { var g = v * v * (3 - 2 * v), k = 1 + 0.62 * Math.min(1, v * 1.5) * (1 - 0.18 * Math.max(0, v - 0.6)) - 0.05 * Math.exp(-v * 30); var sq = 1 + 0.03 * Math.cos(2 * a); return [CX + 0.004 * g + Math.cos(a) * RX * (k + 0.25 * g) * sq, 0.056 + v * 0.30, CZ0 + 0.004 * g + Math.sin(a) * RZ * k * sq]; });
         var n0 = q.length / 16, pw = function (x, e) { return (x < 0 ? -1 : 1) * Math.pow(Math.abs(x), e); };
         // the watch: a link strap, a turned case, a crown and a dial that shows the visitor's own time
         var WY = 0.1000, WX = CX + 0.0253;
@@ -584,18 +583,19 @@
           wrap(2, 18, 8, function (a, v) { var b = v * TAU, A = Math.cos(a), B = Math.sin(a), l = 0.0036 + Math.cos(b) * 0.0011, w = 0.0029 + Math.cos(b) * 0.0011, h = Math.sin(b) * 0.0011; return [0, 1, 2].map(function (k) { return c0[k] + tx[k] * A * l + sd[k] * B * w + nn[k] * h; }); }); })((L + 0.5) / 34 * TAU, L % 2 ? 0.62 : -0.62);
         return { b: buffer(q), n0: n0, n1: n1, n2: q.length / 16 };
       })();
-      // the closing movement was solved step by step so that no finger ever cuts through the other hand: one row per twentieth of the way, from 0.10
-      var GRIP = [[[2.1,6.8,14.4,9.3],[0.8,5.5,12.6,8.4],[-0.0,7.3,14.3,9.2],[-1.3,11.1,17.6,11.3],[-1.9,-5.1,11.1,13.2]],[[2.1,6.8,14.4,9.3],[0.8,5.5,12.6,8.4],[-0.0,7.3,14.3,9.2],[-1.3,11.1,17.6,11.3],[-1.9,-5.1,11.1,13.2]],[[2.1,6.8,14.4,9.3],[0.8,5.5,12.6,8.4],[-0.0,7.3,14.3,9.2],[-1.3,11.1,17.6,11.3],[-1.9,-5.1,11.1,13.2]],[[2.1,6.8,14.4,9.3],[0.8,5.5,12.6,8.4],[-0.0,7.3,14.3,9.2],[-1.3,11.1,17.6,11.3],[-1.9,-5.1,11.1,13.2]],[[2.1,6.8,14.4,9.3],[0.8,5.5,12.6,8.4],[-0.0,7.3,14.3,9.2],[-1.3,11.1,17.6,11.3],[-1.9,-5.1,11.1,13.2]],[[2.1,6.8,14.4,9.3],[0.8,5.5,12.6,8.4],[-0.0,7.3,14.3,9.2],[-1.3,11.1,17.6,11.3],[-1.9,-5.1,11.1,13.2]],[[2.1,6.8,14.4,9.3],[0.8,5.5,12.6,8.4],[-0.0,7.3,14.3,9.2],[-1.3,11.1,17.6,11.3],[-1.9,-5.1,11.1,13.2]],[[2.1,6.8,14.4,9.3],[0.8,5.5,12.6,8.4],[-0.0,7.3,14.3,9.2],[-1.3,11.1,17.6,11.3],[-1.9,-5.1,11.1,13.2]],[[2.1,6.8,14.4,9.3],[0.8,5.5,12.6,8.4],[-0.0,7.3,14.3,9.2],[-1.3,11.1,17.6,11.3],[-1.9,-5.1,11.1,13.2]],[[2.0,7.9,16.2,9.8],[0.8,6.8,14.3,8.9],[-0.2,8.6,15.7,10.1],[-1.5,12.0,18.9,12.1],[-1.9,-5.1,11.1,13.2]],[[1.8,11.0,21.0,11.2],[0.9,10.5,19.0,10.4],[-0.8,12.0,19.4,12.7],[-2.0,14.5,22.5,14.1],[-1.9,-5.1,11.1,13.2]],[[1.5,15.6,28.2,13.2],[1.1,15.8,25.9,12.5],[-1.7,17.1,25.0,16.5],[-2.7,18.1,27.7,17.1],[-1.9,-5.1,11.1,13.2]],[[1.2,21.1,36.8,15.7],[1.3,22.3,34.3,15.1],[-2.7,23.3,31.7,21.1],[-3.7,22.5,34.1,20.8],[-1.9,-5.1,11.1,13.2]],[[0.8,27.1,46.3,18.4],[1.4,29.4,43.4,17.9],[-3.9,30.1,39.0,26.1],[-4.6,27.3,41.0,24.8],[-1.9,-5.1,11.1,13.2]],[[0.4,33.1,55.7,21.1],[1.6,36.4,52.6,20.8],[-5.0,36.8,46.3,31.2],[-5.6,32.1,47.9,28.7],[-1.9,-5.1,11.1,13.2]],[[0.1,38.6,64.4,23.6],[1.8,42.9,60.9,23.4],[-6.1,43.0,53.0,35.8],[-6.6,36.5,54.2,32.4],[-10.2,-18.0,37.1,44.7]],[[-0.2,43.1,71.5,25.6],[2.0,48.3,67.9,25.5],[-6.9,48.1,58.5,39.6],[-7.3,40.2,59.5,35.4],[-11.4,-19.8,40.8,49.2]],[[-0.4,46.2,76.3,27.0],[2.1,51.9,72.5,26.9],[-7.5,51.6,62.3,42.2],[-7.6,41.6,61.6,36.6],[-12.2,-21.1,43.3,52.2]],[[-0.5,47.3,78.1,27.5],[2.1,53.2,74.3,27.5],[-7.7,52.9,63.6,43.1],[-8.0,43.5,64.3,38.2],[-12.4,-21.5,44.2,53.3]]];
-      var hMat = new Float32Array(300), NOW = [[], [], [], [], []], HS = 47;
-      function handAt(u, t) {   // u: 0 apart, 1 locked. fills hMat and says where the hand stands
-        var i, j, come = 1 - s01(0, 0.80, u), grip = s01(0.62, 0.96, u), x = Math.max(0, Math.min(18, (u - 0.10) / 0.05)), q = Math.min(17, Math.floor(x)), f = Math.min(1, x - q), A = GRIP[q], B = GRIP[q + 1], Z = GRIP[Math.max(0, q - 1)], Y = GRIP[Math.min(18, q + 2)];
-        for (i = 0; i < 5; i++) for (j = 0; j < 4; j++) NOW[i][j] = 0.5 * (2 * A[i][j] + (B[i][j] - Z[i][j]) * f + (2 * Z[i][j] - 5 * A[i][j] + 4 * B[i][j] - Y[i][j]) * f * f + (3 * A[i][j] - Z[i][j] - 3 * B[i][j] + Y[i][j]) * f * f * f) + (i < 4 && j ? Math.sin(t * 1.1 + i * 0.8) * 2.0 * come : 0);
-        boneMats(HD.j, NOW, hMat); var th = (40.78 - 10 * come) * DEG, D = 0.17 * come;
-        return { c: Math.cos(th), s: Math.sin(th), gap: 0.01146 + 0.050 * (1 - s01(0.52, 0.86, u)), x: -D * 0.86 + (0.00906), y: -D * 0.5 + (-0.00847), grip: grip };
+      // the hands: a real body mesh, posed moment by moment; the locked hands then move together like a real shake
+      var HK = typeof LOOKS !== "undefined" && LOOKS && LOOKS.hold || "clasp"; if (!HD.f[HK]) HK = "clasp"; var HF = new Float32Array(Uint8Array.from(atob(HD.f[HK]), function (c) { return c.charCodeAt(0); }).buffer), HN = HD.n[HK], HIT = HD.hit[HK], LV = HD.lv[HK], since = -1;
+      var BEATS = { shake: [[0, -0.022], [0.12, -0.022], [0.62, 0.047], [1.15, -0.021], [1.75, 0.038], [2.30, -0.007], [2.85, 0.012], [3.5, 0.004]], clasp: [[0, -0.034], [0.34, 0.010], [0.72, -0.030], [1.08, 0.003], [1.48, -0.017], [1.95, -0.003], [2.5, -0.008]], fist: [[0, 0], [0.10, 0], [0.34, 0.098], [0.62, 0.090], [1.10, 0.004], [1.30, 0.020], [1.62, 0], [2.4, 0]] }[HK];
+      var hMat = new Float32Array(300), HS = 47;
+      function level(q) { var B = BEATS, n = B.length - 1, i = 0; if (q >= B[n][0]) return B[n][1] + (HK === 'fist' ? 0 : 0.0022 * Math.sin((q - B[n][0]) * 1.5)); while (i < n - 1 && q > B[i + 1][0]) i++; var f = Math.max(0, Math.min(1, (q - B[i][0]) / (B[i + 1][0] - B[i][0]))); return B[i][1] + (B[i + 1][1] - B[i][1]) * (0.5 - 0.5 * Math.cos(Math.PI * f)); }
+      function handAt(u, t) {   // u: 0 apart, 1 locked. fills hMat
+        var k = HIT * Math.min(1, u / 0.93), i, a, b, f, on = u >= 0.93; if (on && !reduce) { if (since < 0 || t < since) since = t; var g = level(t - since), j = 0, up = LV[1] > LV[0] ? 1 : -1; while (j < LV.length - 2 && (g - LV[j + 1]) * up > 0) j++; k = HIT + Math.max(0, Math.min(LV.length - 1, j + (g - LV[j]) / (LV[j + 1] - LV[j]))); } else if (!on) since = -1;
+        k = Math.max(0, Math.min(HN - 1.001, k)); a = Math.floor(k); f = k - a; b = a * 204; for (i = 0; i < 204; i++) hMat[i] = HF[b + i] * (1 - f) + HF[b + 204 + i] * f;
+        return { grip: s01(0.80, 0.95, u), mir: HK === 'fist' ? 1 : 0 };
       }
       function drawHands(c, k) {   // k: 0 out of sight, 1 locked
         var i, h = handAt(k, c.t), grip = h.grip, ph = isMobile, far = 0.30 * (1 - s01(0, 0.5, k));
-        gl.uniform4fv(hnd.u.uB, hMat.subarray(0, 288)); gl.uniform4f(hnd.u.uAt, h.c, h.s, h.gap, HS); gl.uniform3f(hnd.u.uOff, h.x - far * 0.86, h.y - far * 0.5, 0);
+        gl.uniform4fv(hnd.u.uB, hMat.subarray(0, 288)); gl.uniform4f(hnd.u.uAt, 0, h.mir, 0, HS); gl.uniform3f(hnd.u.uOff, -far * 0.86, -far * 0.5, 0);
         gl.uniform3f(hnd.u.uPut, 1 - (ph ? 0.2 : 0.27) * c.qt, (ph ? 3.7 : 2.35) * c.qt, 0); gl.uniform1f(hnd.u.uGrip, grip); gl.uniform1f(hnd.u.uFlash, Math.exp(-Math.pow((k - 0.93) / 0.022, 2))); gl.uniform1f(hnd.u.uLine, ph ? 0.03 : -0.06);
         var now = new Date(), se = now.getSeconds() + now.getMilliseconds() / 1000, mi = now.getMinutes() + se / 60, ho = now.getHours() % 12 + mi / 60; gl.uniform3f(hnd.u.uClk, ho / 12 * 6.28318, mi / 60 * 6.28318, se / 60 * 6.28318);
         for (i = 0; i < 2; i++) { gl.uniform1f(hnd.u.uSide, i); gl.drawArrays(gl.TRIANGLES, 0, hBufs.n0); if (i) gl.drawArrays(gl.TRIANGLES, hBufs.n1, hBufs.n2 - hBufs.n1); else gl.drawArrays(gl.TRIANGLES, hBufs.n0, hBufs.n1 - hBufs.n0); }
@@ -745,7 +745,7 @@
         var solid = mesh && mesh.draw(model, PROJ, reduce ? 4.0 : t, cs.mix, cs.alpha, pose, cs.z);
         var inM = state.active && state.active.id === 'method'; cs.cut += ((wd && (inM || cs.mix < 1.2) ? 1 : 0) - cs.cut) * Math.min(1, dt * 2.5);
         var mc = { model: model, t: reduce ? 4.0 : t, mix: cs.mix, x: cs.x, vis: (inM || cs.mix > 2.6 || cs.mix < 1.2 ? cs.alpha : Math.min(0.24, cs.alpha * 0.6)) * (wd ? 1 : (inM ? 0.92 : 0.8)), sv: cs.alpha, dr: cs.dr, qt: cs.qt, ph: (cs.ph += ((innerWidth < 860 && inM ? 1 : 0) - cs.ph) * Math.min(1, dt * 3)), cut: [-0.12 - 1.4 * (1 - cs.cut), 0.24 - 1.3 * (1 - cs.cut)] };
-        cs.dr += (state.drain - cs.dr) * Math.min(1, dt * 3); cs.qt += (state.quiet - cs.qt) * Math.min(1, dt * 5); cs.vis += (mc.vis - cs.vis) * Math.min(1, dt * 3); mc.vis = cs.vis;
+        cs.dr += (state.drain - cs.dr) * Math.min(1, dt * 3); cs.qt += ((document.body.classList.contains('watching') ? 0 : state.quiet) - cs.qt) * Math.min(1, dt * 5); cs.vis += (mc.vis - cs.vis) * Math.min(1, dt * 3); mc.vis = cs.vis;
         warm++; if (metal && warm === 24) {   // prepare the metal scenes once, early and unseen, so the first scroll is already smooth
           [1.0, 1.9, 2.5].forEach(function (q) { var w = {}; for (var kk in mc) w[kk] = mc[kk]; w.mix = q; metal.solid(w); metal.light(w); });
           gl.depthMask(true); gl.disable(gl.BLEND); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); if (mesh) solid = mesh.draw(model, PROJ, reduce ? 4.0 : t, cs.mix, cs.alpha, pose, cs.z);
