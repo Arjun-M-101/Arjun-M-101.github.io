@@ -56,7 +56,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#090d11">
-<script src="visibility.js?v=16"></script>
+<script src="visibility.js?v=17"></script>
 <title>Arjun M · From mainframe to medallion</title>
 <meta name="description" content="Arjun M builds batch and streaming data pipelines on AWS, coming from three years of enterprise Db2 on IBM mainframes.">
 <link rel="canonical" href="https://arjun-m-101.github.io/">
@@ -2698,10 +2698,10 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
       // the hands: a real body mesh, posed moment by moment; the locked hands then move together like a real shake
       var HK = typeof LOOKS !== "undefined" && LOOKS && LOOKS.hold || "clasp"; if (!HD.f[HK]) HK = "clasp"; var HF = new Float32Array(Uint8Array.from(atob(HD.f[HK]), function (c) { return c.charCodeAt(0); }).buffer), HN = HD.n[HK], HIT = HD.hit[HK], LV = HD.lv[HK], since = -1;
       var BEATS = { shake: [[0, -0.022], [0.12, -0.022], [0.62, 0.047], [1.15, -0.021], [1.75, 0.038], [2.30, -0.007], [2.85, 0.012], [3.5, 0.004]], clasp: [[0, -0.034], [0.34, 0.010], [0.72, -0.030], [1.08, 0.003], [1.48, -0.017], [1.95, -0.003], [2.5, -0.008]], fist: [[0, 0], [0.10, 0], [0.34, 0.098], [0.62, 0.090], [1.10, 0.004], [1.30, 0.020], [1.62, 0], [2.4, 0]] }[HK];
-      var hMat = new Float32Array(300), HS = 47;
+      var hLast = null, hMat = new Float32Array(300), HS = 47;
       function level(q) { var B = BEATS, n = B.length - 1, i = 0; if (q >= B[n][0]) return B[n][1] + (HK === 'fist' ? 0 : 0.0022 * Math.sin((q - B[n][0]) * 1.5)); while (i < n - 1 && q > B[i + 1][0]) i++; var f = Math.max(0, Math.min(1, (q - B[i][0]) / (B[i + 1][0] - B[i][0]))); return B[i][1] + (B[i + 1][1] - B[i][1]) * (0.5 - 0.5 * Math.cos(Math.PI * f)); }
       function handAt(u, t) {   // u: 0 apart, 1 locked. fills hMat
-        var k = HIT * Math.min(1, u / 0.93), i, a, b, f, on = u >= 0.93; if (on && !reduce) { if (since < 0 || t < since) since = t; var g = level(t - since), j = 0, up = LV[1] > LV[0] ? 1 : -1; while (j < LV.length - 2 && (g - LV[j + 1]) * up > 0) j++; k = HIT + Math.max(0, Math.min(LV.length - 1, j + (g - LV[j]) / (LV[j + 1] - LV[j]))); } else if (!on) since = -1; window.SITE_HOLD = on ? 1 : 0; if (window.SITE_SOUND) window.SITE_HOLD = on ? 1 : 0;
+        var k = HIT * Math.min(1, u / 0.93), i, a, b, f, on = u >= 0.93; if (on && !reduce) { if (since < 0 || t < since) since = t; var g = level(t - since), j = 0, up = LV[1] > LV[0] ? 1 : -1; while (j < LV.length - 2 && (g - LV[j + 1]) * up > 0) j++; k = HIT + Math.max(0, Math.min(LV.length - 1, j + (g - LV[j]) / (LV[j + 1] - LV[j]))); } else if (!on) since = -1; var rn = performance.now(); if (hLast && rn > hLast[1]) window.SITE_RUB = { v: Math.abs(k - hLast[0]) / (rn - hLast[1]) * 1000 / 7, t: rn }; hLast = [k, rn]; if (window.SITE_SOUND) var rn = performance.now(); if (hLast && rn > hLast[1]) window.SITE_RUB = { v: Math.abs(k - hLast[0]) / (rn - hLast[1]) * 1000 / 7, t: rn }; hLast = [k, rn];
         k = Math.max(0, Math.min(HN - 1.001, k)); a = Math.floor(k); f = k - a; b = a * 204; for (i = 0; i < 204; i++) hMat[i] = HF[b + i] * (1 - f) + HF[b + 204 + i] * f;
         return { grip: s01(0.80, 0.95, u), mir: HK === 'fist' ? 1 : 0 };
       }
@@ -2916,7 +2916,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
     function off() { gl3 = null; root.classList.add('no-gl'); document.body.classList.add('no-gl'); }
     function file(name, ok, no) {
       var F = window.SITE_FX || {}; if (F[name]) return ok(); if (files[name]) { files[name].push([ok, no]); return; } files[name] = [[ok, no]];
-      var e = document.createElement('script'); e.src = 'fx/' + name + '.js?v=15'; function done(i) { var l = files[name]; delete files[name]; l.forEach(function (f) { f[i](); }); }
+      var e = document.createElement('script'); e.src = 'fx/' + name + '.js?v=16'; function done(i) { var l = files[name]; delete files[name]; l.forEach(function (f) { f[i](); }); }
       e.onload = function () { done(0); }; e.onerror = function () { e.remove(); done(1); }; document.head.appendChild(e);
     }
     function make(n) {
@@ -2951,7 +2951,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
     // the glass tables for the drawn levels: a real sheet of glass beside the text
     var sheet = null; function glass() { var want = !!(cur && !cur.e.film && cur.n > 0 && look && look.story === 'tables'); if (want && !sheet) file('tables', function () { if (!sheet) sheet = SITE_FX.tables.mount(state); }, function () {}); else if (!want && sheet) { sheet.stop(); sheet = null; } }
     // the light controls work on every level; Realistic has real lamps, the others are graded as a picture
-    function grade() { var g = function (k, d) { return tune[k] === undefined ? d : tune[k]; }, f = []; if (cur && !cur.e.film) { var b = g('bright', 1) * (0.55 + 0.45 * g('room', 1)); if (Math.abs(b - 1) > 0.01) f.push('brightness(' + b.toFixed(2) + ')'); if (g('contrast', 1) !== 1) f.push('contrast(' + g('contrast', 1) + ')'); if (g('colour', 1) !== 1) f.push('saturate(' + g('colour', 1) + ')'); var w = g('warm', 0); if (w > 0.02) f.push('sepia(' + (w * 0.45).toFixed(2) + ')'); else if (w < -0.02) f.push('hue-rotate(' + (-w * 22).toFixed(0) + 'deg)'); if (g('blur', 1) > 1.05) f.push('blur(' + ((g('blur', 1) - 1) * 5).toFixed(1) + 'px)'); } box.style.filter = f.join(' ') || 'none'; }
+    function grade() { window.SITE_TUNE = tune; var g = function (k, d) { return tune[k] === undefined ? d : tune[k]; }, f = []; if (cur && !cur.e.film) { var b = g('bright', 1) * (0.55 + 0.45 * g('room', 1)); if (Math.abs(b - 1) > 0.01) f.push('brightness(' + b.toFixed(2) + ')'); if (g('contrast', 1) !== 1) f.push('contrast(' + g('contrast', 1) + ')'); if (g('colour', 1) !== 1) f.push('saturate(' + g('colour', 1) + ')'); var w = g('warm', 0); if (w > 0.02) f.push('sepia(' + (w * 0.45).toFixed(2) + ')'); else if (w < -0.02) f.push('hue-rotate(' + (-w * 22).toFixed(0) + 'deg)'); if (g('blur', 1) > 1.05) f.push('blur(' + ((g('blur', 1) - 1) * 5).toFixed(1) + 'px)'); } box.style.filter = f.join(' ') || 'none'; }
     function wanted(n) {
       n = Math.max(0, Math.min(6, n)); if (live) return n;
       try { var k = sessionStorage.getItem('am_fx'); if (k !== null) n = Math.min(n, Math.max(1, +k)); } catch (e) { /* fine */ }
@@ -2973,7 +2973,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
       // sound: never by itself, and not remembered either
       var sb = document.getElementById('sndBtn'), snd = null, hear = false; window.SITE_SECTION = function () { return state.active ? state.active.id : ''; };
       function sound(v) { hear = v; sb.setAttribute('aria-pressed', v); sb.title = 'Sound: ' + (v ? 'on' : 'off'); sb.setAttribute('aria-label', sb.title); if (snd) snd.set(v); }
-      sb.addEventListener('click', function () { var v = !hear; if (snd || !v) return sound(v); sound(true); var e = document.createElement('script'); e.src = 'fx/sound.js?v=15'; e.onload = function () { snd = SITE_FX.sound(); if (!snd) { sb.style.display = 'none'; return; } snd.set(hear); window.SITE_SOUND = snd; }; e.onerror = function () { sound(false); }; document.head.appendChild(e); });
+      sb.addEventListener('click', function () { var v = !hear; if (snd || !v) return sound(v); sound(true); var e = document.createElement('script'); e.src = 'fx/sound.js?v=16'; e.onload = function () { snd = SITE_FX.sound(); if (!snd) { sb.style.display = 'none'; return; } snd.set(hear); window.SITE_SOUND = snd; }; e.onerror = function () { sound(false); }; document.head.appendChild(e); });
       setInterval(function () { if (watching) { var a = state.active, h = a && a.querySelector('.kicker, .eyebrow, h1, h2'); tag.textContent = a ? ({ about: 'About', method: 'How I build', work: 'Mainframe to cloud', projects: 'Projects', telemetry: 'Connected car', lakehouse: 'Lakehouse', lab: 'SpecFlow', settle: 'Settle', stack: 'Toolbox', vision: 'Vision', contact: 'Contact' }[a.id] || 'Start') : ''; } if (cur && cur.e.watch) cur.e.watch(watching); }, 500);
       if (!live) try { on = localStorage.getItem(KEY) !== 'off'; } catch (e) { /* fine */ } draw(); if (on) show(first());
     })();
