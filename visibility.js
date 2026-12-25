@@ -20,12 +20,25 @@
   var S = window.SITE = { items: Object.keys(ITEMS), url: URL_, stats: null, fx: 3 };
 
   // style choices for the background travel in the list too, as "group:choice"; what is not listed is the standard look
-  var STYLES = S.styles = { gold: ['biscuits', 'cubes', 'coins'], stamp: ['off'], tone: ['rose', 'copper', 'platinum'], silver: ['cables', 'pearls', 'sea'], data: ['dots', 'pixels', 'stars', 'code'],
-    end: ['wheel', 'globe', 'logo'], leds: ['ice', 'green', 'mixed'], speed: ['calm', 'lively'], sparks: ['none', 'rich'] };
+  var STYLES = S.styles = { gold: ['biscuits', 'cubes', 'coins'], stamp: ['off'], tone: ['rose', 'copper', 'platinum'], silver: ['cables', 'pearls', 'sea'], data: ['dots', 'pixels', 'stars', 'code', '01'],
+    end: ['shake', 'fist', 'wheel', 'globe', 'logo'], story: ['metal', 'tables'], hands: ['gold', 'skin'], leds: ['ice', 'green', 'mixed', 'amber'], accent: ['ice', 'emerald', 'violet', 'coral', 'silver'], font: ['sans', 'mono'], ring: ['off'], reveal: ['off'], hud: ['off'], speed: ['calm', 'lively'], sparks: ['none', 'rich'] };
   function styled(x) { var p = String(x).split(':'); return p.length === 2 && STYLES.hasOwnProperty(p[0]) && STYLES[p[0]].indexOf(p[1]) >= 0; }
   S.styleOf = function (list) { var o = null; list.forEach(function (x) { if (styled(x)) { x = x.split(':'); (o = o || {})[x[0]] = x[1]; } }); return o; };
+  // the light desk: one entry, "tune:room=120,warm=-20", in percent; what is not listed stands at its usual place
+  var TUNE = S.tunes = { room: [0, 200], warm: [-100, 100], night: [0, 250], leds: [0, 300], signals: [0, 300], screen: [0, 250], glow: [0, 400], bright: [40, 200], contrast: [60, 160], colour: [0, 200], blur: [0, 250], camera: [0, 300], grain: [0, 300], veil: [0, 130] };
+  var PAGE = S.pages = { tiles: [0, 100], frost: [0, 40], corner: [0, 200], edge: [0, 100], head: [60, 130], text: [85, 125] };
+  function tuned(x) { return /^tune:([a-z]+=-?\d{1,3})(,[a-z]+=-?\d{1,3})*$/.test(x) && x.slice(5).split(',').every(function (q) { q = q.split('='); return TUNE.hasOwnProperty(q[0]) && +q[1] >= TUNE[q[0]][0] && +q[1] <= TUNE[q[0]][1]; }); }
+  function paged(x) { return /^page:([a-z]+=\d{1,3})(,[a-z]+=\d{1,3})*$/.test(x) && x.slice(5).split(',').every(function (q) { q = q.split('='); return PAGE.hasOwnProperty(q[0]) && +q[1] >= PAGE[q[0]][0] && +q[1] <= PAGE[q[0]][1]; }); }
+  S.pageOf = function (list) { var o = {}; list.forEach(function (x) { if (paged(x)) x.slice(5).split(',').forEach(function (q) { q = q.split('='); o[q[0]] = +q[1]; }); }); return o; };
+  // the author's touches on the page itself: tiles, corners, sizes, colour
+  S.dress = function (list) {
+    var r = document.documentElement, o = S.pageOf(list), k = S.styleOf(list) || {}, b = document.body; function set(n, v) { [r, b].forEach(function (e) { if (!e) return; if (v === undefined) e.style.removeProperty(n); else e.style.setProperty(n, v); }); }
+    set('--panel-a', o.tiles === undefined ? undefined : o.tiles / 100); set('--panel-blur', o.frost === undefined ? undefined : o.frost + 'px'); set('--rad', o.corner === undefined ? undefined : o.corner / 100); set('--edge', o.edge === undefined ? undefined : o.edge / 100); set('--hz', o.head === undefined ? undefined : o.head / 100); set('--tz', o.text === undefined ? undefined : o.text / 100);
+    ['ice', 'emerald', 'violet', 'coral', 'silver'].forEach(function (a) { r.classList.toggle('ac-' + a, k.accent === a); }); ['sans', 'mono'].forEach(function (a) { r.classList.toggle('ft-' + a, k.font === a); }); [['ring', 'no-ring'], ['reveal', 'no-reveal'], ['hud', 'no-hud']].forEach(function (q) { r.classList.toggle(q[1], k[q[0]] === 'off'); });
+  };
+  S.tuneOf = function (list) { var o = {}; list.forEach(function (x) { if (tuned(x)) x.slice(5).split(',').forEach(function (q) { q = q.split('='); o[q[0]] = +q[1] / 100; }); }); return o; };
   var FX = /^fx:[0-6]$/;   // the background level travels in the same list: fx:0 Basic ... fx:3 High ... fx:6 Realistic
-  function clean(list) { return (Array.isArray(list) ? list : []).filter(function (x, i, a) { return (ITEMS[x] === 1 || FX.test(x) || styled(x)) && a.indexOf(x) === i; }); }
+  function clean(list) { return (Array.isArray(list) ? list : []).filter(function (x, i, a) { return (ITEMS[x] === 1 || FX.test(x) || styled(x) || tuned(x) || paged(x)) && a.indexOf(x) === i; }); }
   S.level = function (list) { var l = 3; list.forEach(function (x) { if (FX.test(x)) l = +x.slice(3); }); return l; };
   S.clean = clean;
   S.parse = function (doc) { // Firestore REST document -> list of hidden ids
@@ -120,7 +133,7 @@
   var queue = [], hidden = null, ready = false, root = document.documentElement, started = false;
   function go() {
     if (started || hidden === null || !ready) return; started = true;
-    try { apply(hidden); } finally {
+    try { S.dress(hidden); apply(hidden); } finally {
       root.classList.remove('site-wait');
       queue.forEach(function (fn) { try { fn(); } catch (e) { setTimeout(function () { throw e; }); } });
       if (location.hash.length > 1) { var el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
@@ -129,9 +142,9 @@
   S.start = function (fn) { queue.push(fn); };
   S.run = function () { ready = true; go(); };
   function early(n) {   // fetch the files of the chosen background while the page is still being read
-    (n > 3 ? ['pro'] : n < 3 ? [['basic', 'low', 'medium'][n]] : []).concat(S.look && n > 2 ? ['look'] : []).forEach(function (f) { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'script'; l.href = 'fx/' + f + '.js?v=4'; document.head.appendChild(l); });
+    (n === 6 ? ['film'] : n > 2 ? ['pro'] : n === 0 ? ['basic'] : []).concat(n === 1 || S.look && n > 0 && n < 6 ? ['look'] : []).concat(n === 6 ? ['tables'] : []).forEach(function (f) { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'script'; l.href = 'fx/' + f + '.js?v=6'; document.head.appendChild(l); });
   }
-  function use(list) { if (hidden === null) { hidden = clean(list); S.fx = S.level(hidden); S.look = S.styleOf(hidden); early(S.fx); go(); } }
+  function use(list) { if (hidden === null) { hidden = clean(list); S.fx = S.level(hidden); S.look = S.styleOf(hidden); S.tune = S.tuneOf(hidden); S.dress(hidden); early(S.fx); go(); } }
   function last() { try { return JSON.parse(localStorage.getItem('am_hidden') || '[]'); } catch (e) { return []; } }
   function keep(list) { try { localStorage.setItem('am_hidden', JSON.stringify(list)); } catch (e) { /* storage is off */ } }
 
