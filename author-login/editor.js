@@ -7,11 +7,11 @@
   function btn(text, fn, cls) { var b = el('button', 'btn' + (cls ? ' ' + cls : ''), text); b.type = 'button'; b.addEventListener('click', fn); return b; }
 
   /* ---------- tabs ---------- */
-  var tab = 'fx', TABS = [['fx', 'Visuals'], ['time', 'Timing'], ['edit', 'Edit page'], ['show', 'Show or hide']];
+  var tab = 'fx', TABS = [['fx', 'Visuals'], ['cut', 'Studio'], ['world', 'World'], ['time', 'Timing'], ['edit', 'Edit page'], ['show', 'Show or hide']];
   TABS.forEach(function (t) { var b = el('button', 'tab', t[1]); b.type = 'button'; b.setAttribute('role', 'tab'); b.id = 'tab-' + t[0]; b.setAttribute('aria-controls', 'pane-' + t[0]); b.addEventListener('click', function () { open(t[0]); }); b.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; var i = TABS.map(function (q) { return q[0]; }).indexOf(tab); open(TABS[(i + d + TABS.length) % TABS.length][0]); $('tab-' + tab).focus(); }); $('tabs').appendChild(b); });
   // on a phone the tabs stay under the preview, always in reach
   var small = matchMedia('(max-width: 980px)'), home = $('tabs').nextElementSibling; function place() { if (small.matches) document.querySelector('.side').appendChild($('tabs')); else home.parentNode.insertBefore($('tabs'), home); } place(); (small.addEventListener || small.addListener).call(small, 'change', place);
-  function open(t) { var was = tab; tab = t; TABS.forEach(function (q) { var on = q[0] === t; $('tab-' + q[0]).setAttribute('aria-selected', on); $('tab-' + q[0]).tabIndex = on ? 0 : -1; $('pane-' + q[0]).hidden = !on; }); $('dash').dataset.tab = t; if ((was === 'edit') !== (t === 'edit')) { keepY(); A.editing(t === 'edit'); A.preview(); } }
+  function open(t) { var was = tab; tab = t; TABS.forEach(function (q) { var on = q[0] === t; $('tab-' + q[0]).setAttribute('aria-selected', on); $('tab-' + q[0]).tabIndex = on ? 0 : -1; $('pane-' + q[0]).hidden = !on; }); $('dash').dataset.tab = t; if (A.opened) A.opened(t); if ((was === 'edit') !== (t === 'edit')) { keepY(); A.editing(t === 'edit'); A.preview(); } }
 
   /* ---------- timing ---------- */
   var NAMES = { work: 'Work: mainframe to the cloud', telemetry: 'Connected car', lakehouse: 'Lakehouse', lab: 'SpecFlow', settle: 'Settle', stack: 'Toolbox', contact: 'Ending: hands' }, W = SITE.whens, cur = 'work';
