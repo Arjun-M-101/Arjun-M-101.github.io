@@ -56,7 +56,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#090d11">
-<script src="visibility.js?v=22"></script>
+<script src="visibility.js?v=23"></script>
 <title>Arjun M · From mainframe to medallion</title>
 <meta name="description" content="Arjun M builds batch and streaming data pipelines on AWS, coming from three years of enterprise Db2 on IBM mainframes.">
 <link rel="canonical" href="https://arjun-m-101.github.io/">
@@ -1818,7 +1818,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
   <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
 </div>
 
-<script src="fx/story.js?v=22"></script>
+<script src="fx/story.js?v=23"></script>
 <script>
 (window.SITE ? SITE.start : function (f) { f(); })(function () {
   'use strict';
@@ -2919,13 +2919,13 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
     return L.length ? L : [['$', 'ls lake/'], ['t', 'bronze    silver    gold'], ['$', 'make status'], ['g', 'all checks passed']];
   }
   (function effects() {
-    var NAMES = ['basic', 'low', 'medium', 'high', 'highest', 'extreme', 'realistic'], HIGH = 3, box = document.getElementById('gl'), cur = null, old = null, busy = false, next = null, level = HIGH, frames = 0, cool = 0, slow = 0, seen = 0, gov = { at: 0, no: 0 };
+    var NAMES = ['basic', 'low', 'medium', 'high', 'highest', 'extreme', 'realistic'], HIGH = 3, box = document.getElementById('gl'), cur = null, old = null, busy = false, next = null, level = HIGH, frames = 0, cool = 0, slow = 0, seen = 0, gov = { at: 0, no: 0, bad: 0 };
     var live = !!(window.SITE && SITE.preview), tune = window.SITE && SITE.tune || {}, files = {}, look = window.SITE && SITE.look || null, lookId = JSON.stringify(look);
     function off() { gl3 = null; root.classList.add('no-gl'); document.body.classList.add('no-gl'); }
     if (window.SITE_DEMO) return off();
     function file(name, ok, no) {
       var F = window.SITE_FX || {}; if (F[name]) return ok(); if (files[name]) { files[name].push([ok, no]); return; } files[name] = [[ok, no]];
-      var e = document.createElement('script'); e.src = 'fx/' + name + '.js?v=22'; function done(i) { var l = files[name]; delete files[name]; l.forEach(function (f) { f[i](); }); }
+      var e = document.createElement('script'); e.src = 'fx/' + name + '.js?v=23'; function done(i) { var l = files[name]; delete files[name]; l.forEach(function (f) { f[i](); }); }
       e.onload = function () { done(0); }; e.onerror = function () { e.remove(); done(1); }; document.head.appendChild(e);
     }
     function make(n) {
@@ -2955,7 +2955,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
         c.style.opacity = 1; if (c.animate) c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms, easing: 'cubic-bezier(.45,0,.25,1)' }).onfinish = end; else end();   // the last scene leaves only when the new one is fully there
       }
       // a device that cannot keep up steps down by itself: first the sharpness, one small step at a time, then the level. A screen that never goes faster (battery saving) is left alone
-      if (cur.n > 1 && (!live || cur.e.lower) && !busy && dt > 0 && dt < 0.25 && t * 1000 > cool && document.hasFocus()) { slow += dt; if (++seen >= 40) { var av = slow / seen; slow = seen = 0; if (gov.at && av > gov.at * 0.94) gov.no++; else if (gov.at) gov.no = 0; gov.at = 0; if (gov.no < 2) { if (av > 0.0192 && cur.e.lower && cur.e.lower()) { gov.at = av; cool = t * 1000 + 500; } else if (!live && av > (cur.e.film ? 0.034 : 0.0235)) { gov.at = av; try { sessionStorage.setItem('am_fx', cur.n - 1); } catch (e) { /* fine */ } show(cur.n - 1); } } } }
+      if (cur.n > 1 && (!live || cur.e.lower) && !busy && dt > 0 && dt < 0.25 && t * 1000 > cool && document.hasFocus()) { slow += dt; if (++seen >= 90) { var av = slow / seen; slow = seen = 0; if (av <= 0.0265) gov.bad = 0; if (gov.at && av > gov.at * 0.94) gov.no++; else if (gov.at) gov.no = 0; gov.at = 0; if (gov.no < 2) { if (av > 0.0265 && ++gov.bad > 1 && cur.e.lower && cur.e.lower()) { gov.at = av; cool = t * 1000 + 500; } else if (!live && gov.bad > 1 && av > (cur.e.film ? 0.038 : 0.0265)) { gov.at = av; try { sessionStorage.setItem('am_fx', cur.n - 1); } catch (e) { /* fine */ } show(cur.n - 1); } } } }
     }
     // on the drawn levels every section after the gold has its own picture; the level's own one steps back until the hands
     var acts = null, actsOff = false; function scenes(t, dt) {
@@ -2987,7 +2987,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
       var sb = document.getElementById('sndBtn'), snd = null, hear = false; window.SITE_SECTION = function () { return state.active ? state.active.id : ''; };
       window.SITE_LEVEL = function (n) { if (n !== 6 && hear) sound(false); };
       function sound(v) { hear = v; sb.setAttribute('aria-pressed', v); sb.title = 'Sound: ' + (v ? 'on' : 'off'); sb.setAttribute('aria-label', sb.title); if (snd) snd.set(v); }
-      sb.addEventListener('click', function () { var v = !hear; if (snd || !v) return sound(v); sound(true); var e = document.createElement('script'); e.src = 'fx/sound.js?v=22'; e.onload = function () { snd = SITE_FX.sound(); if (!snd) { sb.style.display = 'none'; return; } snd.set(hear); window.SITE_SOUND = snd; }; e.onerror = function () { sound(false); }; document.head.appendChild(e); });
+      sb.addEventListener('click', function () { var v = !hear; if (snd || !v) return sound(v); sound(true); var e = document.createElement('script'); e.src = 'fx/sound.js?v=23'; e.onload = function () { snd = SITE_FX.sound(); if (!snd) { sb.style.display = 'none'; return; } snd.set(hear); window.SITE_SOUND = snd; }; e.onerror = function () { sound(false); }; document.head.appendChild(e); });
       setInterval(function () { if (watching) { var a = state.active, h = a && a.querySelector('.kicker, .eyebrow, h1, h2'); tag.textContent = a ? ({ about: 'About', method: 'How I build', work: 'Mainframe to cloud', projects: 'Projects', telemetry: 'Connected car', lakehouse: 'Lakehouse', lab: 'SpecFlow', settle: 'Settle', stack: 'Toolbox', vision: 'Vision', contact: 'Contact' }[a.id] || 'Start') : ''; } if (cur && cur.e.watch) cur.e.watch(watching); }, 500);
       if (!live) try { on = localStorage.getItem(KEY) !== 'off'; } catch (e) { /* fine */ } draw(); if (on) show(first());
     })();
