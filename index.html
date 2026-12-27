@@ -56,7 +56,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#090d11">
-<script src="visibility.js?v=17"></script>
+<script src="visibility.js?v=18"></script>
 <title>Arjun M · From mainframe to medallion</title>
 <meta name="description" content="Arjun M builds batch and streaming data pipelines on AWS, coming from three years of enterprise Db2 on IBM mainframes.">
 <link rel="canonical" href="https://arjun-m-101.github.io/">
@@ -81,6 +81,9 @@
 (function () { try { if (localStorage.getItem('am_theme') === 'light') { document.documentElement.setAttribute('data-theme', 'light');
   var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', '#f4f1ea'); } } catch (e) {} })();
 </script>
+<script>(function(){var m=/[?&]demo=(sf|st)\b/.exec(location.search);if(!m)return;window.SITE_DEMO=m[1];var r=document.documentElement;r.classList.add('demo');
+document.write('<style>html.demo,html.demo body{overflow:auto!important;background:#0b0e12;height:auto}html.demo body>*:not(.demo-app){display:none!important}html.demo .demo-app{display:block;margin:0!important;border:0;border-radius:0;min-height:100vh;opacity:1!important;transform:none!important;position:relative;z-index:2}</style>');
+document.addEventListener('DOMContentLoaded',function(){var a=document.querySelector(m[1]==='st'?'.app.st-app':'.app:not(.st-app)');if(a){a.classList.add('demo-app','in');document.body.appendChild(a);}});})();</script>
 </head>
 <body>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -202,6 +205,7 @@ p { margin: 0; }
 .btn .arr { display: inline-block; transition: transform .35s var(--ease); }
 .btn:hover .arr { transform: translateX(4px); }
 
+.logo .nm { white-space: nowrap; } @media (min-width: 761px) and (max-width: 1040px) { .logo .nm { display: none; } .nav .wrap { gap: 12px; } #navlinks { gap: 16px; } }
 /* reveal: resting state stays readable */
 .js [data-reveal] { opacity: .35; transform: translateY(28px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
 .js [data-reveal].in { opacity: 1; transform: none; }
@@ -337,6 +341,9 @@ header.nav.solid { background: rgba(var(--ink-rgb),.72); backdrop-filter: blur(1
   .step { padding: 14px 16px; }
 }
 
+/* ---------- sound and the door to the World: on Realistic only ---------- */
+html:not(.lv-real) #sndBtn, body.bg-off #sndBtn, html:not(.lv-real) .world-door { display: none !important; }
+.world-door { display: flex; justify-content: center; padding: 34px 0 30px; }
 /* ---------- the Realistic background: room for the camera to finish its move ---------- */
 .film .stage-label, .has-glass .stage-label { display: none; }
 body.film header.nav { background: rgba(var(--ink-rgb), .58); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
@@ -1811,6 +1818,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
   <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
 </div>
 
+<script src="fx/story.js?v=18"></script>
 <script>
 (window.SITE ? SITE.start : function (f) { f(); })(function () {
   'use strict';
@@ -1820,7 +1828,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
   var finePointer = window.matchMedia('(pointer: fine)').matches;
   (function boot() {
     var seen = false;
-    try { seen = sessionStorage.getItem('am_boot') === '1'; sessionStorage.setItem('am_boot', '1'); } catch (e) { seen = false; }
+    try { seen = sessionStorage.getItem('am_boot') === '1'; sessionStorage.setItem('am_boot', '1'); } catch (e) { seen = false; } if (window.SITE && SITE.look && SITE.look.intro === 'off') seen = true;
     var el = document.getElementById('boot');
     if (reduce || seen || !el) { root.classList.add('ready'); return; }
     el.hidden = false;
@@ -2004,7 +2012,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
     var mix = smooth01(0.10, 0.34, p) + smooth01(0.60, 0.82, p);
     var cr = contact.getBoundingClientRect();
     // the towers melt away over the whole read, from the end of this scene to the last screen
-    state.drain = Math.min(1, Math.max(0, (vh * 0.75 - mr.bottom) / Math.max(1, cr.top - mr.bottom - vh * 1.1)));
+    state.drain = Math.min(1, Math.max(0, (vh * 0.75 - mr.bottom) / Math.max(1, cr.top - mr.bottom - vh * 1.1))); if (window.SITE_STORY && SITE_STORY.on) state.drain *= 0.66;
     // the hands get the screen to themselves, then lift and make room when the headline arrives
     // the headline rides in right behind the last card and settles lower down; the hands start with it, never before it
     var gap = Math.max(0, endWrap.offsetTop - (endWrap.offsetParent === contact ? 0 : contact.offsetTop) - 34), late = Math.min(1, Math.max(0, cr.top / vh)), ends = cr.top + gap * (1 - late) < vh * 0.76;
@@ -2846,7 +2854,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
         var dm = (mixT - cs.mix) * Math.min(1, dt * 3.2); if (cs.mix > 1.9 && mixT > 2) { cs.mv = (cs.mv || 0) + (0.50 - (cs.mv || 0)) * Math.min(1, dt * 2.2); dm = Math.min(dt * Math.min(cs.mv, (mixT - cs.mix) * 4 + 0.03), mixT - cs.mix); } else cs.mv = 0; cs.mix += dm;
         cs.alpha += (state.alpha - cs.alpha) * Math.min(1, dt * 2.5);
         var wide = innerWidth >= 1000;
-        var tx = state.x * (wide ? rowX : 0) * (1 - Math.min(1, Math.max(0, cs.mix - 0.2)));
+        var tx = state.x * (wide ? rowX : 0) * Math.max(window.SITE_STORY && SITE_STORY.on && state.active && state.active.id !== 'method' ? 0.8 : 0, 1 - Math.min(1, Math.max(0, cs.mix - 0.2)));
         if (cs.mix > 0.2 && cs.mix < 2.4 && state.active && state.active.id === 'method') tx = wide ? 4.6 : 0;
         cs.x += (tx - cs.x) * (warm < 60 && !from ? 1 : Math.min(1, dt * 2.2));   // start in place, glide later
         var wStream = Math.max(0, 1 - Math.abs(cs.mix - 1));
@@ -2914,9 +2922,10 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
     var NAMES = ['basic', 'low', 'medium', 'high', 'highest', 'extreme', 'realistic'], HIGH = 3, box = document.getElementById('gl'), cur = null, old = null, busy = false, next = null, level = HIGH, frames = 0, cool = 0, slow = 0, seen = 0;
     var live = !!(window.SITE && SITE.preview), tune = window.SITE && SITE.tune || {}, files = {}, look = window.SITE && SITE.look || null, lookId = JSON.stringify(look);
     function off() { gl3 = null; root.classList.add('no-gl'); document.body.classList.add('no-gl'); }
+    if (window.SITE_DEMO) return off();
     function file(name, ok, no) {
       var F = window.SITE_FX || {}; if (F[name]) return ok(); if (files[name]) { files[name].push([ok, no]); return; } files[name] = [[ok, no]];
-      var e = document.createElement('script'); e.src = 'fx/' + name + '.js?v=16'; function done(i) { var l = files[name]; delete files[name]; l.forEach(function (f) { f[i](); }); }
+      var e = document.createElement('script'); e.src = 'fx/' + name + '.js?v=18'; function done(i) { var l = files[name]; delete files[name]; l.forEach(function (f) { f[i](); }); }
       e.onload = function () { done(0); }; e.onerror = function () { e.remove(); done(1); }; document.head.appendChild(e);
     }
     function make(n) {
@@ -2933,11 +2942,11 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
       function fail() { busy = false; if (n === 6) show(5); else if (n >= HIGH) show(2); else if (n === 0) show(1); else if (!cur) off(); }
       function go() {
         var m = make(n); if (!m) return fail();
-        old = cur; cur = m; frames = 0; slow = seen = 0; cool = performance.now() + 3500;
+        old = cur; cur = m; root.classList.toggle('lv-real', n === 6); if (window.SITE_LEVEL) window.SITE_LEVEL(n); frames = 0; slow = seen = 0; cool = performance.now() + 3500;
         gl3 = { setTheme: function (l) { cur.e.setTheme(l); if (old) old.e.setTheme(l); }, frame: frame, film: function () { return !!cur.e.film; } };
       }
       var styled = function () { if (look) file('look', go, function () { look = null; lookId = 'null'; go(); }); else go(); };
-      if (n === 6) file('tables', function () { file('scenes', function () { file('film', go, fail); }, fail); }, fail); else if (n === 1) file('look', go, fail); else if (n === 2) styled(); else if (n >= HIGH) file('pro', styled, fail); else file(NAMES[n], go, fail);
+      if (n === 6) file('tables', function () { file('scenes', function () { file('season', function () { file('weather', function () { file('film', go, fail); }, fail); }, fail); }, fail); }, fail); else if (n === 1) file('look', go, fail); else if (n === 2) styled(); else if (n >= HIGH) file('pro', styled, fail); else file(NAMES[n], go, fail);
     }
     function frame(t, dt) {
       if (old) old.e.frame(t, dt); var drawn = cur.e.frame(t, dt); if (cur.e.film && !drawn) { cool = t * 1000 + 3500; return; }
@@ -2951,7 +2960,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
     // the glass tables for the drawn levels: a real sheet of glass beside the text
     var sheet = null; function glass() { var want = !!(cur && !cur.e.film && cur.n > 0 && look && look.story === 'tables'); if (want && !sheet) file('tables', function () { if (!sheet) sheet = SITE_FX.tables.mount(state); }, function () {}); else if (!want && sheet) { sheet.stop(); sheet = null; } }
     // the light controls work on every level; Realistic has real lamps, the others are graded as a picture
-    function grade() { window.SITE_TUNE = tune; var g = function (k, d) { return tune[k] === undefined ? d : tune[k]; }, f = []; if (cur && !cur.e.film) { var b = g('bright', 1) * (0.55 + 0.45 * g('room', 1)); if (Math.abs(b - 1) > 0.01) f.push('brightness(' + b.toFixed(2) + ')'); if (g('contrast', 1) !== 1) f.push('contrast(' + g('contrast', 1) + ')'); if (g('colour', 1) !== 1) f.push('saturate(' + g('colour', 1) + ')'); var w = g('warm', 0); if (w > 0.02) f.push('sepia(' + (w * 0.45).toFixed(2) + ')'); else if (w < -0.02) f.push('hue-rotate(' + (-w * 22).toFixed(0) + 'deg)'); if (g('blur', 1) > 1.05) f.push('blur(' + ((g('blur', 1) - 1) * 5).toFixed(1) + 'px)'); } box.style.filter = f.join(' ') || 'none'; }
+    function grade() { window.SITE_TUNE = tune; var g = function (k, d) { return tune[k] === undefined ? d : tune[k]; }, f = []; if (cur && !cur.e.film) { var b = g('bright', 1) * (0.55 + 0.45 * g('room', 1)); if (Math.abs(b - 1) > 0.01) f.push('brightness(' + b.toFixed(2) + ')'); if (g('contrast', 1) !== 1) f.push('contrast(' + g('contrast', 1) + ')'); if (g('colour', 1) !== 1) f.push('saturate(' + g('colour', 1) + ')'); var w = g('warm', 0); if (w > 0.02) f.push('sepia(' + (w * 0.45).toFixed(2) + ')'); else if (w < -0.02) f.push('hue-rotate(' + (-w * 22).toFixed(0) + 'deg)'); if (g('blur', 1) > 1.05) f.push('blur(' + ((g('blur', 1) - 1) * 5).toFixed(1) + 'px)'); var sh = tune.cut && tune.cut.s && window.SITE && SITE.cutFor ? SITE.filtered(SITE.cutFor(tune.cut.s, '*', innerWidth < 860, root.getAttribute('data-theme') === 'light')) : {}; if (sh.br !== undefined) f.push('brightness(' + sh.br / 100 + ')'); if (sh.co !== undefined) f.push('contrast(' + sh.co / 100 + ')'); if (sh.sa !== undefined) f.push('saturate(' + sh.sa / 100 + ')'); if (sh.wa > 0) f.push('sepia(' + (sh.wa * 0.0045).toFixed(2) + ')'); else if (sh.wa < 0) f.push('hue-rotate(' + (-sh.wa * 0.22).toFixed(0) + 'deg)'); if (sh.hu) f.push('hue-rotate(' + sh.hu.toFixed(0) + 'deg)'); if (sh.bl) f.push('blur(' + (sh.bl * 0.06).toFixed(1) + 'px)'); } box.style.filter = f.join(' ') || 'none'; }
     function wanted(n) {
       n = Math.max(0, Math.min(6, n)); if (live) return n;
       try { var k = sessionStorage.getItem('am_fx'); if (k !== null) n = Math.min(n, Math.max(1, +k)); } catch (e) { /* fine */ }
@@ -2972,8 +2981,9 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
       ['wheel', 'touchmove'].forEach(function (e) { addEventListener(e, function () { if (going) { going = false; say(); } }, { passive: true }); }); addEventListener('keydown', function (e) { if (!watching) return; if (e.key === 'Escape') leave(); else if (e.key === ' ' && e.target.tagName !== 'BUTTON') { e.preventDefault(); go(!going); } else if (/^(Arrow|Page|Home|End)/.test(e.key) && going) { going = false; say(); } });
       // sound: never by itself, and not remembered either
       var sb = document.getElementById('sndBtn'), snd = null, hear = false; window.SITE_SECTION = function () { return state.active ? state.active.id : ''; };
+      window.SITE_LEVEL = function (n) { if (n !== 6 && hear) sound(false); };
       function sound(v) { hear = v; sb.setAttribute('aria-pressed', v); sb.title = 'Sound: ' + (v ? 'on' : 'off'); sb.setAttribute('aria-label', sb.title); if (snd) snd.set(v); }
-      sb.addEventListener('click', function () { var v = !hear; if (snd || !v) return sound(v); sound(true); var e = document.createElement('script'); e.src = 'fx/sound.js?v=16'; e.onload = function () { snd = SITE_FX.sound(); if (!snd) { sb.style.display = 'none'; return; } snd.set(hear); window.SITE_SOUND = snd; }; e.onerror = function () { sound(false); }; document.head.appendChild(e); });
+      sb.addEventListener('click', function () { var v = !hear; if (snd || !v) return sound(v); sound(true); var e = document.createElement('script'); e.src = 'fx/sound.js?v=18'; e.onload = function () { snd = SITE_FX.sound(); if (!snd) { sb.style.display = 'none'; return; } snd.set(hear); window.SITE_SOUND = snd; }; e.onerror = function () { sound(false); }; document.head.appendChild(e); });
       setInterval(function () { if (watching) { var a = state.active, h = a && a.querySelector('.kicker, .eyebrow, h1, h2'); tag.textContent = a ? ({ about: 'About', method: 'How I build', work: 'Mainframe to cloud', projects: 'Projects', telemetry: 'Connected car', lakehouse: 'Lakehouse', lab: 'SpecFlow', settle: 'Settle', stack: 'Toolbox', vision: 'Vision', contact: 'Contact' }[a.id] || 'Start') : ''; } if (cur && cur.e.watch) cur.e.watch(watching); }, 500);
       if (!live) try { on = localStorage.getItem(KEY) !== 'off'; } catch (e) { /* fine */ } draw(); if (on) show(first());
     })();
