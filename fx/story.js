@@ -47,6 +47,7 @@
 .story .cap .creds { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; margin: 0; } .story .cap .cred span:last-child { display: block; font-size: .93rem; color: var(--text-2); }
 .story .marquee { display: none; }
 .story.film :is(#work, #telemetry, #lakehouse, #lab, #settle, #stack) { margin-bottom: calc(100svh * var(--sc, 0) * .5); }
+@media (min-width: 1400px) { .film.story :is(main, footer) .wrap, .film.story main .hero > .wrap { max-width: none !important; width: 100%; margin-inline: 0; padding-left: clamp(40px, 4.4vw, 104px); padding-right: clamp(40px, 4.4vw, 104px); } .film.story .hero-stats { max-width: 1180px; } .film.story .hero-grid { max-width: 1380px; } }   /* on a wide screen the words stand further out, in line with the name above, and the picture has the rest */
 @media (min-width: 861px) { .story .hud { left: auto; right: var(--gutter-r, 32px); } }
 .story .hero-stats { padding: 0; } .story .hero .hero-stats { margin-top: clamp(26px, 4.6svh, 48px); }
 .story .band > .wrap > .eyebrow:first-child { margin-top: 18svh; }
