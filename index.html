@@ -1009,7 +1009,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
       <div class="split">
         <div class="copy" data-reveal>
           <p>My first job put me on <strong>Db2 for z/OS</strong>: JCL, EBCDIC, packed decimals, system catalogs. It is an unfashionable stack, and it taught me the lesson every data engineer learns eventually. Data rarely fails loudly. It fails in a date format, an encoding or a null indicator that nobody checked.</p>
-          <p>Today I'm on the extraction side of a <strong>mainframe-to-AWS migration</strong> for a global automotive and fleet client. Alongside it, I build the rest of the journey: pipelines that land raw data safely, validate every record and serve tables people can trust.</p>
+          <p>Today I'm on the extraction side of a <strong>mainframe-to-AWS migration</strong> for a Fortune 500 automotive and fleet client. Alongside it, I build the rest of the journey: pipelines that land raw data safely, validate every record and serve tables people can trust.</p>
         </div>
         <ol class="timeline" data-reveal>
           <li><span class="yr">Sep 2023</span><span class="t">Joined Kyndryl</span><span class="d">Db2 z/OS administration for a global enterprise client.</span></li>
@@ -1070,7 +1070,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
       <div class="stats" data-reveal>
         <div><div class="n" data-count="640" data-suffix="+">640+</div><div class="l">tables extracted so far for the move to AWS</div></div>
         <div><div class="n">9.5M+</div><div class="l">rows in a single table moved in one batch</div></div>
-        <div><div class="n">~3<small> days</small></div><div class="l">for my part of a 264-table batch, down from about 3 weeks (my estimate)</div></div>
+        <div><div class="n">A few<small> days</small></div><div class="l">for my part of a 260+ table batch, instead of the weeks I first estimated</div></div>
         <div><div class="n">0</div><div class="l">rejected rows in the first batch on the new method</div></div>
       </div>
       <div class="cases">
@@ -1089,7 +1089,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
           <ol class="evo">
             <li><span class="yr">1 · May 2026</span><h4>By hand</h4><p>I extracted each table and the files moved through a shared drive. It worked, but it was slow, and some tables were rejected over date formats.</p></li>
             <li><span class="yr">2 · Jul 2026</span><h4>Direct transfer (SFTP)</h4><p>Files went straight from the mainframe to Amazon S3, about 450 MB in under a minute. But a small staging area had to be cleared before every batch.</p></li>
-            <li><span class="yr">3 · Nov 2026</span><h4>Files picked up directly</h4><p>I estimated three weeks for 264 tables and suggested skipping the staging step. Now I create files in one fixed format and the consulting team takes them directly. The first batch had no rejected rows.</p></li>
+            <li><span class="yr">3 · Nov 2026</span><h4>Files picked up directly</h4><p>I estimated weeks for 260+ tables and suggested skipping the staging step. Now we create files in one fixed format and the consulting team takes them directly. The first batch had no rejected rows.</p></li>
             <li><span class="yr">4 · Next, for production</span><h4>Live replication (CDC)</h4><p>We recommended a replication tool such as IBM IIDR. It copies only what changes and keeps both systems in sync, so the final switch needs little downtime.</p></li>
           </ol>
         </article>
@@ -1384,7 +1384,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
         <div><div class="n">78,301</div><div class="l">real YouTube rows in = 73,357 clean + 4,944 quarantined</div></div>
         <div><div class="n">124</div><div class="l">tests, 6 of them on real Spark, green in GitHub Actions</div></div>
         <div><div class="n">22</div><div class="l">operations, compiled to DuckDB, Athena and Spark SQL</div></div>
-        <div><div class="n">29/29</div><div class="l">live checks passed on AWS: Athena, Glue Spark and Kinesis give the same counts as the laptop</div></div>
+        <div><div class="n">29/29</div><div class="l">live checks passed on AWS: Athena, Glue Spark and Kinesis give the same counts as the local system</div></div>
       </div>
       <details class="fold big" data-if="sfdemo"><summary><b>Play with the mini demo</b><span>Toggle fields and steps, right here on the page</span><i class="pm" aria-hidden="true"></i></summary><div class="fold-in"><div class="app" data-reveal aria-label="SpecFlow interactive replica">
         <div class="app-bar">
