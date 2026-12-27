@@ -12,7 +12,7 @@
 window.SITE_AUTHOR = true; window.SITE_PREVIEW = [];
 try { if (localStorage.getItem('am_theme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {}
 </script>
-<script src="../visibility.js?v=19"></script>
+<script src="../visibility.js?v=20"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -49,7 +49,7 @@ button, input { font: inherit; color: inherit; } :focus-visible { outline: 2px s
 .fx input[type=range]::-webkit-slider-runnable-track { height: 8px; border-radius: 9px; background: linear-gradient(90deg, #cd8a57, #bfcad2 50%, var(--fill)) 0 0 / var(--at) 100% no-repeat, var(--line); } .fx input[type=range]::-moz-range-track { height: 8px; border-radius: 9px; background: linear-gradient(90deg, #cd8a57, #bfcad2 50%, var(--fill)) 0 0 / var(--at) 100% no-repeat, var(--line); }
 .fx input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -10px; border-radius: 50%; background: var(--text); border: 6px solid var(--fill); box-shadow: 0 2px 8px rgba(0,0,0,.35); } .fx input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--text); border: 6px solid var(--fill); }
 .fx-ends { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 0 -10px; } .fx-ends button { border: 0; background: none; padding: 8px 0; font-size: .74rem; color: var(--muted); cursor: pointer; } .fx-ends button[aria-current="true"] { color: var(--gold); font-weight: 600; }
-.style { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 4px; } .style summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 10px; list-style: none; } .style summary::-webkit-details-marker { display: none; } .style summary::after { content: "+"; margin-left: auto; font: 500 1.3rem var(--mono); color: var(--gold); } .style[open] summary::after { content: "\2212"; }
+.style { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 4px; } .style summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 10px; list-style: none; } .style summary::-webkit-details-marker { display: none; } .style summary::after { content: "+"; margin-left: auto; font: 500 1.3rem var(--mono); color: var(--gold); } .style[open] > summary::after { content: "\2212"; }
 .opt { border: 0; padding: 0; margin: 14px 0 0; min-width: 0; } .opt legend { padding: 0; font-weight: 600; font-size: .92rem; } .opt div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .opt label { position: relative; } .opt input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; } .opt span { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 15px; border: 1px solid var(--line); border-radius: 100px; font-size: .88rem; background: var(--card-2); } .opt input:hover + span { border-color: var(--gold); } .opt input:checked + span { background: var(--fill); border-color: var(--fill); color: var(--on); font-weight: 600; } .opt input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 3px; }
 .tune { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; margin-top: 10px; font-size: .92rem; } .tune output { font: 500 .82rem var(--mono); color: var(--muted); } .tune input { grid-column: 1 / -1; } .fx .tune input[type=range] { height: 34px; } .tune.na, .opt.na { opacity: .45; } .mix { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 6px; }
@@ -102,6 +102,8 @@ button, input { font: inherit; color: inherit; } :focus-visible { outline: 2px s
           <p class="muted small" style="min-height:0" id="deskNote"></p><div id="desks"></div><div class="mix"><button class="btn" type="button" id="deskStd">Reset these</button></div></details>
         <details class="style" id="page"><summary><b>Text tiles and page</b> <span class="muted small" id="pageSum"></span></summary>
           <div id="pages"></div><div class="mix"><button class="btn" type="button" id="pageStd">Reset these</button></div></details>
+        <details class="style" id="acts"><summary><b>Picture for each section</b> <span class="muted small" id="actsSum"></span></summary>
+          <p class="muted small" style="min-height:0">On Basic to Extreme every section after the gold has its own picture, until the hands at the end. Change the picture, its colour or its strength, or switch it off. Realistic has its own film scenes in the Studio tab.</p><div id="actsBox"></div><div class="mix"><button class="btn" type="button" id="actsStd">Reset these</button></div></details>
         <details class="style" id="style"><summary><b>Style options</b> <span class="muted small" id="styleSum"></span></summary>
           <p class="muted small" style="min-height:0" id="styleNote"></p><div id="styles"></div>
           <div class="mix"><button class="btn" type="button" id="mix">Surprise me</button><button class="btn" type="button" id="std">Standard look</button></div></details></section></div>
@@ -352,8 +354,9 @@ button, input { font: inherit; color: inherit; } :focus-visible { outline: 2px s
 })();
 </script>
 <script src="editor.js?v=2"></script>
-<script src="../fx/season.js?v=19"></script>
-<script src="studio.js?v=1"></script>
-<script src="world.js?v=1"></script>
+<script src="../fx/season.js?v=20"></script>
+<script src="studio.js?v=3"></script>
+<script src="world.js?v=2"></script>
+<script src="acts.js?v=1"></script>
 </body>
 </html>
