@@ -15,7 +15,7 @@
   var SC = {
     walk: { room: [0.75, 1.05], cut: [6500, 11000] }, tables: { room: [0.42, 0.24], signal: [0.10, 0.16], cut: [4200, 2600] }, bars: { room: [0.36, 0.22], cut: [4000, 2200] }, end: { room: [0.16, 0.10], cut: [1600, 1100] },
     home: { room: [0.38, 0.50], signal: [0.15, 0.35], cut: [2600, 3600] }, dive: { room: [0.45, 0.60], signal: [0.35, 0.95], cut: [3600, 2200], low: [0, 4] },
-    cloud: { room: [0.65, 0.85], signal: [0.25, 1.0], cut: [6000, 3600], low: [0, 3] }, fib: { room: [0.16, 0.10], signal: [1.25, 1.35], cut: [2600, 3200], low: [2, 2] }, fly: { room: [0.22, 0.30], signal: [1.1, 0.8], cut: [1500, 2400] }, ver: { office: [0.75, 0.60], cut: [6000, 11000] }, okay: { office: [0.60, 0.60], cut: [9000, 9000] },
+    cloud: { room: [0.65, 0.85], signal: [0.25, 1.0], cut: [6000, 3600], low: [0, 3] }, fib: { room: [0.16, 0.10], signal: [1.25, 1.35], cut: [2600, 3200], low: [2, 2] }, fly: { room: [0.22, 0.30], signal: [1.1, 0.8], cut: [1500, 2400] }, data: { room: [0.16, 0.10], signal: [1.05, 1.45], cut: [2600, 4600], low: [1, 4] }, ver: { office: [0.75, 0.60], cut: [6000, 11000] }, okay: { office: [0.60, 0.60], cut: [9000, 9000] },
     gate: { room: [0.20, 0.28], signal: [0.25, 0.60], cut: [3000, 5200] }, car: { drive: [0.55, 1.0], cut: [1500, 8000], low: [4, 0] },
     desk: { office: [1.0, 0.75], talk: [0.16, 0.05], cut: [5000, 8500] }, desk2: { office: [0.70, 0.50], cut: [8500, 12000] }, room: { office: [0.30, 0.22], talk: [0.45, 0.80], cut: [2200, 3200] }, hall: { office: [0.8, 0.9], talk: [0.60, 0.42], cut: [4500, 8500] },
     market: { room: [0.14, 0.10], cut: [1500, 1900] }, tool: { room: [0.18, 0.18], cut: [1800, 2400] }, people: { room: [0.14, 0.07], cut: [1300, 900] }
@@ -35,7 +35,7 @@
     cut.frequency.setTargetAtTime(Math.exp(mix(Math.log(s.cut[0]), Math.log(s.cut[1]), k)), now, slow); low.gain.setTargetAtTime(s.low ? mix(s.low[0], s.low[1], k) : 0, now, slow);
     out.gain.setTargetAtTime(master(), now, 0.3); if (w === 'people') start('rub');
     // the numbers are checked on the far side: one soft tone when they agree
-    if (w === 'ver') armed = true; if (armed && (w === 'okay' || w === 'ver' && k > 0.93)) { armed = false; hit('arrive', vol('vsig')); } else if (w !== 'ver' && w !== 'okay') armed = false;
+    if (w === 'ver') armed = true; if (armed && window.SITE_AT && window.SITE_AT.mg) { armed = false; hit('arrive', vol('vsig')); } else if (w !== 'ver') armed = false;
     // the index on the wall turns: a touch higher when it goes up, a touch lower when it goes down
     var m = window.SITE_TICK; if (/^market/.test(w) && m) { if (last.i !== undefined && m.i !== last.i && m.up !== last.up && now - (last.at || 0) > 1.4) { last.at = now; hit(m.up ? 'up' : 'down', 0.9 * vol('vsig')); last.up = m.up; } if (last.i === undefined) last.up = m.up; last.i = m.i; } else last.i = undefined;
     last.w = w;
