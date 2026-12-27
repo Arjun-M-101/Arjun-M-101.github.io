@@ -7,7 +7,7 @@
   function h(n) { var x = Math.sin(n * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); }
   function nz(x, k) { var i = Math.floor(x), f = x - i; f = f * f * (3 - 2 * f); return lerp(h(i + k * 57), h(i + 1 + k * 57), f); }
   function rr(g, x, y, w, hh, r) { g.beginPath(); g.roundRect(x, y, w, hh, r); }
-  function txt(g, s, x, y, size, col, al, w, f) { g.font = (w || 500) + ' ' + size + 'px ' + (f || SANS); g.textAlign = al || 'left'; g.fillStyle = col; g.fillText(s, x, y); }
+  function txt(g, s, x, y, size, col, al, w, f) { g.font = (w || 500) + ' ' + size + 'px ' + (f || SANS); g.textAlign = al || 'left'; g.fillStyle = col; var n = window.SITE && SITE.word ? SITE.word(s) : s; if (n !== s) { var a = g.measureText(s).width * 1.12, b = g.measureText(n).width; if (b > a) g.font = (w || 500) + ' ' + size * Math.max(0.45, a / b) + 'px ' + (f || SANS); } g.fillText(n, x, y); }
   function com(n) { return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
   var G = '#e9bd62', B = '#d08a52', S = '#c9d6e2', OK = '#7fdca4', BAD = '#ff7a66', IN = '#e9eef0', MU = '#7f8c97', BLUE = '#79b8f5';
 
