@@ -719,7 +719,7 @@
         cs.mix += (mixT - cs.mix) * Math.min(1, dt * 3.2);
         cs.alpha += (state.alpha - cs.alpha) * Math.min(1, dt * 2.5);
         var wide = innerWidth >= 1000;
-        var tx = state.x * (wide ? rowX : 0) * (1 - Math.min(1, Math.max(0, cs.mix - 0.2)));
+        var tx = state.x * (wide ? rowX : 0) * Math.max(window.SITE_STORY && SITE_STORY.on && state.active && state.active.id !== 'method' ? 0.8 : 0, 1 - Math.min(1, Math.max(0, cs.mix - 0.2)));
         if (cs.mix > 0.2 && cs.mix < 2.4 && state.active && state.active.id === 'method') tx = wide ? 4.6 : 0;
         cs.x += (tx - cs.x) * (warm < 60 ? 1 : Math.min(1, dt * 2.2));   // start in place, glide later
         var wStream = Math.max(0, 1 - Math.abs(cs.mix - 1));
