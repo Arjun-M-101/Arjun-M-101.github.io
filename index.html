@@ -56,7 +56,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#090d11">
-<script src="visibility.js?v=30"></script>
+<script src="visibility.js?v=31"></script>
 <title>Arjun M · From mainframe to medallion</title>
 <meta name="description" content="Arjun M builds batch and streaming data pipelines on AWS, coming from three years of enterprise Db2 on IBM mainframes.">
 <link rel="canonical" href="https://arjun-m-101.github.io/">
@@ -349,9 +349,7 @@ html:not(.lv-real) #sndBtn, body.bg-off #sndBtn, html:not(.lv-real) .world-door 
 body.film header.nav { background: rgba(var(--ink-rgb), .58); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
 /* light, on Realistic: nothing lies over the picture. Each piece of text takes the colour that reads best where it stands (film.js looks at the picture behind it) */
 body.film .hero { min-height: 100svh; }
-@media (min-width: 861px) {
   :root[data-theme="light"] body.film .story .pin::before, :root[data-theme="light"] body.film.story .pin::before, :root[data-theme="light"].story body.film .pin::before { content: none; }
-}
 :root[data-theme="light"] body.film .vignette { display: none; }
 :root[data-theme="light"] body.film header.nav { background: rgba(var(--ink-rgb), .70); } :root[data-theme="light"] body.film header.nav ul a { color: var(--text); font-weight: 500; }
 :root[data-theme="light"] body.film .t-w { --text: #ffffff; --text-2: #f1f4f2; --muted: #e2e7e4; --bronze: #f0b083; --silver: #dfe7ec; --gold: #ffd27a; --sheen: #fff2cf; --ok: #a6e8bb; --bad: #ffc0ab; --cyan: #c2e8f6; --sand: #efdfb6; --ink-rgb: 9,13,17; --card-rgb: 16,22,28; --ink: #090d11; --ink-2: #131a21; --ink-3: #1b2530; --card: #10161c; --text-rgb: 255,255,255; --gold-rgb: 255,210,122; --line: rgba(255,255,255,.55); --line-hi: #fff; --line-rgb: 255,255,255;
@@ -1837,7 +1835,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
   <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
 </div>
 
-<script src="fx/story.js?v=30"></script>
+<script src="fx/story.js?v=31"></script>
 <script>
 (window.SITE ? SITE.start : function (f) { f(); })(function () {
   'use strict';
@@ -2944,7 +2942,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
     if (window.SITE_DEMO) return off();
     function file(name, ok, no) {
       var F = window.SITE_FX || {}; if (F[name]) return ok(); if (files[name]) { files[name].push([ok, no]); return; } files[name] = [[ok, no]];
-      var e = document.createElement('script'); e.src = 'fx/' + name + '.js?v=30'; function done(i) { var l = files[name]; delete files[name]; l.forEach(function (f) { f[i](); }); }
+      var e = document.createElement('script'); e.src = 'fx/' + name + '.js?v=31'; function done(i) { var l = files[name]; delete files[name]; l.forEach(function (f) { f[i](); }); }
       e.onload = function () { done(0); }; e.onerror = function () { e.remove(); done(1); }; document.head.appendChild(e);
     }
     function make(n) {
@@ -3006,7 +3004,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
       var sb = document.getElementById('sndBtn'), snd = null, hear = false; window.SITE_SECTION = function () { return state.active ? state.active.id : ''; };
       window.SITE_LEVEL = function (n) { if (n !== 6 && hear) sound(false); };
       function sound(v) { hear = v; sb.setAttribute('aria-pressed', v); sb.title = 'Sound: ' + (v ? 'on' : 'off'); sb.setAttribute('aria-label', sb.title); if (snd) snd.set(v); }
-      sb.addEventListener('click', function () { var v = !hear; if (snd || !v) return sound(v); sound(true); var e = document.createElement('script'); e.src = 'fx/sound.js?v=30'; e.onload = function () { snd = SITE_FX.sound(); if (!snd) { sb.style.display = 'none'; return; } snd.set(hear); window.SITE_SOUND = snd; }; e.onerror = function () { sound(false); }; document.head.appendChild(e); });
+      sb.addEventListener('click', function () { var v = !hear; if (snd || !v) return sound(v); sound(true); var e = document.createElement('script'); e.src = 'fx/sound.js?v=31'; e.onload = function () { snd = SITE_FX.sound(); if (!snd) { sb.style.display = 'none'; return; } snd.set(hear); window.SITE_SOUND = snd; }; e.onerror = function () { sound(false); }; document.head.appendChild(e); });
       setInterval(function () { if (watching) { var a = state.active, h = a && a.querySelector('.kicker, .eyebrow, h1, h2'); tag.textContent = a ? ({ about: 'About', method: 'How I build', work: 'Mainframe to cloud', projects: 'Projects', telemetry: 'Connected car', lakehouse: 'Lakehouse', lab: 'SpecFlow', settle: 'Settle', stack: 'Toolbox', vision: 'Vision', contact: 'Contact' }[a.id] || 'Start') : ''; } if (cur && cur.e.watch) cur.e.watch(watching); }, 500);
       if (!live) try { on = localStorage.getItem(KEY) !== 'off'; } catch (e) { /* fine */ } draw(); if (on) show(first());
     })();
