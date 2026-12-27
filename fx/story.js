@@ -7,7 +7,7 @@
 .story .act { position: relative; height: calc(100svh + var(--len, 1) * 47svh); }
 .story .pin { position: sticky; top: 0; height: 100svh; display: flex; align-items: safe center; padding: 90px 0 34px; pointer-events: none; }
 .story .pin::before { content: ""; position: absolute; z-index: 0; top: 0; bottom: 0; left: calc(50% - 50vw); width: 62vw; pointer-events: none;
-  background: linear-gradient(90deg, rgba(var(--ink-rgb), .97) 0, rgba(var(--ink-rgb), .94) 38%, rgba(var(--ink-rgb), .74) 60%, rgba(var(--ink-rgb), .24) 84%, transparent); }
+  background: linear-gradient(90deg, rgba(var(--ink-rgb), .97) 0, rgba(var(--ink-rgb), .94) 38%, rgba(var(--ink-rgb), .74) 60%, rgba(var(--ink-rgb), .24) 84%, transparent); -webkit-mask-image: linear-gradient(transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(transparent, #000 9%, #000 91%, transparent); }
 .story .cap { position: relative; z-index: 1; width: min(39vw, 540px); pointer-events: auto; }
 .story .cap .eyebrow { margin-bottom: 14px; }
 .story .cap h2, .story .cap h3.ttl { font-size: calc(clamp(1.7rem, min(3.5vw, 6svh), 3.5rem) * var(--hz, 1)); line-height: 1; margin: 0; }
