@@ -10,7 +10,7 @@
 
   /* ---------- what there is to set ---------- */
   var SCENES = [['Start', [['walk', 'Server room']]], ['Raw in, gold out', [['tables', 'Glass tables'], ['bars', 'Metal stacks']]],
-    ['Day job', [['cloud', 'Mainframe room'], ['fib', 'Inside the cable'], ['fly', 'Flight over the city'], ['ver', 'The check on the other side'], ['okay', 'Thumbs up']]],
+    ['Day job', [['cloud', 'Mainframe room'], ['fib', 'Inside the cable'], ['fly', 'Flight over the city'], ['data', 'Data on its way'], ['ver', 'Out of the laptop, the check and the tick']]],
     ['Connected car', [['d0', 'Hardware shot'], ['gate', 'Gateway'], ['car', 'In the car']]], ['Lakehouse', [['d1', 'Hardware shot'], ['desk', 'At the desk'], ['desk2', 'Laptop close-up'], ['room', 'Boardroom']]],
     ['SpecFlow', [['d2', 'Hardware shot'], ['hall', 'The hall'], ['hallc', 'Hall, second view'], ['hallb', 'Hall, third view'], ['halld', 'Hall, last view']]],
     ['Settle', [['d3', 'Hardware shot'], ['market', 'Bull and bear'], ['marketb', 'Market, second view'], ['marketc', 'Market, last view']]], ['Toolbox', [['tool', 'Toolbox']]], ['Between', [['home', 'Server board']]], ['Ending', [['people', 'Hands'], ['end', 'Wheel, globe, logo']]]];
