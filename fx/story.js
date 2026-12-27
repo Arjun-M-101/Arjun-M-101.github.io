@@ -16,6 +16,7 @@
 .story .beat { grid-area: 1 / 1; opacity: 0; transform: translateY(26px); filter: blur(5px); pointer-events: none; transition: opacity .42s ease, transform .6s cubic-bezier(.2,.7,.2,1), filter .42s ease; }
 .story .beat.past { transform: translateY(-22px); }
 .story .beat.on { opacity: 1; transform: none; filter: none; pointer-events: auto; transition-delay: .12s; }
+.film.story .pin::before { content: none; }   /* the picture has one shade of its own, which stays with the window; nothing that moves with a section lies over it */
 /* words straight on the picture: no tiles */
 .story .cap :is(.copy, .timeline, .lead, .sub, .stats, .pstats, .role, .principles li, .horizon, .horizon > div, .case, .describe, .cred, .eyebrow, .tag, .status-pill, .flow .node, .flow-note),
 .story .hero .lead, .story .hero .eyebrow, .story .hero-stats {
@@ -52,10 +53,20 @@
 .story .fold.big { max-width: 560px; margin: 0 0 18px; transition: max-width .4s; position: relative; z-index: 2; } .story .fold.big.is-open { max-width: none; } .story .act + .fold.big { margin-top: 6svh; } .story .cap .fold.big { max-width: none; }
 .story .proj { padding-bottom: 0; } .story .band { padding-bottom: 0; }
 @media (max-width: 860px) {
-  .story .pin { align-items: flex-end; padding: 84px 0 calc(30px + env(safe-area-inset-bottom, 0px)); }
-  .story .pin::before { left: calc(50% - 50vw); width: 100vw; top: 30%; background: linear-gradient(transparent, rgba(var(--ink-rgb), .82) 26%, rgba(var(--ink-rgb), .96) 48%); }
-  .story .cap { width: 100%; } .story .say { align-items: start; min-height: 30svh; margin-top: 16px; } .story .cap h2, .story .cap h3.ttl { font-size: calc(clamp(1.45rem, 7vw, 2.1rem) * var(--hz, 1)); }
-  .story .cap p, .story .cap .lead, .story .cap .sub { font-size: 1rem; line-height: 1.55; } .story .cap .lit .it { padding-block: 4px; } .story .lit .it::before { top: 11px; } .story .cap .eyebrow { margin-bottom: 8px; } .story .cap .role span + span { display: none; } .story .cap .status-pill { display: none; } .story .cap .eyebrow { font-size: 11px; letter-spacing: .1em; }
+  /* a phone: the words stand at the foot of the screen and take only the room they need */
+  .story .pin { align-items: flex-end; padding: 72px 0 calc(20px + env(safe-area-inset-bottom, 0px)); }
+  .story .pin::before { left: calc(50% - 50vw); width: 100vw; top: calc(var(--ct, 300) * 1px - 70px); background: linear-gradient(transparent, rgba(var(--ink-rgb), .80) 80px, rgba(var(--ink-rgb), .93) 150px); -webkit-mask-image: none; mask-image: none; }
+  .story .cap { width: 100%; } .story .say { align-items: end; margin-top: 10px; } .story .cap > :not(.say, .xpl) { transform: translateY(calc(var(--drop, 0) * 1px)); transition: transform .5s cubic-bezier(.2,.7,.2,1), color .35s; }
+  .story .cap h2, .story .cap h3.ttl { font-size: calc(clamp(1.2rem, 5.9vw, 1.75rem) * var(--hz, 1)); line-height: 1.04; max-width: none; } .story .cap h2 br, .story .cap h3.ttl br { display: none; }
+  .story .cap p, .story .cap .lead, .story .cap .sub { font-size: .95rem; line-height: 1.46; } .story .cap .lit .it { padding-block: 3px; } .story .lit .it::before { top: 10px; } .story .cap .eyebrow { margin-bottom: 5px; font-size: 10.5px; letter-spacing: .1em; } .story .cap .role, .story .cap .status-pill, .story .cap p.small { display: none; } .story .cap .tags { margin-bottom: 5px; } .story .cap .tag:nth-child(n+4) { display: none; } .story .cap .tag { font-size: 10.5px; }
+  .story .num .n { font-size: clamp(2.3rem, 11vw, 3.2rem); } .story .num .l { margin-top: 4px; font-size: .95rem; line-height: 1.4; max-width: none; } .story .cap .links { margin-top: 12px !important; } .story .cap .xpl { margin-top: 14px; }
+  .story .cap .case h3 { font-size: 1.1rem; margin: 4px 0 6px; } .story .cap .diff { margin-top: 10px; } .story .cap .case .diff > * { padding-block: 8px; }
+  /* long lists show the line being told, the one before and the one after */
+  .story .act:not(.t-lit) .lit .it { max-height: 0; padding-block: 0; opacity: 0; overflow: hidden; transition: max-height .42s ease, padding .42s ease, opacity .35s; } .story .act:not(.t-lit) .lit .it.on { max-height: 240px; padding-block: 3px; opacity: 1; }
+  .story .act:not(.t-lit) .lit .it.on + .it, .story .act:not(.t-lit) .lit .it:has(+ .it.on) { max-height: 84px; padding-block: 3px; opacity: .62; }
+  .story .cap .creds { grid-template-columns: minmax(0, 1fr) !important; }
+  .story .method .stage { padding-bottom: 20px; } .story .method h2 { font-size: calc(clamp(1.35rem, 6.6vw, 1.9rem) * var(--hz, 1)); } .story .method .steps { margin-top: 10px; gap: 6px; } .story .method .step { padding: 8px 12px; } .story .method .step.on { padding: 11px 14px; } .story .method .step h3 { font-size: 1rem; } .story .method .step:not(.on) h3 { font-size: .86rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .story .method .step .hd { flex-wrap: nowrap; } .story .method .step p { font-size: .9rem; line-height: 1.42; margin-top: 4px; } .story .method .step code { margin-top: 7px; }
+  .story .hero-stats { row-gap: 14px !important; } .story .hero-stats .n { font-size: 1.6rem; } .story .hero-stats .l { font-size: 10.5px; margin-top: 4px; }
 }
 @media (max-height: 700px) and (min-width: 861px) { .story .cap .lit .it { padding-block: 3px; } .story .cap .lit .it::before { top: 10px; } .story .cap .lit .it::after { top: 14px; } .story .pin { padding: 80px 0 16px; } .story .cap .eyebrow { margin-bottom: 6px; } .story .cap .case h3 { font-size: 1.25rem; margin: 4px 0 8px; } .story .cap .links { margin-top: 16px !important; } .story .flow .node span { font-size: 12px; } .story .cap .role, .story .cap p.small, .story .cap .status-pill { display: none; } .story .cap h2, .story .cap h3.ttl { font-size: calc(clamp(1.5rem, 5.2svh, 2.2rem) * var(--hz, 1)); } .story .say { margin-top: 14px; } .story .cap p, .story .cap .lead, .story .cap .sub { font-size: .98rem; line-height: 1.5; } .xpl { margin-top: 12px; } .xpl a { display: none; } .story .num .n { font-size: 3.6rem; } }
 @media (prefers-reduced-motion: reduce) { .story .beat, .story .beat.past { transform: none; filter: none; transition: none; } .story .lit .more { transition: none; } }
@@ -99,13 +110,13 @@
 `;
   function q(s, r) { return (r || document).querySelector(s); } function all(s, r) { return [].slice.call((r || document).querySelectorAll(s)); }
   function mk(c, t) { var e = document.createElement(t || 'div'); e.className = c; return e; }
-  var ACTS = [];
+  var ACTS = []; var GROW = window.ResizeObserver ? new ResizeObserver(function () { ask(); }) : null;
   // head: stays while the beats change. beats: [nodes, length, lines of a list]
   function act(before, head, beats, id) {
     beats = beats.filter(function (b) { b[0] = b[0].filter(Boolean); return b[0].length; }); if (!beats.length) return null;
     var a = mk('act'), p = mk('pin'), c = mk('cap'), s = mk('say'), A = { el: a, id: id, beats: [], len: 0 }; before.parentNode.insertBefore(a, before); a.appendChild(p); p.appendChild(c);
     head.filter(Boolean).forEach(function (h) { c.appendChild(h); }); c.appendChild(s);
-    beats.forEach(function (b) { var d = mk('beat' + (b[3] ? ' ' + b[3] : '')); b[0].forEach(function (n) { d.appendChild(n); }); s.appendChild(d); var L = b[2] ? lines(d, b[2]) : null; A.beats.push({ el: d, a: A.len, w: b[1], it: L }); A.len += b[1]; });
+    beats.forEach(function (b) { var d = mk('beat' + (b[3] ? ' ' + b[3] : '')); b[0].forEach(function (n) { d.appendChild(n); }); s.appendChild(d); var L = b[2] ? lines(d, b[2]) : null; A.beats.push({ el: d, a: A.len, w: b[1], it: L }); if (GROW) GROW.observe(d); A.len += b[1]; });
     a.style.setProperty('--len', A.len); ACTS.push(A);
     c.addEventListener('focusin', function (e) { A.beats.forEach(function (b, i) { if (b.el.contains(e.target) && !b.el.classList.contains('on')) window.scrollTo(0, at(A, b.a + b.w * 0.5)); }); });
     return A;
@@ -149,10 +160,13 @@
     s = q('#vision'); if (s) { var f5 = big(s), ld = q('.lead', s); if (ld) { ld.style.marginTop = '0'; A = act(ld, [q('.eyebrow', s), q('h2', s)], [[[ld], 1], [[q('.horizon', s)], 1.7, '.horizon > div']], 'vision'); book(A, 'On my desk now', pages(f5), 'See what I am working on'); } }
   }
   function at(A, u) { var r = A.el.getBoundingClientRect(); return r.top + window.scrollY + u / A.len * Math.max(1, r.height - innerHeight); }
+  // the heading comes down to the words that are on, so nothing stands empty between them
+  function drop(A, small) { var c = A.cap || (A.cap = q('.cap', A.el)), sy = A.say || (A.say = q('.say', A.el)), n = 0, on = small && !document.body.classList.contains('flat') && A.beats.filter(function (b) { return b.el.classList.contains('on'); })[0]; if (on) n = Math.max(0, sy.offsetHeight - on.el.offsetHeight); if (A.drop !== n) { A.drop = n; c.style.setProperty('--drop', n); } if (small) { var ct = Math.round(c.getBoundingClientRect().top - A.el.querySelector('.pin').getBoundingClientRect().top + n * (parseFloat(c.style.zoom) || 1)); if (A.ct !== ct) { A.ct = ct; A.el.style.setProperty('--ct', ct); } } }
   function step() {
-    due = false; var vh = innerHeight; ACTS.forEach(function (A) {
+    due = false; var vh = innerHeight, small = innerWidth <= 860; ACTS.forEach(function (A) {
       var r = A.el.getBoundingClientRect(); if (r.bottom < -vh || r.top > vh * 2) return; var u = Math.max(0, Math.min(A.len - 1e-4, -r.top / Math.max(1, r.height - vh) * A.len));
       A.beats.forEach(function (b) { var on = u >= b.a && u < b.a + b.w; b.el.classList.toggle('on', on); b.el.classList.toggle('past', u >= b.a + b.w); if (b.it && b.it.length) { var v = Math.max(0, Math.min(0.9999, (u - b.a) / b.w * 1.06)) * b.it.length, k = Math.floor(v); b.it.forEach(function (x, i) { x.classList.toggle('on', i === k); x.classList.toggle('done', i < k); x.style.setProperty('--in', i < k ? 1 : i === k ? (v - k).toFixed(3) : 0); }); } });
+      drop(A, small);
     });
   }
   function fit() {   // a caption that is taller than the window is set a little smaller, never cut
