@@ -16,7 +16,7 @@
 .story .beat { grid-area: 1 / 1; opacity: 0; transform: translateY(26px); filter: blur(5px); pointer-events: none; transition: opacity .42s ease, transform .6s cubic-bezier(.2,.7,.2,1), filter .42s ease; }
 .story .beat.past { transform: translateY(-22px); }
 .story .beat.on { opacity: 1; transform: none; filter: none; pointer-events: auto; transition-delay: .12s; }
-.film.story .pin::before { content: none; }   /* the picture has one shade of its own, which stays with the window; nothing that moves with a section lies over it */
+.film.story .pin::before { content: none; } .film.story .hero :is(.eyebrow, .hero-stats .l) { color: var(--text); font-weight: 500; } :root:not([data-theme="light"]) .film.story :is(.hero, .cap, #method, .contact, footer, header.nav) { --muted: #bac5ca; --text-2: #dfe5e6; }   /* the picture has one shade of its own, which stays with the window; nothing that moves with a section lies over it */
 /* words straight on the picture: no tiles */
 .story .cap :is(.copy, .timeline, .lead, .sub, .stats, .pstats, .role, .principles li, .horizon, .horizon > div, .case, .describe, .cred, .eyebrow, .tag, .status-pill, .flow .node, .flow-note),
 .story .hero .lead, .story .hero .eyebrow, .story .hero-stats {
