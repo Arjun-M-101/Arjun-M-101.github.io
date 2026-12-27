@@ -56,7 +56,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#090d11">
-<script src="visibility.js?v=25"></script>
+<script src="visibility.js?v=27"></script>
 <title>Arjun M · From mainframe to medallion</title>
 <meta name="description" content="Arjun M builds batch and streaming data pipelines on AWS, coming from three years of enterprise Db2 on IBM mainframes.">
 <link rel="canonical" href="https://arjun-m-101.github.io/">
@@ -347,6 +347,15 @@ html:not(.lv-real) #sndBtn, body.bg-off #sndBtn, html:not(.lv-real) .world-door 
 /* ---------- the Realistic background: room for the camera to finish its move ---------- */
 .film .stage-label, .has-glass .stage-label { display: none; }
 body.film header.nav { background: rgba(var(--ink-rgb), .58); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+/* light, on Realistic: the words always stand on light paper, however wide the window is */
+body.film .hero { min-height: 100svh; }
+:root[data-theme="light"] body.film header.nav { background: rgba(var(--ink-rgb), .86); }
+:root[data-theme="light"] body.film header.nav ul a:not(.on) { color: var(--text-2); }
+:root[data-theme="light"] body.film .hero { position: relative; --wl: max(40px, calc(50vw - 600px)); }
+:root[data-theme="light"] body.film .hero::before { content: ""; position: absolute; inset: 0 calc(50% - 50vw); z-index: -1; pointer-events: none; background: linear-gradient(0deg, rgba(var(--ink-rgb), .97) 0, rgba(var(--ink-rgb), .94) 118px, rgba(var(--ink-rgb), 0) 250px), linear-gradient(90deg, rgba(var(--ink-rgb), .95) 0, rgba(var(--ink-rgb), .93) calc(var(--wl) + 560px), rgba(var(--ink-rgb), .55) calc(var(--wl) + 760px), rgba(var(--ink-rgb), 0) calc(var(--wl) + 1040px)); }
+:root[data-theme="light"] body.film .hero :is(.l, .eyebrow, .scroll-cue) { color: var(--text-2); }
+:root[data-theme="light"] body.film .hero .scroll-cue { background: rgba(var(--ink-rgb), .9); border-radius: 8px; padding: 8px 12px; }
+@media (max-width: 860px) { :root[data-theme="light"] body.film .hero::before { content: none; } }
 /* the scenes play behind the words; extra room after a project only if the author asks for it */
 .film #work, .film #telemetry, .film #lakehouse, .film #lab, .film #settle, .film #stack { margin-bottom: calc(100svh * var(--sc, 0)); }
 .film { --panel-a: .40; --panel-blur: 12px; } :root[data-theme="light"] .film { --panel-a: .56; }
@@ -1818,7 +1827,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
   <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
 </div>
 
-<script src="fx/story.js?v=25"></script>
+<script src="fx/story.js?v=27"></script>
 <script>
 (window.SITE ? SITE.start : function (f) { f(); })(function () {
   'use strict';
@@ -2925,7 +2934,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
     if (window.SITE_DEMO) return off();
     function file(name, ok, no) {
       var F = window.SITE_FX || {}; if (F[name]) return ok(); if (files[name]) { files[name].push([ok, no]); return; } files[name] = [[ok, no]];
-      var e = document.createElement('script'); e.src = 'fx/' + name + '.js?v=25'; function done(i) { var l = files[name]; delete files[name]; l.forEach(function (f) { f[i](); }); }
+      var e = document.createElement('script'); e.src = 'fx/' + name + '.js?v=27'; function done(i) { var l = files[name]; delete files[name]; l.forEach(function (f) { f[i](); }); }
       e.onload = function () { done(0); }; e.onerror = function () { e.remove(); done(1); }; document.head.appendChild(e);
     }
     function make(n) {
@@ -2987,7 +2996,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
       var sb = document.getElementById('sndBtn'), snd = null, hear = false; window.SITE_SECTION = function () { return state.active ? state.active.id : ''; };
       window.SITE_LEVEL = function (n) { if (n !== 6 && hear) sound(false); };
       function sound(v) { hear = v; sb.setAttribute('aria-pressed', v); sb.title = 'Sound: ' + (v ? 'on' : 'off'); sb.setAttribute('aria-label', sb.title); if (snd) snd.set(v); }
-      sb.addEventListener('click', function () { var v = !hear; if (snd || !v) return sound(v); sound(true); var e = document.createElement('script'); e.src = 'fx/sound.js?v=25'; e.onload = function () { snd = SITE_FX.sound(); if (!snd) { sb.style.display = 'none'; return; } snd.set(hear); window.SITE_SOUND = snd; }; e.onerror = function () { sound(false); }; document.head.appendChild(e); });
+      sb.addEventListener('click', function () { var v = !hear; if (snd || !v) return sound(v); sound(true); var e = document.createElement('script'); e.src = 'fx/sound.js?v=27'; e.onload = function () { snd = SITE_FX.sound(); if (!snd) { sb.style.display = 'none'; return; } snd.set(hear); window.SITE_SOUND = snd; }; e.onerror = function () { sound(false); }; document.head.appendChild(e); });
       setInterval(function () { if (watching) { var a = state.active, h = a && a.querySelector('.kicker, .eyebrow, h1, h2'); tag.textContent = a ? ({ about: 'About', method: 'How I build', work: 'Mainframe to cloud', projects: 'Projects', telemetry: 'Connected car', lakehouse: 'Lakehouse', lab: 'SpecFlow', settle: 'Settle', stack: 'Toolbox', vision: 'Vision', contact: 'Contact' }[a.id] || 'Start') : ''; } if (cur && cur.e.watch) cur.e.watch(watching); }, 500);
       if (!live) try { on = localStorage.getItem(KEY) !== 'off'; } catch (e) { /* fine */ } draw(); if (on) show(first());
     })();
