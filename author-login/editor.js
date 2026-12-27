@@ -7,7 +7,7 @@
   function btn(text, fn, cls) { var b = el('button', 'btn' + (cls ? ' ' + cls : ''), text); b.type = 'button'; b.addEventListener('click', fn); return b; }
 
   /* ---------- tabs ---------- */
-  var tab = 'fx', TABS = [['fx', 'Visuals'], ['cut', 'Studio'], ['world', 'World'], ['time', 'Timing'], ['texts', 'Texts'], ['edit', 'Edit page'], ['show', 'Show or hide']];
+  var tab = 'fx', TABS = [['one', 'All in one'], ['fx', 'Visuals'], ['cut', 'Studio'], ['world', 'World'], ['time', 'Timing'], ['texts', 'Texts'], ['edit', 'Edit page'], ['show', 'Show or hide']];
   TABS.forEach(function (t) { var b = el('button', 'tab', t[1]); b.type = 'button'; b.setAttribute('role', 'tab'); b.id = 'tab-' + t[0]; b.setAttribute('aria-controls', 'pane-' + t[0]); b.addEventListener('click', function () { open(t[0]); }); b.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; var i = TABS.map(function (q) { return q[0]; }).indexOf(tab); open(TABS[(i + d + TABS.length) % TABS.length][0]); $('tab-' + tab).focus(); }); $('tabs').appendChild(b); });
   // on a phone the tabs stay under the preview, always in reach
   var small = matchMedia('(max-width: 980px)'), home = $('tabs').nextElementSibling; function place() { if (small.matches) document.querySelector('.side').appendChild($('tabs')); else home.parentNode.insertBefore($('tabs'), home); } place(); (small.addEventListener || small.addListener).call(small, 'change', place);
@@ -129,6 +129,6 @@
     var m = e.m || {}; [['title', m.title], ['description', m.description], ['css', e.css]].forEach(function (q) { if (document.activeElement !== ui[q[0]]) ui[q[0]].value = q[1] || ''; });
     var n = ['t', 'a', 's', 'o', 'w'].reduce(function (c, k) { return c + Object.keys(e[k] || {}).length; }, 0) + ['h', 'c', 'n'].reduce(function (c, k) { return c + (e[k] || []).length; }, 0); $('tab-edit').textContent = 'Edit page' + (n ? ' (' + n + ')' : ''); try { var lost = $('pv').contentWindow.SITE.missing; if (lost && lost.length && !$('edNote').textContent) note(lost.length + (lost.length > 1 ? ' older changes no longer have' : ' older change no longer has') + ' their place on the page.'); } catch (q) { /* loading */ }
   }
-  A.ed = { edit: edit, write: write, step: step, src: src, find: find, keyOf: keyOf, isText: isText, textual: textual, rich: rich, toText: toText, toHtml: toHtml, label: label, doc: doc, forget: forget, pick: function (k) { sel = k; mark(); } };
+  A.ed = { move: move, edit: edit, write: write, step: step, src: src, find: find, keyOf: keyOf, isText: isText, textual: textual, rich: rich, toText: toText, toHtml: toHtml, label: label, doc: doc, forget: forget, pick: function (k) { sel = k; mark(); } };
   A.redraw = function () { drawTime(); drawEdit(); if (A.texts) A.texts.draw(); }; open('fx'); drawTime();
 })();

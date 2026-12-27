@@ -12,7 +12,7 @@
 window.SITE_AUTHOR = true; window.SITE_PREVIEW = [];
 try { if (localStorage.getItem('am_theme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {}
 </script>
-<script src="../visibility.js?v=39"></script>
+<script src="../visibility.js?v=43"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -62,7 +62,8 @@ button, input { font: inherit; color: inherit; } :focus-visible { outline: 2px s
 .bar .acts { display: flex; gap: 8px; } .bar .step { padding-inline: 14px; font-size: 1.2rem; line-height: 1; } @media (max-width: 560px) { .bar { gap: 8px; padding-top: 10px; } .tab { font-size: .86rem; padding: 0 4px; } .bar .acts .btn.step { flex: 0 0 48px; } .bar .acts .btn { padding-inline: 10px; } }
 .tabs { display: grid; grid-auto-flow: column; grid-auto-columns: auto; justify-content: space-between; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; } .tab { border: 0; background: none; padding: 0 6px; min-height: 48px; cursor: pointer; color: var(--muted); font-weight: 500; font-size: .95rem; white-space: nowrap; border-bottom: 3px solid transparent; } .tab[aria-selected="true"] { color: var(--text); border-color: var(--fill); font-weight: 600; } .tab:focus-visible { outline-offset: -3px; }
 #pane-texts { display: grid; gap: 14px; min-width: 0; } #pane-texts h2 { font-size: 1.1rem; font-weight: 700; } .tx { border: 1px solid var(--line); border-radius: 14px; background: var(--card); padding: 2px 16px; min-width: 0; } .tx > summary { cursor: pointer; min-height: 50px; display: flex; align-items: center; gap: 10px; list-style: none; font-weight: 600; } .tx > summary::-webkit-details-marker { display: none; } .tx > summary i { margin-left: auto; font: 500 .8rem var(--mono); color: var(--muted); } .tx > summary i.on { color: var(--gold); } .txt { display: grid; gap: 6px; border-top: 1px solid var(--line); padding: 12px 0; min-width: 0; } .txt .cap { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 26px; font-size: .82rem; color: var(--muted); } .txt.mine .cap > span { color: var(--gold); } .txt .cap button { min-height: 32px; padding: 2px 12px; font-size: .8rem; } .txt textarea, #txFind { width: 100%; min-width: 0; padding: 10px 13px; border: 1px solid var(--line); border-radius: 10px; background: var(--card-2); font: inherit; font-size: 16px; line-height: 1.5; color: inherit; resize: vertical; field-sizing: content; } .txt textarea:focus { border-color: var(--gold); }
-#pane-time, #pane-edit, #pane-cut { display: grid; gap: 14px; min-width: 0; } #pane-time h2, #pane-edit h2, #pane-cut h2 { font-size: 1.1rem; font-weight: 700; } #pane-edit .sub { margin-top: 12px; }
+.fine { display: inline-flex; align-items: center; gap: 6px; justify-self: end; } .btn.pm { min-height: 34px; width: 34px; padding: 0; font: 600 1.1rem/1 var(--mono); } .tune.mine > .fine::after { content: none !important; } .tune .fine output { min-width: 3.4em; text-align: center; }
+#pane-time, #pane-edit, #pane-cut, #pane-one { display: grid; gap: 14px; min-width: 0; } #pane-time h2, #pane-edit h2, #pane-cut h2, #pane-one h2 { font-size: 1.1rem; font-weight: 700; } #pane-edit .sub { margin-top: 12px; }
 .hear .btn[aria-pressed="true"] { border-color: #e8bf62; color: #f3d998; } .hear .btn[aria-pressed="false"] { opacity: .62; }
 .chips, .path { display: flex; flex-wrap: wrap; gap: 8px; } .btn.chip { min-height: 40px; padding: 6px 14px; font-size: .88rem; background: var(--card-2); } .btn.chip[aria-pressed="true"] { background: var(--fill); border-color: var(--fill); color: var(--on); font-weight: 600; } .btn.chip.moved::after { content: ""; width: 7px; height: 7px; margin-left: 8px; border-radius: 50%; background: var(--gold); } .btn.chip.moved[aria-pressed="true"]::after { background: var(--on); }
 .mix.tight { margin: 0; } .mix .btn { min-height: 42px; padding: 8px 16px; font-size: .92rem; } .note:empty { display: none; } .note { color: var(--gold); }
@@ -90,6 +91,7 @@ button, input { font: inherit; color: inherit; } :focus-visible { outline: 2px s
     <div class="panel">
       <div><h1>What visitors see</h1><p class="muted" id="when"></p><div class="msg keep" id="keep" hidden><span>Changes from last time were not published.</span><button class="btn chip" type="button" id="keepYes">Bring them back</button><button class="btn text" type="button" id="keepNo">Leave them</button></div></div>
       <div class="tabs" id="tabs" role="tablist" aria-label="What to change"></div>
+      <div id="pane-one" role="tabpanel" aria-labelledby="tab-one" hidden></div>
       <div id="pane-cut" role="tabpanel" aria-labelledby="tab-cut" hidden></div>
       <div id="pane-world" role="tabpanel" aria-labelledby="tab-world" hidden></div>
       <div id="pane-time" role="tabpanel" aria-labelledby="tab-time" hidden></div>
@@ -355,11 +357,12 @@ button, input { font: inherit; color: inherit; } :focus-visible { outline: 2px s
   if (saved()) enter().catch(function (e) { if (/EXPIRED|INVALID|DISABLED|USER_NOT|NOT_AUTHOR/.test(e.code || '')) store(null); gate(NOTE, say(e)); }); else gate(NOTE);
 })();
 </script>
-<script src="editor.js?v=3"></script>
+<script src="editor.js?v=4"></script>
 <script src="texts.js?v=1"></script>
 <script src="../fx/season.js?v=39"></script>
-<script src="studio.js?v=3"></script>
+<script src="studio.js?v=4"></script>
 <script src="world.js?v=2"></script>
 <script src="acts.js?v=1"></script>
+<script src="one.js?v=1"></script>
 </body>
 </html>
