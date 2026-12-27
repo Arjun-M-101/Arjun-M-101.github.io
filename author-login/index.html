@@ -12,7 +12,7 @@
 window.SITE_AUTHOR = true; window.SITE_PREVIEW = [];
 try { if (localStorage.getItem('am_theme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {}
 </script>
-<script src="../visibility.js?v=20"></script>
+<script src="../visibility.js?v=21"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -60,7 +60,8 @@ button, input { font: inherit; color: inherit; } :focus-visible { outline: 2px s
 .frame { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--card); height: min(66vh, 720px); } .frame iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; background: var(--ink); }
 .bar { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px clamp(16px, 3vw, 36px) calc(14px + env(safe-area-inset-bottom, 0px)); background: var(--card); border-top: 1px solid var(--line); }
 .bar .acts { display: flex; gap: 8px; } .bar .step { padding-inline: 14px; font-size: 1.2rem; line-height: 1; } @media (max-width: 560px) { .bar { gap: 8px; padding-top: 10px; } .tab { font-size: .86rem; padding: 0 4px; } .bar .acts .btn.step { flex: 0 0 48px; } .bar .acts .btn { padding-inline: 10px; } }
-.tabs { display: grid; grid-template-columns: repeat(6, auto); border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; } .tab { border: 0; background: none; padding: 0 6px; min-height: 48px; cursor: pointer; color: var(--muted); font-weight: 500; font-size: .95rem; white-space: nowrap; border-bottom: 3px solid transparent; } .tab[aria-selected="true"] { color: var(--text); border-color: var(--fill); font-weight: 600; } .tab:focus-visible { outline-offset: -3px; }
+.tabs { display: grid; grid-auto-flow: column; grid-auto-columns: auto; justify-content: space-between; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; } .tab { border: 0; background: none; padding: 0 6px; min-height: 48px; cursor: pointer; color: var(--muted); font-weight: 500; font-size: .95rem; white-space: nowrap; border-bottom: 3px solid transparent; } .tab[aria-selected="true"] { color: var(--text); border-color: var(--fill); font-weight: 600; } .tab:focus-visible { outline-offset: -3px; }
+#pane-texts { display: grid; gap: 14px; min-width: 0; } #pane-texts h2 { font-size: 1.1rem; font-weight: 700; } .tx { border: 1px solid var(--line); border-radius: 14px; background: var(--card); padding: 2px 16px; min-width: 0; } .tx > summary { cursor: pointer; min-height: 50px; display: flex; align-items: center; gap: 10px; list-style: none; font-weight: 600; } .tx > summary::-webkit-details-marker { display: none; } .tx > summary i { margin-left: auto; font: 500 .8rem var(--mono); color: var(--muted); } .tx > summary i.on { color: var(--gold); } .txt { display: grid; gap: 6px; border-top: 1px solid var(--line); padding: 12px 0; min-width: 0; } .txt .cap { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 26px; font-size: .82rem; color: var(--muted); } .txt.mine .cap > span { color: var(--gold); } .txt .cap button { min-height: 32px; padding: 2px 12px; font-size: .8rem; } .txt textarea, #txFind { width: 100%; min-width: 0; padding: 10px 13px; border: 1px solid var(--line); border-radius: 10px; background: var(--card-2); font: inherit; font-size: 16px; line-height: 1.5; color: inherit; resize: vertical; field-sizing: content; } .txt textarea:focus { border-color: var(--gold); }
 #pane-time, #pane-edit, #pane-cut { display: grid; gap: 14px; min-width: 0; } #pane-time h2, #pane-edit h2, #pane-cut h2 { font-size: 1.1rem; font-weight: 700; } #pane-edit .sub { margin-top: 12px; }
 .hear .btn[aria-pressed="true"] { border-color: #e8bf62; color: #f3d998; } .hear .btn[aria-pressed="false"] { opacity: .62; }
 .chips, .path { display: flex; flex-wrap: wrap; gap: 8px; } .btn.chip { min-height: 40px; padding: 6px 14px; font-size: .88rem; background: var(--card-2); } .btn.chip[aria-pressed="true"] { background: var(--fill); border-color: var(--fill); color: var(--on); font-weight: 600; } .btn.chip.moved::after { content: ""; width: 7px; height: 7px; margin-left: 8px; border-radius: 50%; background: var(--gold); } .btn.chip.moved[aria-pressed="true"]::after { background: var(--on); }
@@ -71,7 +72,7 @@ button, input { font: inherit; color: inherit; } :focus-visible { outline: 2px s
 .field select { width: 100%; min-height: 46px; padding: 10px 13px; border: 1px solid var(--line); border-radius: 10px; background: var(--card-2); color: inherit; font-size: 16px; } .tune.mine > span::after, .opt legend.mine::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 8px; border-radius: 50%; background: var(--gold); vertical-align: middle; } .swatch { display: flex; align-items: center; gap: 12px; margin-top: 12px; min-height: 44px; } .swatch .pick { justify-content: space-between; min-width: 220px; font-size: .92rem; } .grab { position: absolute; inset: 0; z-index: 3; cursor: grab; touch-action: none; box-shadow: inset 0 0 0 3px var(--fill); border-radius: 14px; } .grab:active { cursor: grabbing; } .plain .opt:first-child { margin-top: 0; }
 .today { display: grid; gap: 8px; padding-bottom: 14px; } .today b { font-size: 1.05rem; } .swatch + .swatch { margin-top: 4px; }
 .keep { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
-@media (max-width: 980px) { .dash { grid-template-columns: minmax(0, 1fr); } .side { order: -1; position: sticky; top: 0; z-index: 4; gap: 10px; margin: 0 -16px; padding: 10px 16px 12px; background: var(--ink); border-bottom: 1px solid var(--line); } .frame { height: 33vh; } html { scroll-padding: calc(33vh + 150px) 0 150px; } .side .tabs { margin: 0 -16px -12px; padding: 0 8px; } .dash[data-tab="edit"] .nums, .dash[data-tab="time"] .nums, .dash[data-tab="cut"] .nums, .dash[data-tab="world"] .nums { display: none; } .dash { padding-bottom: 170px; } }
+@media (max-width: 980px) { .dash { grid-template-columns: minmax(0, 1fr); } .side { order: -1; position: sticky; top: 0; z-index: 4; gap: 10px; margin: 0 -16px; padding: 10px 16px 12px; background: var(--ink); border-bottom: 1px solid var(--line); } .frame { height: 33vh; } html { scroll-padding: calc(33vh + 150px) 0 150px; } .side .tabs { margin: 0 -16px -12px; padding: 0 8px; } .dash[data-tab="edit"] .nums, .dash[data-tab="texts"] .nums, .dash[data-tab="time"] .nums, .dash[data-tab="cut"] .nums, .dash[data-tab="world"] .nums { display: none; } .dash { padding-bottom: 170px; } }
 @media (max-width: 560px) { .nums div { padding: 7px 8px; } .nums b { font-size: 1.1rem; } .nums span { font-size: .68rem; line-height: 1.2; display: block; } .bar { flex-wrap: wrap; } .bar p { flex: 1 1 100%; } .bar .acts { width: 100%; } .bar .acts .btn { flex: 1; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
@@ -92,6 +93,7 @@ button, input { font: inherit; color: inherit; } :focus-visible { outline: 2px s
       <div id="pane-cut" role="tabpanel" aria-labelledby="tab-cut" hidden></div>
       <div id="pane-world" role="tabpanel" aria-labelledby="tab-world" hidden></div>
       <div id="pane-time" role="tabpanel" aria-labelledby="tab-time" hidden></div>
+      <div id="pane-texts" role="tabpanel" aria-labelledby="tab-texts" hidden></div>
       <div id="pane-edit" role="tabpanel" aria-labelledby="tab-edit" hidden></div>
       <div id="pane-fx" role="tabpanel" aria-labelledby="tab-fx"><section class="fx" aria-labelledby="fxH"><h2 id="fxH">Background effects</h2><p class="muted small" style="min-height:0">Move the slider and watch the preview. Works in dark and light, on computer and phone.</p>
         <div class="fx-now"><b id="fxName">High</b><span class="chg" id="fxChg" hidden>not published</span></div><p class="muted small" id="fxText"></p>
@@ -353,8 +355,9 @@ button, input { font: inherit; color: inherit; } :focus-visible { outline: 2px s
   if (saved()) enter().catch(function (e) { if (/EXPIRED|INVALID|DISABLED|USER_NOT|NOT_AUTHOR/.test(e.code || '')) store(null); gate(NOTE, say(e)); }); else gate(NOTE);
 })();
 </script>
-<script src="editor.js?v=2"></script>
-<script src="../fx/season.js?v=20"></script>
+<script src="editor.js?v=3"></script>
+<script src="texts.js?v=1"></script>
+<script src="../fx/season.js?v=21"></script>
 <script src="studio.js?v=3"></script>
 <script src="world.js?v=2"></script>
 <script src="acts.js?v=1"></script>
