@@ -204,7 +204,7 @@
   function step() {
     // after a jump the browser can keep an old place of the rolling words: they are set again
     if (ROLL && lastY !== null && Math.abs(window.scrollY - lastY) > innerHeight * 0.6) { ACTS.forEach(function (A) { if (A.rl) A.cap.style.animationName = 'none'; }); void document.body.offsetWidth; ACTS.forEach(function (A) { if (A.rl) A.cap.style.animationName = ''; }); } lastY = window.scrollY;
-    due = false; var vh = innerHeight, small = innerWidth <= 860; ACTS.forEach(function (A) {
+    due = false; var small = innerWidth <= 860, vh = small && ACTS[0] && !ACTS[0].flat && ACTS[0].win.parentNode.offsetHeight || innerHeight; ACTS.forEach(function (A) {
       var r = A.el.getBoundingClientRect(); if (r.bottom < -vh || r.top > vh * 2) return; var u = A.rl ? told(A, r) : Math.max(0, Math.min(A.len - 1e-4, -r.top / Math.max(1, r.height - vh) * A.len));
       A.beats.forEach(function (b) { var on = u >= b.a && u < b.a + b.w; b.el.classList.toggle('on', on); b.el.classList.toggle('past', u >= b.a + b.w); if (b.it && b.it.length) { var v = Math.max(0, Math.min(0.9999, (u - b.a) / b.w * 1.06)) * b.it.length, k = Math.floor(v); b.it.forEach(function (x, i) { x.classList.toggle('on', i === k); x.classList.toggle('done', i < k); x.style.setProperty('--in', i < k ? 1 : i === k ? (v - k).toFixed(3) : 0); }); } });
       drop(A, small);
