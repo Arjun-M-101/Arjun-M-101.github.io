@@ -12,7 +12,7 @@
 window.SITE_AUTHOR = true; window.SITE_PREVIEW = [];
 try { if (localStorage.getItem('am_theme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {}
 </script>
-<script src="../visibility.js?v=50"></script>
+<script src="../visibility.js?v=51"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -247,7 +247,7 @@ button, input { font: inherit; color: inherit; } :focus-visible { outline: 2px s
   }
   function pick(list, g) { var o = SITE.styleOf(list) || {}; return o[g] || ''; }
   // on Realistic every choice is a set of pictures: one whose pictures are not finished yet says so and cannot be picked
-  var READY = null; fetch('../film/film11.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (m) {
+  var READY = null; fetch('../film/film13.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (m) {
     function whole(N) { return !!N && N.every(function (n) { return m.pk[n + '.1'] || m.pk[n]; }); } var n = m.names, p = n.people || {}, e = n.end || {}, b = n.bars || {};
     READY = { end: { shake: whole(p.shake) && p.shake.length > 15, fist: whole(p.fist) && p.fist.length > 11, wheel: whole(e.wheel), globe: whole(e.globe), logo: whole(e.logo) }, hands: { gold: whole(p['clasp-gold']) }, story: { metal: whole(b.bars) }, gold: { biscuits: whole(b.biscuits), cubes: whole(b.cubes), coins: whole(b.coins) }, stamp: { off: whole(b['bars-off']) } }; ready();
   }).catch(function () { /* the choices simply stay open */ });
