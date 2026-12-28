@@ -56,7 +56,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#090d11">
-<script src="visibility.js?v=49"></script>
+<script src="visibility.js?v=50"></script>
 <title>Arjun M · From mainframe to medallion</title>
 <meta name="description" content="Arjun M builds batch and streaming data pipelines on AWS, coming from three years of enterprise Db2 on IBM mainframes.">
 <link rel="canonical" href="https://arjun-m-101.github.io/">
@@ -167,6 +167,7 @@ img { max-width: 100%; display: block; }
 
 /* ---------- WebGL layer ---------- */
 #gl { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; display: block; }
+@media (max-width: 859px) { @supports (height: 100lvh) { .film #gl { bottom: auto; height: 100lvh; } } }
 #gl canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .no-gl #gl { display: none; }
 .no-gl body, body.no-gl { background:
@@ -343,8 +344,11 @@ header.nav.solid { background: rgba(var(--ink-rgb),.72); backdrop-filter: blur(1
 }
 
 /* ---------- sound and the door to the World: on Realistic only ---------- */
-html:not(.lv-real) #sndBtn, body.bg-off #sndBtn, html:not(.lv-real) .world-door { display: none !important; }
-.world-door { display: flex; justify-content: center; padding: 34px 0 30px; }
+/* ---------- at the very end: over to the Realistic version, and back again ---------- */
+.end-doors { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px; padding: 34px 20px 30px; text-align: center; } .end-doors .note { flex-basis: 100%; margin: 0; font-size: .86rem; color: var(--text-2); } .end-doors .btn { cursor: pointer; } .end-doors .btn[aria-busy="true"] { opacity: .6; pointer-events: none; }
+html:not(.lv-real) #toNormal, .lv-real #toReal, .lv-real #realNote, .no-real #toReal, .no-real #realNote, html:not(.lv-real) #worldDoor { display: none; } html.no-real:not(.lv-real) .end-doors, .o-breal-off #toReal, .o-breal-off #toNormal, .o-breal-off #realNote, html.o-breal-off:not(.lv-real) .end-doors, .demo .end-doors { display: none; }
+@media print { .end-doors { display: none; } }
+html:not(.lv-real) #sndBtn, body.bg-off #sndBtn { display: none !important; }
 /* ---------- the Realistic background: room for the camera to finish its move ---------- */
 .film .stage-label, .has-glass .stage-label { display: none; }
 body.film header.nav { background: rgba(var(--ink-rgb), .58); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
@@ -1824,6 +1828,11 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
 </main>
 
 <footer>
+  <div class="end-doors" id="endDoors">
+    <button class="btn" id="toReal" type="button">See the Realistic version</button>
+    <button class="btn" id="toNormal" type="button">Back to the normal version</button>
+    <p class="note" id="realNote">Photoreal scenes that move as you scroll. Best on a recent laptop or phone.</p>
+  </div>
   <div class="wrap">
     <span>© 2026 Arjun M</span>
     <a href="#top" data-link>Back to top ↑</a>
@@ -1835,7 +1844,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
   <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
 </div>
 
-<script src="fx/story.js?v=49"></script>
+<script src="fx/story.js?v=50"></script>
 <script>
 (window.SITE ? SITE.start : function (f) { f(); })(function () {
   'use strict';
@@ -2942,7 +2951,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
     if (window.SITE_DEMO) return off();
     function file(name, ok, no) {
       var F = window.SITE_FX || {}; if (F[name]) return ok(); if (files[name]) { files[name].push([ok, no]); return; } files[name] = [[ok, no]];
-      var e = document.createElement('script'); e.src = 'fx/' + name + '.js?v=49'; function done(i) { var l = files[name]; delete files[name]; l.forEach(function (f) { f[i](); }); }
+      var e = document.createElement('script'); e.src = 'fx/' + name + '.js?v=50'; function done(i) { var l = files[name]; delete files[name]; l.forEach(function (f) { f[i](); }); }
       e.onload = function () { done(0); }; e.onerror = function () { e.remove(); done(1); }; document.head.appendChild(e);
     }
     function make(n) {
@@ -2988,6 +2997,13 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
       if (n > 2 && ((navigator.deviceMemory || 8) < 4 || (navigator.connection && navigator.connection.saveData))) n = 2; return n;
     }
     if (window.SITE) SITE.setFx = function (n, l, tn) { if (tn) { tune = tn; if (cur && cur.e.set) cur.e.set(tn); grade(); } if (acts) acts.set(SITE.acts); if (l !== undefined) { look = l; lookId = JSON.stringify(l); if (cur && cur.e.film && wanted(n) === 6) { cur.e.set(null, l); cur.look = lookId; } } show(wanted(n)); };
+    // over to the Realistic version and back: a visitor's own choice for this visit. The page starts afresh, so nothing of the last picture stays in memory
+    (function () {
+      var a = document.getElementById('toReal'), z = document.getElementById('toNormal'); if (!a || !z) return;
+      if (!('WebGL2RenderingContext' in window) || (navigator.deviceMemory || 8) < 4 || (navigator.connection && navigator.connection.saveData)) root.classList.add('no-real');
+      function go(real, b) { return function () { if (live) { SITE.setFx(real ? 6 : SITE.base === undefined || SITE.base > 5 ? HIGH : SITE.base); window.scrollTo({ top: 0, behavior: 'instant' }); return; } b.setAttribute('aria-busy', 'true'); b.textContent = 'Opening\u2026'; try { sessionStorage.setItem('am_real', real ? '1' : '0'); sessionStorage.removeItem('am_fx'); if (real) localStorage.setItem('am_visuals', 'on'); if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) { SITE.setFx(real ? 6 : SITE.base > 5 ? HIGH : SITE.base); window.scrollTo(0, 0); return; } window.scrollTo({ top: 0, behavior: 'instant' }); location.replace(location.pathname + location.search); }; }
+      a.addEventListener('click', go(true, a)); z.addEventListener('click', go(false, z));
+    })();
     // the visitor's own switches: the background on or off, and the words out of the way to watch it
     (function view() {
       var b = document.body, bg = document.getElementById('bgBtn'), see = document.getElementById('seeBtn'), play = document.getElementById('playBtn'), tag = document.getElementById('playWhere'), KEY = 'am_visuals', on = true, watching = false, going = false, last = 0, pos = 0, first = function () { return wanted(window.SITE && SITE.fx !== undefined ? SITE.fx : HIGH); };
@@ -3004,7 +3020,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
       var sb = document.getElementById('sndBtn'), snd = null, hear = false; window.SITE_SECTION = function () { return state.active ? state.active.id : ''; };
       window.SITE_LEVEL = function (n) { if (n !== 6 && hear) sound(false); };
       function sound(v) { hear = v; sb.setAttribute('aria-pressed', v); sb.title = 'Sound: ' + (v ? 'on' : 'off'); sb.setAttribute('aria-label', sb.title); if (snd) snd.set(v); }
-      sb.addEventListener('click', function () { var v = !hear; if (snd || !v) return sound(v); sound(true); var e = document.createElement('script'); e.src = 'fx/sound.js?v=49'; e.onload = function () { snd = SITE_FX.sound(); if (!snd) { sb.style.display = 'none'; return; } snd.set(hear); window.SITE_SOUND = snd; }; e.onerror = function () { sound(false); }; document.head.appendChild(e); });
+      sb.addEventListener('click', function () { var v = !hear; if (snd || !v) return sound(v); sound(true); var e = document.createElement('script'); e.src = 'fx/sound.js?v=50'; e.onload = function () { snd = SITE_FX.sound(); if (!snd) { sb.style.display = 'none'; return; } snd.set(hear); window.SITE_SOUND = snd; }; e.onerror = function () { sound(false); }; document.head.appendChild(e); });
       setInterval(function () { if (watching) { var a = state.active, h = a && a.querySelector('.kicker, .eyebrow, h1, h2'); tag.textContent = a ? ({ about: 'About', method: 'How I build', work: 'Mainframe to cloud', projects: 'Projects', telemetry: 'Connected car', lakehouse: 'Lakehouse', lab: 'SpecFlow', settle: 'Settle', stack: 'Toolbox', vision: 'Vision', contact: 'Contact' }[a.id] || 'Start') : ''; } if (cur && cur.e.watch) cur.e.watch(watching); }, 500);
       if (!live) try { on = localStorage.getItem(KEY) !== 'off'; } catch (e) { /* fine */ } draw(); if (on) show(first());
     })();
