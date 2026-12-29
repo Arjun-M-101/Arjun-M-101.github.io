@@ -359,6 +359,7 @@ body.film .hero { min-height: 100svh; }
 /* every strength of a blur is a program of its own for the graphics card, and building one stops the screen for a quarter of a second: here text fades without a blur, and all frosted glass has one strength, the one the header needs anyway */
 body.film .beat { filter: none !important; }
 body.film { --panel-blur: 14px; }
+body.film :is(.hud .dot, .st-tick .k i), body.film .status-pill::before { animation-timing-function: steps(6); } /* a dot that changes on every frame keeps the whole screen busy; small steps look the same */
 body.film :is(.hud, .player, .evo-tag, figcaption, #lb, .xp) { -webkit-backdrop-filter: blur(14px) !important; backdrop-filter: blur(14px) !important; }
 :root[data-theme="light"] body.film header.nav { background: rgba(var(--ink-rgb), .70); } :root[data-theme="light"] body.film header.nav ul a { color: var(--text); font-weight: 500; }
 :root[data-theme="light"] body.film .t-w { --text: #ffffff; --text-2: #f1f4f2; --muted: #e2e7e4; --bronze: #f0b083; --silver: #dfe7ec; --gold: #ffd27a; --sheen: #fff2cf; --ok: #a6e8bb; --bad: #ffc0ab; --cyan: #c2e8f6; --sand: #efdfb6; --ink-rgb: 9,13,17; --card-rgb: 16,22,28; --ink: #090d11; --ink-2: #131a21; --ink-3: #1b2530; --card: #10161c; --text-rgb: 255,255,255; --gold-rgb: 255,210,122; --line: rgba(255,255,255,.55); --line-hi: #fff; --line-rgb: 255,255,255;
