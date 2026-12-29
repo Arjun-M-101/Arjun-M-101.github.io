@@ -223,7 +223,7 @@
     document.body.classList.toggle('rollpg', any);
     ACTS.forEach(function (A) { var c = A.cap; if (A.flat) { c.style.zoom = ''; return; } var p = A.el.querySelector('.pin'), g = getComputedStyle(p); c.style.zoom = ''; var room = innerHeight - parseFloat(g.paddingTop) - parseFloat(g.paddingBottom), k = room / c.offsetHeight; if (k < 1) c.style.zoom = Math.max(0.6, k - 0.01).toFixed(3); }); ask(); }
   var ART = { work: [36.5, 23.3], telemetry: [43, 26], lakehouse: [40.5, 22], youtube: [42, 25], incidents: [36.5, 21.5], lab: [36.5, 21.8], settle: [42, 25.6], stack: [39.5, 22.4], vision: [43, 25] };   // of a phone's screen: the height of the picture's room, and where its middle stands
-  var due = false; function ask() { if (!due) { due = true; requestAnimationFrame(step); } }
+  var due = false; function ask() { if (!due) { due = true; requestAnimationFrame(onBeat); } } function onBeat(n) { if (window.SITE_BEAT && !window.SITE_BEAT(n)) requestAnimationFrame(onBeat); else step(); }
   // for the scenes: where on the page a block of a section begins to be told
   var FREE = { hero: '.hero', method: '#method', contact: '#contact' };   // the first and the last screen are not pinned, but they take the same settings where they fit
   function dress() {
