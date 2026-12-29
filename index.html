@@ -56,7 +56,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#090d11">
-<script src="visibility.js?v=59"></script>
+<script src="visibility.js?v=60"></script>
 <title>Arjun M · From mainframe to medallion</title>
 <meta name="description" content="Arjun M builds batch and streaming data pipelines on AWS, coming from three years of enterprise Db2 on IBM mainframes.">
 <link rel="canonical" href="https://arjun-m-101.github.io/">
@@ -1849,7 +1849,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
   <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
 </div>
 
-<script src="fx/story.js?v=59"></script>
+<script src="fx/story.js?v=60"></script>
 <script>
 (window.SITE ? SITE.start : function (f) { f(); })(function () {
   'use strict';
@@ -2956,7 +2956,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
     if (window.SITE_DEMO) return off();
     function file(name, ok, no) {
       var F = window.SITE_FX || {}; if (F[name]) return ok(); if (files[name]) { files[name].push([ok, no]); return; } files[name] = [[ok, no]];
-      var e = document.createElement('script'); e.src = 'fx/' + name + '.js?v=59'; function done(i) { var l = files[name]; delete files[name]; l.forEach(function (f) { f[i](); }); }
+      var e = document.createElement('script'); e.src = 'fx/' + name + '.js?v=60'; function done(i) { var l = files[name]; delete files[name]; l.forEach(function (f) { f[i](); }); }
       e.onload = function () { done(0); }; e.onerror = function () { e.remove(); done(1); }; document.head.appendChild(e);
     }
     function make(n) {
@@ -3025,7 +3025,7 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
       var sb = document.getElementById('sndBtn'), snd = null, hear = false; window.SITE_SECTION = function () { return state.active ? state.active.id : ''; };
       window.SITE_LEVEL = function (n) { if (n !== 6 && hear) sound(false); };
       function sound(v) { hear = v; sb.setAttribute('aria-pressed', v); sb.title = 'Sound: ' + (v ? 'on' : 'off'); sb.setAttribute('aria-label', sb.title); if (snd) snd.set(v); }
-      sb.addEventListener('click', function () { var v = !hear; if (snd || !v) return sound(v); sound(true); var e = document.createElement('script'); e.src = 'fx/sound.js?v=59'; e.onload = function () { snd = SITE_FX.sound(); if (!snd) { sb.style.display = 'none'; return; } snd.set(hear); window.SITE_SOUND = snd; }; e.onerror = function () { sound(false); }; document.head.appendChild(e); });
+      sb.addEventListener('click', function () { var v = !hear; if (snd || !v) return sound(v); sound(true); var e = document.createElement('script'); e.src = 'fx/sound.js?v=60'; e.onload = function () { snd = SITE_FX.sound(); if (!snd) { sb.style.display = 'none'; return; } snd.set(hear); window.SITE_SOUND = snd; }; e.onerror = function () { sound(false); }; document.head.appendChild(e); });
       setInterval(function () { if (watching) { var a = state.active, h = a && a.querySelector('.kicker, .eyebrow, h1, h2'); tag.textContent = a ? ({ about: 'About', method: 'How I build', work: 'Mainframe to cloud', projects: 'Projects', telemetry: 'Connected car', lakehouse: 'Lakehouse', lab: 'SpecFlow', settle: 'Settle', stack: 'Toolbox', vision: 'Vision', contact: 'Contact' }[a.id] || 'Start') : ''; } if (cur && cur.e.watch) cur.e.watch(watching); }, 500);
       if (!live) try { on = localStorage.getItem(KEY) !== 'off'; } catch (e) { /* fine */ } draw(); if (on) show(first());
     })();
@@ -3483,8 +3483,8 @@ html.theme-fade, html.theme-fade *:not(.cursor):not(.cursor-dot):not(.progress):
   var last = performance.now(), ringDt = 0;
   function loop(now) {
     var dt = Math.min(0.05, (now - last) / 1000); last = now;
-    readScroll();
-    ringDt += dt; if (finePointer && !reduce && (!window.SITE_BEAT || window.SITE_BEAT(now))) {
+    var onBeat = !window.SITE_BEAT || window.SITE_BEAT(now); if (onBeat) readScroll();
+    ringDt += dt; if (finePointer && !reduce && onBeat) {
       var rk = 1 - Math.exp(-ringDt * 17); ringDt = 0; cx += (mx - cx) * rk; cy += (my - cy) * rk;
       cur.style.transform = 'translate(' + cx + 'px,' + cy + 'px)';
       dot.style.transform = 'translate(' + mx + 'px,' + my + 'px)';
