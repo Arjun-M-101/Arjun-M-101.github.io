@@ -1,4 +1,4 @@
-/* Author page, World: what visitors find in Arjun's Virtual World. One entry in the draft, "wld:{...}"; only what differs from the standard is kept.
+/* Author page, World: what visitors find in Arjun's Data World. One entry in the draft, "wld:{...}"; only what differs from the standard is kept.
    Visitors see it after Publish. */
 (function () {
   'use strict';
@@ -25,7 +25,7 @@
   var SAY = [['work', 'At his desk'], ['relax', 'On the sofa'], ['game', 'Gaming'], ['read', 'Reading'], ['sleep', 'Asleep'], ['coffee', 'Morning coffee'], ['eat', 'Eating'], ['walk', 'In the mall']];
   // [heading, key, what it says, [controls]]; a control: [key, name, choices | words of the value + limits | 'text' | 'date', note]
   var SET = [
-    ['The door to the World', 'door', 'The button \u201cExplore Arjun\u2019s World?\u201d at the end of the Realistic portfolio. Off: nobody sees it, the World opens only with its link. Choose On and Publish to show it.', [['on', 'Explore World button on the Realistic portfolio', yes], ['you', 'A new visitor walks as', [['A man', 'm'], ['A woman', 'f']]], ['map', 'Small map in the corner', yes]]],
+    ['The door to the World', 'door', 'The button \u201cExplore Arjun\u2019s Data World?\u201d at the end of the Realistic portfolio. Off: nobody sees it, the World opens only with its link. Choose On and Publish to show it.', [['on', 'Explore World button on the Realistic portfolio', yes], ['you', 'A new visitor walks as', [['A man', 'm'], ['A woman', 'f']]], ['map', 'Small map in the corner', yes]]],
     ['Festivals', 'fest', 'They come by themselves, a little at first and everything on the day. Which festivals take part is set in Studio, Weather and festivals.', [['fest', 'Festivals in the World', yes], ['fe', 'Show one now', FEST], ['cake', 'Small cake at home on his birthday', yes]]],
     ['Sounds', 'snd', 'Sound is off until a visitor turns it on. Here you choose what can be heard at all. What is off is never played; with the voices off, the words are shown instead.', [['snd', 'All sound in the World', yes], ['sTalk', 'Voices: talks, cheers, Yeahhh', yes], ['sPlay', 'Claps, high five, table football, party, games', yes], ['sFood', 'Eating, drinking, kitchen, money', yes], ['sRoom', 'Rooms: doors, lift, chairs, water, typing, pages', yes], ['sFeet', 'Footsteps', yes], ['sCars', 'Traffic: cars, buses, horns, sirens, aeroplanes', yes], ['sSky', 'Nature: rain, wind, thunder, birds, animals, sea', yes], ['sSite', 'Building site', yes], ['sMusic', 'Music', yes]]],
     ['Weather and time', 'sky', '', [['wx', 'Weather', [['Like the portfolio', 1], ['Always clear', 0]]], ['hr', 'Time of day', [['The clock of Chennai', -1], ['Always morning', 8], ['Always noon', 12.5], ['Always evening', 17.7], ['Always night', 20.5]]]]],
@@ -40,7 +40,7 @@
   function set(k, v, g) { var o = own(); if (g) { var q = Object.assign({}, o[g]); if (v === '' || v === null) delete q[k]; else q[k] = v; if (Object.keys(q).length) o[g] = q; else delete o[g]; } else if (v === STD[k] || v === null) delete o[k]; else o[k] = v; A.put('wld:', Object.keys(o).length ? JSON.stringify(o) : null); count(); }
   function count() { var n = Object.keys(own()).length; $('tab-world').textContent = 'World' + (n ? ' (' + n + ')' : ''); }
   var open = { door: 1, fest: 1, snd: 1 }, box = el('div', 'fx plain');
-  P.appendChild(el('h2', '', 'World')); P.appendChild(el('p', 'muted small', 'What visitors find in Arjun\u2019s Virtual World. Change something, then look at it before you publish.'));
+  P.appendChild(el('h2', '', 'World')); P.appendChild(el('p', 'muted small', 'What visitors find in Arjun\u2019s Data World. Change something, then look at it before you publish.'));
   var bar = el('div', 'mix'); bar.appendChild(btn('Look at the World with these settings', function () { window.open('../world/?draft=1', 'am_world'); }, 'solid')); var rs = btn('Reset the World', function () { if (!rs.dataset.sure) { rs.dataset.sure = 1; rs.textContent = 'Tap again: everything goes'; setTimeout(function () { rs.dataset.sure = ''; rs.textContent = 'Reset the World'; }, 4000); return; } A.put('wld:', null); draw(); }); bar.appendChild(rs); P.appendChild(bar); P.appendChild(box);
   function control(c) {
     var o = own(), k = c[0], v = o[k] === undefined ? STD[k] : o[k], mine = o[k] !== undefined, r, i;
